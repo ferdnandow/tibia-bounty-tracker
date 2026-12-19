@@ -2,30 +2,41 @@
 const LANGS = { pt: 'Português', en: 'English', es: 'Español', pl: 'Polski' };
 const DICT = {
   pt: {
-    nav_bounty: 'Bounty Tracker', nav_support: 'Apoiar', nav_about: 'Sobre', lang_label: 'Idioma',
+    nav_bounty: 'Bounty Tracker', nav_support: 'Apoiar', nav_about: 'Sobre', lang_label: 'Idioma', theme_dark: 'Mudar para tema escuro', theme_light: 'Mudar para tema claro',
     footer_1: 'Tibia é um jogo da <a href="https://www.cipsoft.com" target="_blank" rel="noopener">CipSoft GmbH</a>. Todo o conteúdo e as imagens do jogo vêm do <a href="https://www.tibia.com" target="_blank" rel="noopener">Tibia</a> e são protegidos por direitos autorais da CipSoft.',
     footer_2: 'Site feito por fã, não é oficial e é gratuito. Dados de criaturas: <a href="https://tibia.fandom.com" target="_blank" rel="noopener">TibiaWiki</a> (CC BY-SA).',
     sup_title: 'Apoiadores', sup_empty: 'Ainda não há apoiadores. O site é grátis; se quiser ajudar, veja como.', sup_go: 'Ver como apoiar →'
   },
   en: {
-    nav_bounty: 'Bounty Tracker', nav_support: 'Support', nav_about: 'About', lang_label: 'Language',
+    nav_bounty: 'Bounty Tracker', nav_support: 'Support', nav_about: 'About', lang_label: 'Language', theme_dark: 'Switch to dark theme', theme_light: 'Switch to light theme',
     footer_1: 'Tibia is a game by <a href="https://www.cipsoft.com" target="_blank" rel="noopener">CipSoft GmbH</a>. All game content and graphics come from <a href="https://www.tibia.com" target="_blank" rel="noopener">Tibia</a> and are copyrighted by CipSoft.',
     footer_2: 'Fan-made, unofficial and free. Creature data: <a href="https://tibia.fandom.com" target="_blank" rel="noopener">TibiaWiki</a> (CC BY-SA).',
     sup_title: 'Supporters', sup_empty: 'No supporters yet. The site is free; if you want to help, see how.', sup_go: 'See how to support →'
   },
   es: {
-    nav_bounty: 'Bounty Tracker', nav_support: 'Apoyar', nav_about: 'Acerca de', lang_label: 'Idioma',
+    nav_bounty: 'Bounty Tracker', nav_support: 'Apoyar', nav_about: 'Acerca de', lang_label: 'Idioma', theme_dark: 'Cambiar a tema oscuro', theme_light: 'Cambiar a tema claro',
     footer_1: 'Tibia es un juego de <a href="https://www.cipsoft.com" target="_blank" rel="noopener">CipSoft GmbH</a>. Todo el contenido y los gráficos del juego vienen de <a href="https://www.tibia.com" target="_blank" rel="noopener">Tibia</a> y tienen copyright de CipSoft.',
     footer_2: 'Sitio hecho por fans, no oficial y gratuito. Datos de criaturas: <a href="https://tibia.fandom.com" target="_blank" rel="noopener">TibiaWiki</a> (CC BY-SA).',
     sup_title: 'Colaboradores', sup_empty: 'Todavía no hay colaboradores. El sitio es gratis; si quieres ayudar, mira cómo.', sup_go: 'Ver cómo apoyar →'
   },
   pl: {
-    nav_bounty: 'Bounty Tracker', nav_support: 'Wesprzyj', nav_about: 'O stronie', lang_label: 'Język',
+    nav_bounty: 'Bounty Tracker', nav_support: 'Wesprzyj', nav_about: 'O stronie', lang_label: 'Język', theme_dark: 'Przełącz na ciemny motyw', theme_light: 'Przełącz na jasny motyw',
     footer_1: 'Tibia to gra firmy <a href="https://www.cipsoft.com" target="_blank" rel="noopener">CipSoft GmbH</a>. Cała zawartość i grafika z gry pochodzą z <a href="https://www.tibia.com" target="_blank" rel="noopener">Tibii</a> i są chronione prawami autorskimi CipSoft.',
     footer_2: 'Strona fanowska, nieoficjalna i darmowa. Dane o potworach: <a href="https://tibia.fandom.com" target="_blank" rel="noopener">TibiaWiki</a> (CC BY-SA).',
     sup_title: 'Wspierający', sup_empty: 'Nikt jeszcze nie wsparł strony. Strona jest darmowa; jeśli chcesz pomóc, zobacz jak.', sup_go: 'Zobacz, jak wesprzeć →'
   }
 };
+/* theme: saved choice wins, otherwise the system setting */
+function getTheme(){try{const t=localStorage.getItem('theme');if(t==='light'||t==='dark')return t}catch(e){}return ''}
+(function(){const t=getTheme();if(t)document.documentElement.dataset.theme=t})();
+function isDark(){const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches}
+const ICON_SUN='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>';
+const ICON_MOON='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z" fill="currentColor"/></svg>';
+const FLAGS={
+ pt:'<svg viewBox="0 0 20 14" width="22" height="15" aria-hidden="true"><rect width="20" height="14" fill="#009c3b"/><path d="M10 1.6 18.4 7 10 12.4 1.6 7z" fill="#ffdf00"/><circle cx="10" cy="7" r="3" fill="#002776"/></svg>',
+ en:'<svg viewBox="0 0 20 14" width="22" height="15" aria-hidden="true"><rect width="20" height="14" fill="#012169"/><path d="M0 0 20 14M20 0 0 14" stroke="#fff" stroke-width="2.8"/><path d="M0 0 20 14M20 0 0 14" stroke="#c8102e" stroke-width="1.1"/><path d="M10 0v14M0 7h20" stroke="#fff" stroke-width="4"/><path d="M10 0v14M0 7h20" stroke="#c8102e" stroke-width="2.2"/></svg>',
+ es:'<svg viewBox="0 0 20 14" width="22" height="15" aria-hidden="true"><rect width="20" height="14" fill="#aa151b"/><rect y="3.5" width="20" height="7" fill="#f1bf00"/></svg>',
+ pl:'<svg viewBox="0 0 20 14" width="22" height="15" aria-hidden="true"><rect width="20" height="14" fill="#dc143c"/><rect width="20" height="7" fill="#fff"/><rect width="20" height="14" fill="none" stroke="#0002" stroke-width=".6"/></svg>'};
 function getLang() {
   try { const l = localStorage.getItem('lang'); if (DICT[l]) return l; } catch (e) {}
   const n = (navigator.language || 'en').toLowerCase().slice(0, 2);
@@ -39,8 +50,11 @@ function applyI18n() {
   const has = new Set([...document.querySelectorAll('[data-lang]')].map(el => el.dataset.lang));
   const show = has.has(LANG) ? LANG : 'en';
   document.querySelectorAll('[data-lang]').forEach(el => { el.hidden = el.dataset.lang !== show; });
-  const sel = document.getElementById('langSel');
-  if (sel) { sel.value = LANG; sel.setAttribute('aria-label', T('lang_label')); }
+  const lb = document.getElementById('langBtn');
+  if (lb) { lb.innerHTML = FLAGS[LANG] + `<span>${LANG.toUpperCase()}</span><svg viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>`; lb.setAttribute('aria-label', T('lang_label') + ': ' + LANGS[LANG]);
+    document.querySelectorAll('[data-setlang]').forEach(b => b.setAttribute('aria-current', String(b.dataset.setlang === LANG))); }
+  const tb = document.getElementById('themeBtn');
+  if (tb) { const d = isDark(); tb.innerHTML = d ? ICON_SUN : ICON_MOON; tb.setAttribute('aria-label', T(d ? 'theme_light' : 'theme_dark')); tb.title = T(d ? 'theme_light' : 'theme_dark'); }
 }
 function shell(active) {
   const top = document.createElement('header');
@@ -52,18 +66,29 @@ function shell(active) {
       <a href="apoiar.html" class="support" data-i18n="nav_support"${active === 'support' ? ' aria-current="page"' : ''}></a>
       <a href="sobre.html" data-i18n="nav_about"${active === 'about' ? ' aria-current="page"' : ''}></a>
     </nav>
-    <select class="lang" id="langSel">${Object.entries(LANGS).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select></div>`;
+    <div class="tools">
+      <button type="button" class="iconbtn" id="themeBtn"></button>
+      <div class="langpick">
+        <button type="button" class="iconbtn langbtn" id="langBtn" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu"></button>
+        <div class="langmenu" id="langMenu" hidden>${Object.entries(LANGS).map(([k, v]) => `<button type="button" data-setlang="${k}" lang="${k}">${FLAGS[k]}<span>${v}</span></button>`).join('')}</div>
+      </div>
+    </div></div>`;
   document.body.prepend(top);
   const ft = document.createElement('footer');
   ft.className = 'site';
   ft.innerHTML = '<div class="in"><span data-i18n="footer_1"></span><span data-i18n="footer_2"></span></div>';
   document.body.append(ft);
-  document.getElementById('langSel').onchange = e => {
-    LANG = e.target.value;
-    try { localStorage.setItem('lang', LANG); } catch (err) {}
-    applyI18n();
-    document.dispatchEvent(new Event('langchange'));
-  };
+  const lb = document.getElementById('langBtn'), lm = document.getElementById('langMenu');
+  const closeMenu = () => { lm.hidden = true; lb.setAttribute('aria-expanded', 'false'); };
+  lb.onclick = () => { lm.hidden = !lm.hidden; lb.setAttribute('aria-expanded', String(!lm.hidden)); if (!lm.hidden) { const cur = lm.querySelector(`[data-setlang="${LANG}"]`); if (cur) cur.focus(); } };
+  lm.onclick = e => { const b = e.target.closest('[data-setlang]'); if (!b) return;
+    LANG = b.dataset.setlang; try { localStorage.setItem('lang', LANG); } catch (err) {}
+    closeMenu(); lb.focus(); applyI18n(); document.dispatchEvent(new Event('langchange')); };
+  document.addEventListener('click', e => { if (!e.target.closest('.langpick')) closeMenu(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !lm.hidden) { closeMenu(); lb.focus(); } });
+  document.getElementById('themeBtn').onclick = () => {
+    const t = isDark() ? 'light' : 'dark'; document.documentElement.dataset.theme = t;
+    try { localStorage.setItem('theme', t); } catch (err) {} applyI18n(); };
   applyI18n();
 }
 
