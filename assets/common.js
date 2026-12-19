@@ -2,25 +2,25 @@
 const LANGS = { pt: 'Português', en: 'English', es: 'Español', pl: 'Polski' };
 const DICT = {
   pt: {
-    nav_bounty: 'Bounty Tracker', nav_support: 'Apoiar', nav_about: 'Sobre', nav_help: 'Como usar', lang_label: 'Idioma', theme_dark: 'Mudar para tema escuro', theme_light: 'Mudar para tema claro',
+    boost_c: 'Criatura boostada', boost_b: 'Boss boostado', nav_track: 'Tracker', nav_chart: 'Gráfico', nav_new: 'Nova task', nav_main: 'Menu principal', nav_bounty: 'Bounty Tracker', nav_support: 'Apoiar', nav_about: 'Sobre', nav_help: 'Como usar', lang_label: 'Idioma', theme_dark: 'Mudar para tema escuro', theme_light: 'Mudar para tema claro',
     footer_1: 'Tibia é um jogo da <a href="https://www.cipsoft.com" target="_blank" rel="noopener">CipSoft GmbH</a>. Todo o conteúdo e as imagens do jogo vêm do <a href="https://www.tibia.com" target="_blank" rel="noopener">Tibia</a> e são protegidos por direitos autorais da CipSoft.',
     footer_2: 'Site feito por fã, não é oficial e é gratuito. Dados de criaturas: <a href="https://tibia.fandom.com" target="_blank" rel="noopener">TibiaWiki</a> (CC BY-SA).',
     sup_title: 'Apoiadores', sup_empty: 'Ainda não há apoiadores. O site é grátis; se quiser ajudar, veja como.', sup_go: 'Ver como apoiar →'
   },
   en: {
-    nav_bounty: 'Bounty Tracker', nav_support: 'Support', nav_about: 'About', nav_help: 'How to use', lang_label: 'Language', theme_dark: 'Switch to dark theme', theme_light: 'Switch to light theme',
+    boost_c: 'Boosted creature', boost_b: 'Boosted boss', nav_track: 'Tracker', nav_chart: 'Chart', nav_new: 'New task', nav_main: 'Main menu', nav_bounty: 'Bounty Tracker', nav_support: 'Support', nav_about: 'About', nav_help: 'How to use', lang_label: 'Language', theme_dark: 'Switch to dark theme', theme_light: 'Switch to light theme',
     footer_1: 'Tibia is a game by <a href="https://www.cipsoft.com" target="_blank" rel="noopener">CipSoft GmbH</a>. All game content and graphics come from <a href="https://www.tibia.com" target="_blank" rel="noopener">Tibia</a> and are copyrighted by CipSoft.',
     footer_2: 'Fan-made, unofficial and free. Creature data: <a href="https://tibia.fandom.com" target="_blank" rel="noopener">TibiaWiki</a> (CC BY-SA).',
     sup_title: 'Supporters', sup_empty: 'No supporters yet. The site is free; if you want to help, see how.', sup_go: 'See how to support →'
   },
   es: {
-    nav_bounty: 'Bounty Tracker', nav_support: 'Apoyar', nav_about: 'Acerca de', nav_help: 'Cómo usar', lang_label: 'Idioma', theme_dark: 'Cambiar a tema oscuro', theme_light: 'Cambiar a tema claro',
+    boost_c: 'Criatura boosteada', boost_b: 'Boss boosteado', nav_track: 'Tracker', nav_chart: 'Gráfico', nav_new: 'Nueva task', nav_main: 'Menú principal', nav_bounty: 'Bounty Tracker', nav_support: 'Apoyar', nav_about: 'Acerca de', nav_help: 'Cómo usar', lang_label: 'Idioma', theme_dark: 'Cambiar a tema oscuro', theme_light: 'Cambiar a tema claro',
     footer_1: 'Tibia es un juego de <a href="https://www.cipsoft.com" target="_blank" rel="noopener">CipSoft GmbH</a>. Todo el contenido y los gráficos del juego vienen de <a href="https://www.tibia.com" target="_blank" rel="noopener">Tibia</a> y tienen copyright de CipSoft.',
     footer_2: 'Sitio hecho por fans, no oficial y gratuito. Datos de criaturas: <a href="https://tibia.fandom.com" target="_blank" rel="noopener">TibiaWiki</a> (CC BY-SA).',
     sup_title: 'Colaboradores', sup_empty: 'Todavía no hay colaboradores. El sitio es gratis; si quieres ayudar, mira cómo.', sup_go: 'Ver cómo apoyar →'
   },
   pl: {
-    nav_bounty: 'Bounty Tracker', nav_support: 'Wesprzyj', nav_about: 'O stronie', nav_help: 'Jak używać', lang_label: 'Język', theme_dark: 'Przełącz na ciemny motyw', theme_light: 'Przełącz na jasny motyw',
+    boost_c: 'Boostowany potwór', boost_b: 'Boostowany boss', nav_track: 'Tracker', nav_chart: 'Wykres', nav_new: 'Nowy task', nav_main: 'Menu główne', nav_bounty: 'Bounty Tracker', nav_support: 'Wesprzyj', nav_about: 'O stronie', nav_help: 'Jak używać', lang_label: 'Język', theme_dark: 'Przełącz na ciemny motyw', theme_light: 'Przełącz na jasny motyw',
     footer_1: 'Tibia to gra firmy <a href="https://www.cipsoft.com" target="_blank" rel="noopener">CipSoft GmbH</a>. Cała zawartość i grafika z gry pochodzą z <a href="https://www.tibia.com" target="_blank" rel="noopener">Tibii</a> i są chronione prawami autorskimi CipSoft.',
     footer_2: 'Strona fanowska, nieoficjalna i darmowa. Dane o potworach: <a href="https://tibia.fandom.com" target="_blank" rel="noopener">TibiaWiki</a> (CC BY-SA).',
     sup_title: 'Wspierający', sup_empty: 'Nikt jeszcze nie wsparł strony. Strona jest darmowa; jeśli chcesz pomóc, zobacz jak.', sup_go: 'Zobacz, jak wesprzeć →'
@@ -53,28 +53,51 @@ function applyI18n() {
   const lb = document.getElementById('langBtn');
   if (lb) { lb.innerHTML = FLAGS[LANG] + `<span>${LANG.toUpperCase()}</span><svg viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>`; lb.setAttribute('aria-label', T('lang_label') + ': ' + LANGS[LANG]);
     document.querySelectorAll('[data-setlang]').forEach(b => b.setAttribute('aria-current', String(b.dataset.setlang === LANG))); }
+  const rl = document.querySelector('.dn-rail');
+  if (rl) rl.setAttribute('aria-label', T('nav_main'));
+  renderBoost();
   const tb = document.getElementById('themeBtn');
   if (tb) { const d = isDark(); tb.innerHTML = d ? ICON_SUN : ICON_MOON; tb.setAttribute('aria-label', T(d ? 'theme_light' : 'theme_dark')); tb.title = T(d ? 'theme_light' : 'theme_dark'); }
 }
+const RAIL_IC = {
+  track: '<path d="M8 6h12M8 12h12M8 18h12"/><path d="M4 6h.01M4 12h.01M4 18h.01" stroke-width="3"/>',
+  chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .9c0 1.8-2.5 2.3-2.5 3.9M12 17h.01"/>',
+  add: '<path d="M12 5v14M5 12h14"/>',
+  heart: '<path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/>'
+};
+const railIcon = k => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${RAIL_IC[k]}</svg>`;
 function shell(active) {
+  const item = (href, ic, key, on, extra = '') => `<a class="dn-link${extra}" href="${href}"${on ? ' aria-current="page"' : ''}>${railIcon(ic)}<span data-i18n="${key}"></span></a>`;
+  const rail = document.createElement('nav');
+  rail.className = 'dn-rail';
+  rail.innerHTML = `<a class="dn-logo" href="index.html"><img src="img/c/fury.webp" alt="Tibia Bounty Tracker" width="32" height="32"></a>
+    ${item('index.html', 'track', 'nav_track', active === 'bounty')}
+    ${item('index.html#chart', 'chart', 'nav_chart', false, ' dn-chart')}
+    ${item('como-usar.html', 'help', 'nav_help', active === 'help')}
+    <span class="dn-div" aria-hidden="true"></span>
+    ${item('index.html#new', 'add', 'nav_new', false, ' dn-action')}
+    <span class="dn-div" aria-hidden="true"></span>
+    ${item('apoiar.html', 'heart', 'nav_support', active === 'support')}
+    ${item('sobre.html', 'info', 'nav_about', active === 'about')}`;
   const top = document.createElement('header');
-  top.className = 'top';
-  top.innerHTML = `<div class="in">
-    <a class="brand" href="index.html"><img src="img/c/fury.webp" alt="">Tibia <span>Bounty Tracker</span></a>
-    <nav aria-label="Main">
-      <a href="index.html" data-i18n="nav_bounty"${active === 'bounty' ? ' aria-current="page"' : ''}></a>
-      <a href="como-usar.html" data-i18n="nav_help"${active === 'help' ? ' aria-current="page"' : ''}></a>
-      <a href="apoiar.html" class="support" data-i18n="nav_support"${active === 'support' ? ' aria-current="page"' : ''}></a>
-      <a href="sobre.html" data-i18n="nav_about"${active === 'about' ? ' aria-current="page"' : ''}></a>
-    </nav>
+  top.className = 'dn-top';
+  top.innerHTML = `<a class="dn-brand" href="index.html"><img src="img/c/fury.webp" alt="" width="28" height="28">Tibia <b>Bounty Tracker</b></a>
+    <div class="dn-boost" id="dnBoost" hidden></div>
     <div class="tools">
       <button type="button" class="iconbtn" id="themeBtn"></button>
       <div class="langpick">
         <button type="button" class="iconbtn langbtn" id="langBtn" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu"></button>
         <div class="langmenu" id="langMenu" hidden>${Object.entries(LANGS).map(([k, v]) => `<button type="button" data-setlang="${k}" lang="${k}">${FLAGS[k]}<span>${v}</span></button>`).join('')}</div>
       </div>
-    </div></div>`;
-  document.body.prepend(top);
+    </div>`;
+  const skip = document.querySelector('.skip');
+  if (skip) skip.after(rail, top); else document.body.prepend(rail, top);
+  document.body.classList.add('dn');
+  const newBtn = rail.querySelector('.dn-action');
+  newBtn.onclick = e => { const add = document.getElementById('add'); if (!add) return; e.preventDefault();
+    const t = document.getElementById('tracker'); if (t) t.scrollIntoView({ behavior: 'smooth' }); add.click(); };
   const ft = document.createElement('footer');
   ft.className = 'site';
   ft.innerHTML = '<div class="in"><span data-i18n="footer_1"></span><span data-i18n="footer_2"></span></div>';
@@ -91,6 +114,33 @@ function shell(active) {
     const t = isDark() ? 'light' : 'dark'; document.documentElement.dataset.theme = t;
     try { localStorage.setItem('theme', t); } catch (err) {} applyI18n(); };
   applyI18n();
+  loadBoost();
+}
+
+/* boosted creature and boss of the day, from TibiaData (public API, CORS open).
+   Cached per Tibia day: the boost changes at server save, 10:00 Berlin time. */
+let BOOST = null;
+const tibiaDay = () => new Date(Date.now() - 10 * 3600e3).toLocaleDateString('en-CA', { timeZone: 'Europe/Berlin' });
+function renderBoost() {
+  const el = document.getElementById('dnBoost');
+  if (!el || !BOOST) return;
+  const one = (x, key, href) => x ? `<a class="bst" href="${href}" target="_blank" rel="noopener" title="${escS(T(key) + ': ' + x.name)}"><img src="${escS(x.img)}" alt="" width="40" height="40" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><span><small>${T(key)}</small><b>${escS(x.name)}</b></span></a>` : '';
+  el.innerHTML = one(BOOST.c, 'boost_c', 'https://www.tibia.com/library/?subtopic=creatures' + (BOOST.c && BOOST.c.race ? '&race=' + encodeURIComponent(BOOST.c.race) : ''))
+    + one(BOOST.b, 'boost_b', 'https://www.tibia.com/library/?subtopic=boostablebosses');
+  el.hidden = !el.innerHTML;
+  document.body.classList.toggle('has-boost', !el.hidden);
+}
+function loadBoost() {
+  const day = tibiaDay();
+  try { const c = JSON.parse(localStorage.getItem('boosted-v1') || 'null'); if (c && c.day === day) { BOOST = c; renderBoost(); return; } } catch (e) {}
+  const get = u => fetch('https://api.tibiadata.com/v4/' + u).then(r => r.ok ? r.json() : null).catch(() => null);
+  Promise.all([get('creatures'), get('boostablebosses')]).then(([a, b]) => {
+    const c = a && a.creatures && a.creatures.boosted, s = b && b.boostable_bosses && b.boostable_bosses.boosted;
+    if (!c && !s) return;
+    BOOST = { day, c: c && c.name ? { name: c.name, race: c.race, img: c.image_url } : null, b: s && s.name ? { name: s.name, img: s.image_url } : null };
+    try { localStorage.setItem('boosted-v1', JSON.stringify(BOOST)); } catch (e) {}
+    renderBoost();
+  });
 }
 
 /* supporters: data/donors.json -> {donors:[{character, coins, date}]} */
