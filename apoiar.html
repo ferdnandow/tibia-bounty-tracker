@@ -65,10 +65,10 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy
   const old=b.innerHTML;try{await navigator.clipboard.writeText(t);b.textContent={pt:'Copiado!',en:'Copied!',es:'¡Copiado!',pl:'Skopiowano!'}[LANG]||'Copied!';setTimeout(()=>b.innerHTML=old,1500)}catch(_){const r=document.createRange();r.selectNodeContents(document.getElementById(b.dataset.copy));const s=getSelection();s.removeAllRanges();s.addRange(r)}});
 function rank(){
   const el=document.getElementById('rank');if(DONORS===null)return;
-  const list=rankedDonors();
-  if(!list.length){el.innerHTML=`<p class="empty">${{pt:'Ainda não há apoiadores. Seja o primeiro!',en:'No supporters yet. Be the first!',es:'Todavía no hay colaboradores. ¡Sé el primero!',pl:'Nikt jeszcze nie wsparł strony. Bądź pierwszy!'}[LANG]}</p>`;return}
+  const list=podium(3);
   el.innerHTML=`<table class="rank"><thead><tr><th>#</th><th>${{pt:'Personagem',en:'Character',es:'Personaje',pl:'Postać'}[LANG]}</th><th class="num">Tibia Coins</th></tr></thead><tbody>${
-    list.map(([n,c],i)=>`<tr><td><span class="medal${i<3?' m'+(i+1):''}">${i+1}</span></td><td>${escS(n)}</td><td class="num">${numLoc(c)}</td></tr>`).join('')}</tbody></table>`;
+    list.map((d,i)=>d?`<tr><td>${medalHtml(i)}</td><td>${escS(d[0])}</td><td class="num">${numLoc(d[1])}</td></tr>`
+      :`<tr class="open"><td>${medalHtml(i)}</td><td>---</td><td class="num">---</td></tr>`).join('')}</tbody></table>${rankedDonors().length?'':`<p class="empty">${{pt:'Ainda não há apoiadores. Seja o primeiro!',en:'No supporters yet. Be the first!',es:'Todavía no hay colaboradores. ¡Sé el primero!',pl:'Nikt jeszcze nie wsparł strony. Bądź pierwszy!'}[LANG]}</p>`}`;
 }
 document.addEventListener('langchange',rank);
 loadSupporters(rank);

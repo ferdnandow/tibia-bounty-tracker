@@ -154,13 +154,22 @@ function rankedDonors() {
   (DONORS || []).forEach(d => { if (d && d.character) tot[d.character] = (tot[d.character] || 0) + (+d.coins || 0); });
   return Object.entries(tot).sort((a, b) => b[1] - a[1]);
 }
+/* Top 3 get the gold, silver and bronze medals from the game. Empty places show "---" until someone donates. */
+const MEDAL_IMG = ['gold', 'silver', 'bronze'];
+function medalHtml(i) {
+  return i < 3 ? `<img class="tmedal" src="img/medal-${MEDAL_IMG[i]}.webp" alt="${i + 1}" width="32" height="32">` : `<span class="medal">${i + 1}</span>`;
+}
+function podium(n) {
+  const list = rankedDonors();
+  return Array.from({ length: Math.max(n, Math.min(list.length, 10)) }, (_, i) => list[i] || null);
+}
 function renderSupStrip() {
   const el = document.getElementById('sup');
   if (!el || DONORS === null) return;
-  const list = rankedDonors().slice(0, 10);
-  el.innerHTML = `<span class="t">${T('sup_title')}</span>` + (list.length
-    ? `<ol>${list.map(([n, c], i) => `<li><span class="medal${i < 3 ? ' m' + (i + 1) : ''}">${i + 1}</span>${escS(n)} <b>${numLoc(c)} TC</b></li>`).join('')}</ol>`
-    : `<span class="empty">${T('sup_empty')}</span>`) + `<a class="go" href="apoiar.html">${T('sup_go')}</a>`;
+  const list = podium(3);
+  el.innerHTML = `<span class="t">${T('sup_title')}</span><ol>${list.map((d, i) => d
+      ? `<li>${medalHtml(i)}${escS(d[0])} <b>${numLoc(d[1])} TC</b></li>`
+      : `<li class="open">${medalHtml(i)}<span>---</span></li>`).join('')}</ol>` + `<a class="go" href="apoiar.html">${T('sup_go')}</a>`;
 }
 function loadSupporters(cb) {
   fetch('data/donors.json', { cache: 'no-cache' }).then(r => r.json()).then(j => { DONORS = j.donors || []; })
