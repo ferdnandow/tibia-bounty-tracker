@@ -122,7 +122,7 @@ function shell(active) {
 let BOOST = null;
 const tibiaDay = () => new Date(Date.now() - 10 * 3600e3).toLocaleDateString('en-CA', { timeZone: 'Europe/Berlin' });
 // local sprites live in img/c/<slug>.webp; bosses are not there, so they fall back to the image from tibia.com
-const slugOf = n => String(n).toLowerCase().replace(/['’.]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const slugOf = n => String(n).toLowerCase().replace(/[.]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 function renderBoost() {
   const el = document.getElementById('dnBoost');
   if (!el || !BOOST) return;
