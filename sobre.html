@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sobre · Tibia Bounty Tracker</title>
+<link rel="icon" href="img/c/fury.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+SC:wght@500;700&family=Alegreya+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/shell.css">
+</head>
+<body>
+<main class="wrap">
+  <h1 data-lang="pt">Sobre</h1>
+  <h1 data-lang="en">About</h1>
+
+  <section class="panel prose" data-lang="pt">
+    <h2>O que é este site</h2>
+    <p>O Tibia Bounty Tracker é um site feito por fã, gratuito, para registrar suas Bounty Tasks (sistema lançado no update 15.20) e descobrir quais criaturas compensam mais. Suas tasks ficam salvas só no seu navegador: nada é enviado pra nenhum servidor. Use o botão Backup de vez em quando pra não perder nada.</p>
+    <h2>Aviso</h2>
+    <p>Este site <b>não é oficial</b> e não tem ligação com a CipSoft. <a href="https://www.tibia.com" target="_blank" rel="noopener">Tibia</a> é um jogo da <a href="https://www.cipsoft.com" target="_blank" rel="noopener">CipSoft GmbH</a>. Todo o conteúdo e as imagens do jogo são protegidos por direitos autorais da CipSoft.</p>
+    <h2>Créditos</h2>
+    <p>As listas de criaturas de cada nível da Bounty Task e as imagens vêm do <a href="https://tibia.fandom.com" target="_blank" rel="noopener">TibiaWiki</a>, cujo texto é licenciado em <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA</a>. Obrigado a todos os editores do wiki.</p>
+    <h2>Como o site se mantém</h2>
+    <p>O site é gratuito e não tem anúncios. Quem quiser pode apoiar com uma doação voluntária, em Tibia Coins ou PIX, na página <a href="apoiar.html">Apoiar</a>. É a única forma de ganho do site, e ela não dá nenhuma vantagem no jogo.</p>
+    <h2>Contato</h2>
+    <p class="contact" data-l="pt"></p>
+  </section>
+
+  <section class="panel prose" data-lang="en">
+    <h2>What this site is</h2>
+    <p>Tibia Bounty Tracker is a free, fan-made site to log your Bounty Tasks (the system added in update 15.20) and find out which creatures are worth it. Your tasks are saved only in your browser: nothing is sent to any server. Use the Backup button from time to time so you never lose them.</p>
+    <h2>Disclaimer</h2>
+    <p>This site is <b>not official</b> and is not affiliated with CipSoft. <a href="https://www.tibia.com" target="_blank" rel="noopener">Tibia</a> is a game by <a href="https://www.cipsoft.com" target="_blank" rel="noopener">CipSoft GmbH</a>. All game content and graphics are copyrighted by CipSoft.</p>
+    <h2>Credits</h2>
+    <p>The creature lists for each Bounty Task tier and the images come from <a href="https://tibia.fandom.com" target="_blank" rel="noopener">TibiaWiki</a>, whose text is licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA</a>. Thanks to every wiki editor.</p>
+    <h2>How the site is funded</h2>
+    <p>The site is free and has no ads. Anyone who wants to can support it with a voluntary donation, in Tibia Coins or PIX, on the <a href="apoiar.html">Support</a> page. That is the only income of the site, and it gives no in-game advantage.</p>
+    <h2>Contact</h2>
+    <p class="contact" data-l="en"></p>
+  </section>
+</main>
+<script src="assets/common.js"></script>
+<script>shell('about');
+function contact(c){document.querySelectorAll('.contact').forEach(p=>{const pt=p.dataset.l==='pt';const parts=[];
+  if(c.creatorName)parts.push((pt?'Feito por ':'Made by ')+'<b>'+escS(c.creatorName)+'</b>.');
+  if(c.tibiaCharacter)parts.push((pt?'Personagem no Tibia: ':'Tibia character: ')+'<b>'+escS(c.tibiaCharacter)+'</b>.');
+  if(c.contactEmail)parts.push((pt?'E-mail: ':'Email: ')+'<b>'+escS(c.contactEmail)+'</b>.');
+  p.innerHTML=parts.length?parts.join(' '):(pt?'Contato em breve.':'Contact details coming soon.')})}
+loadConfig(contact);</script>
+</body>
+</html>
