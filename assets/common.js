@@ -2,25 +2,25 @@
 const LANGS = { pt: 'Português', en: 'English', es: 'Español', pl: 'Polski' };
 const DICT = {
   pt: {
-    nav_bounty: 'Bounty Tracker', nav_support: 'Apoiar', nav_about: 'Sobre', lang_label: 'Idioma', theme_dark: 'Mudar para tema escuro', theme_light: 'Mudar para tema claro',
+    nav_bounty: 'Bounty Tracker', nav_support: 'Apoiar', nav_about: 'Sobre', nav_help: 'Como usar', lang_label: 'Idioma', theme_dark: 'Mudar para tema escuro', theme_light: 'Mudar para tema claro',
     footer_1: 'Tibia é um jogo da <a href="https://www.cipsoft.com" target="_blank" rel="noopener">CipSoft GmbH</a>. Todo o conteúdo e as imagens do jogo vêm do <a href="https://www.tibia.com" target="_blank" rel="noopener">Tibia</a> e são protegidos por direitos autorais da CipSoft.',
     footer_2: 'Site feito por fã, não é oficial e é gratuito. Dados de criaturas: <a href="https://tibia.fandom.com" target="_blank" rel="noopener">TibiaWiki</a> (CC BY-SA).',
     sup_title: 'Apoiadores', sup_empty: 'Ainda não há apoiadores. O site é grátis; se quiser ajudar, veja como.', sup_go: 'Ver como apoiar →'
   },
   en: {
-    nav_bounty: 'Bounty Tracker', nav_support: 'Support', nav_about: 'About', lang_label: 'Language', theme_dark: 'Switch to dark theme', theme_light: 'Switch to light theme',
+    nav_bounty: 'Bounty Tracker', nav_support: 'Support', nav_about: 'About', nav_help: 'How to use', lang_label: 'Language', theme_dark: 'Switch to dark theme', theme_light: 'Switch to light theme',
     footer_1: 'Tibia is a game by <a href="https://www.cipsoft.com" target="_blank" rel="noopener">CipSoft GmbH</a>. All game content and graphics come from <a href="https://www.tibia.com" target="_blank" rel="noopener">Tibia</a> and are copyrighted by CipSoft.',
     footer_2: 'Fan-made, unofficial and free. Creature data: <a href="https://tibia.fandom.com" target="_blank" rel="noopener">TibiaWiki</a> (CC BY-SA).',
     sup_title: 'Supporters', sup_empty: 'No supporters yet. The site is free; if you want to help, see how.', sup_go: 'See how to support →'
   },
   es: {
-    nav_bounty: 'Bounty Tracker', nav_support: 'Apoyar', nav_about: 'Acerca de', lang_label: 'Idioma', theme_dark: 'Cambiar a tema oscuro', theme_light: 'Cambiar a tema claro',
+    nav_bounty: 'Bounty Tracker', nav_support: 'Apoyar', nav_about: 'Acerca de', nav_help: 'Cómo usar', lang_label: 'Idioma', theme_dark: 'Cambiar a tema oscuro', theme_light: 'Cambiar a tema claro',
     footer_1: 'Tibia es un juego de <a href="https://www.cipsoft.com" target="_blank" rel="noopener">CipSoft GmbH</a>. Todo el contenido y los gráficos del juego vienen de <a href="https://www.tibia.com" target="_blank" rel="noopener">Tibia</a> y tienen copyright de CipSoft.',
     footer_2: 'Sitio hecho por fans, no oficial y gratuito. Datos de criaturas: <a href="https://tibia.fandom.com" target="_blank" rel="noopener">TibiaWiki</a> (CC BY-SA).',
     sup_title: 'Colaboradores', sup_empty: 'Todavía no hay colaboradores. El sitio es gratis; si quieres ayudar, mira cómo.', sup_go: 'Ver cómo apoyar →'
   },
   pl: {
-    nav_bounty: 'Bounty Tracker', nav_support: 'Wesprzyj', nav_about: 'O stronie', lang_label: 'Język', theme_dark: 'Przełącz na ciemny motyw', theme_light: 'Przełącz na jasny motyw',
+    nav_bounty: 'Bounty Tracker', nav_support: 'Wesprzyj', nav_about: 'O stronie', nav_help: 'Jak używać', lang_label: 'Język', theme_dark: 'Przełącz na ciemny motyw', theme_light: 'Przełącz na jasny motyw',
     footer_1: 'Tibia to gra firmy <a href="https://www.cipsoft.com" target="_blank" rel="noopener">CipSoft GmbH</a>. Cała zawartość i grafika z gry pochodzą z <a href="https://www.tibia.com" target="_blank" rel="noopener">Tibii</a> i są chronione prawami autorskimi CipSoft.',
     footer_2: 'Strona fanowska, nieoficjalna i darmowa. Dane o potworach: <a href="https://tibia.fandom.com" target="_blank" rel="noopener">TibiaWiki</a> (CC BY-SA).',
     sup_title: 'Wspierający', sup_empty: 'Nikt jeszcze nie wsparł strony. Strona jest darmowa; jeśli chcesz pomóc, zobacz jak.', sup_go: 'Zobacz, jak wesprzeć →'
@@ -63,6 +63,7 @@ function shell(active) {
     <a class="brand" href="index.html"><img src="img/c/fury.webp" alt="">Tibia <span>Bounty Tracker</span></a>
     <nav aria-label="Main">
       <a href="index.html" data-i18n="nav_bounty"${active === 'bounty' ? ' aria-current="page"' : ''}></a>
+      <a href="como-usar.html" data-i18n="nav_help"${active === 'help' ? ' aria-current="page"' : ''}></a>
       <a href="apoiar.html" class="support" data-i18n="nav_support"${active === 'support' ? ' aria-current="page"' : ''}></a>
       <a href="sobre.html" data-i18n="nav_about"${active === 'about' ? ' aria-current="page"' : ''}></a>
     </nav>

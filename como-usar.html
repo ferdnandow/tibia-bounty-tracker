@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Como usar · Tibia Bounty Tracker</title>
+<meta name="description" content="How to use Tibia Bounty Tracker: quick creature entry, automatic values, secondary creatures, the worth-it chart and backups.">
+<link rel="icon" href="img/c/fury.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+SC:wght@500;700&family=Alegreya+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/shell.css">
+<style>
+.guide{display:grid;gap:12px;max-width:860px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:grid;grid-template-columns:36px minmax(0,1fr);gap:4px 14px}
+.step .n{grid-row:span 2;width:32px;height:32px;border-radius:50%;background:var(--gold-soft);color:var(--gold);font-weight:700;display:grid;place-items:center;font-family:var(--f-num)}
+.step h2{font-size:1.15rem;margin:2px 0 0}
+.step div p{margin:0 0 .5em;max-width:68ch}
+.step div p:last-child{margin-bottom:0}
+kbd,code.k{font-family:var(--f-num);font-size:.85em;background:var(--soft);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 6px;white-space:nowrap}
+.faq{display:grid;gap:8px;max-width:860px}
+.faq details{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+.faq summary{cursor:pointer;font-weight:700;min-height:28px;display:flex;align-items:center}
+.faq details p{margin:.6em 0 0;max-width:68ch;color:var(--ink)}
+.back{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<!-- ======================= PT ======================= -->
+<div data-lang="pt" class="guide">
+  <div><h1>Como usar</h1><p class="lead">O que dá pra fazer no site e que não é óbvio só olhando a tela.</p></div>
+  <section class="step"><span class="n">1</span><h2>Escreva só um pedaço do nome</h2><div>
+    <p>No campo da criatura, digite parte do nome, tipo <code class="k">gaz</code>, e aperte <kbd>Enter</kbd> pra escolher a primeira sugestão. As setas <kbd>↑</kbd> <kbd>↓</kbd> trocam de sugestão.</p>
+    <p>As criaturas do nível da task aparecem primeiro. Se você escolher uma criatura de outro nível, o nível da linha muda sozinho.</p></div></section>
+  <section class="step"><span class="n">2</span><h2>O que o site preenche sozinho</h2><div>
+    <p>A <b>data</b>, os <b>pontos</b>, os <b>Elite pts / Dust</b> (quando você liga o Elite) e a <b>experiência</b> das tasks Master, calculada pelos kills.</p>
+    <p>Clique no <b>escudo</b> pra trocar o tipo e em <b>Elite</b> pra ligar ou desligar: os valores se ajustam na hora. Se o jogo der um número diferente, é só digitar por cima.</p></div></section>
+  <section class="step"><span class="n">3</span><h2>Tempo do jeito mais rápido</h2><div>
+    <p>Digite <code class="k">1:25</code> pra 1 hora e 25 minutos, ou só os minutos, tipo <code class="k">85</code>. Sem o tempo, a task não entra no gráfico.</p></div></section>
+  <section class="step"><span class="n">4</span><h2>Criaturas secundárias sem clicar</h2><div>
+    <p>No campo embaixo da criatura principal, digite o nome e os kills juntos, tipo <code class="k">breach 335</code>, e aperte <kbd>Enter</kbd>. O campo fica pronto pra próxima.</p>
+    <p>Se digitar só o nome e apertar <kbd>Enter</kbd>, o site completa o nome e espera os kills. Um número sozinho vai pra última criatura que está sem kills. Pra corrigir, clique no número da etiqueta; pra remover, no <b>×</b>.</p></div></section>
+  <section class="step"><span class="n">5</span><h2>Como ler o gráfico “O que compensa”</h2><div>
+    <p>Ele usa só as tasks com tempo anotado e precisa de pelo menos duas criaturas diferentes. A <b>nota de 0 a 100</b> é metade velocidade (kills por hora) e metade loot por hora, comparadas com a sua melhor criatura.</p>
+    <p>Troque entre <b>Overall</b>, <b>Kills/hora</b> e <b>Loot/hora</b> nos botões. Passe o mouse numa barra pra ver os números. Se aparecer “confira o tempo”, aquela task tem um tempo que parece errado e fica fora da conta.</p></div></section>
+  <section class="step"><span class="n">6</span><h2>Organize a tabela do seu jeito</h2><div>
+    <p>Clique no título de uma coluna pra ordenar; clique de novo pra inverter. Use o filtro pra achar uma criatura, inclusive as secundárias.</p>
+    <p>Em <b>Opções de exibição</b> você escolhe quais colunas e quadros aparecem. Esconder não apaga nada.</p></div></section>
+  <section class="step"><span class="n">7</span><h2>Guarde seus dados</h2><div>
+    <p>Suas tasks ficam <b>só no seu navegador</b>. Em <b>Backup</b>, baixe o arquivo ou copie o texto de vez em quando. Pra passar pra outro PC ou navegador, abra o site lá e use <b>Restaurar</b>.</p>
+    <p><b>Copiar tabela</b> copia tudo num formato que dá pra colar no Google Sheets ou no Excel.</p></div></section>
+
+  <h2 style="margin-top:10px">Perguntas rápidas</h2>
+  <div class="faq">
+    <details><summary>Alguém vê as minhas tasks?</summary><p>Não. Nada é enviado pra nenhum servidor. Elas ficam guardadas só no navegador onde você anotou.</p></details>
+    <details><summary>Limpei o histórico e minhas tasks sumiram. E agora?</summary><p>Se você tiver um backup, use <b>Backup → Restaurar</b>. Sem backup, não tem como recuperar. Por isso vale fazer um de vez em quando.</p></details>
+    <details><summary>Por que Silver, Gold, Platinum e Elite não mudam o gráfico?</summary><p>Porque eles multiplicam a recompensa da task, não a velocidade de matar nem o loot. O gráfico compara criaturas, então só olha kills e loot por hora.</p></details>
+    <details><summary>O loot é bruto ou líquido?</summary><p>Líquido: anote o loot da hunt já descontando os supplies, como aparece no analyzer.</p></details>
+    <details><summary>Uma criatura nova não aparece na sugestão.</summary><p>A lista é atualizada depois de cada update do Tibia. Enquanto isso, dá pra digitar o nome inteiro: a task é salva normalmente, só fica marcada em vermelho.</p></details>
+  </div>
+  <p><a class="back" href="index.html">← Voltar para o tracker</a></p>
+</div>
+
+<!-- ======================= EN ======================= -->
+<div data-lang="en" class="guide">
+  <div><h1>How to use</h1><p class="lead">What the site can do that isn't obvious from the screen.</p></div>
+  <section class="step"><span class="n">1</span><h2>Type just part of the name</h2><div>
+    <p>In the creature field, type part of the name, like <code class="k">gaz</code>, and press <kbd>Enter</kbd> to pick the first suggestion. The <kbd>↑</kbd> <kbd>↓</kbd> keys move between suggestions.</p>
+    <p>Creatures from the task's tier show first. If you pick a creature from another tier, the row's tier changes by itself.</p></div></section>
+  <section class="step"><span class="n">2</span><h2>What the site fills in for you</h2><div>
+    <p>The <b>date</b>, the <b>points</b>, the <b>Elite pts / Dust</b> (when you turn Elite on) and the <b>experience</b> of Master tasks, worked out from the kills.</p>
+    <p>Click the <b>shield</b> to change the type and <b>Elite</b> to turn it on or off: the values update at once. If the game gives a different number, just type over it.</p></div></section>
+  <section class="step"><span class="n">3</span><h2>The quickest way to enter time</h2><div>
+    <p>Type <code class="k">1:25</code> for 1 hour 25 minutes, or just the minutes, like <code class="k">85</code>. Without a time, the task stays out of the chart.</p></div></section>
+  <section class="step"><span class="n">4</span><h2>Secondary creatures without clicking</h2><div>
+    <p>In the field under the main creature, type the name and the kills together, like <code class="k">breach 335</code>, and press <kbd>Enter</kbd>. The field is ready for the next one.</p>
+    <p>Type only the name and press <kbd>Enter</kbd> and the site completes it and waits for the kills. A number on its own goes to the last creature without kills. To fix kills, click the number on the tag; to remove it, click the <b>×</b>.</p></div></section>
+  <section class="step"><span class="n">5</span><h2>Reading the “What's worth it” chart</h2><div>
+    <p>It uses only tasks with a time logged and needs at least two different creatures. The <b>0 to 100 score</b> is half speed (kills per hour) and half loot per hour, compared with your best creature.</p>
+    <p>Switch between <b>Overall</b>, <b>Kills/hour</b> and <b>Loot/hour</b> with the buttons. Hover a bar to see its numbers. “Check time” means that task's time looks wrong, so it is left out.</p></div></section>
+  <section class="step"><span class="n">6</span><h2>Arrange the table your way</h2><div>
+    <p>Click a column title to sort; click again to reverse. Use the filter to find a creature, secondary ones included.</p>
+    <p><b>Display options</b> lets you choose which columns and cards show. Hiding deletes nothing.</p></div></section>
+  <section class="step"><span class="n">7</span><h2>Keep your data safe</h2><div>
+    <p>Your tasks live <b>only in your browser</b>. In <b>Backup</b>, download the file or copy the text from time to time. To move to another PC or browser, open the site there and use <b>Restore</b>.</p>
+    <p><b>Copy table</b> copies everything in a format you can paste into Google Sheets or Excel.</p></div></section>
+
+  <h2 style="margin-top:10px">Quick questions</h2>
+  <div class="faq">
+    <details><summary>Can anyone see my tasks?</summary><p>No. Nothing is sent to any server. They are kept only in the browser where you logged them.</p></details>
+    <details><summary>I cleared my history and my tasks are gone. Now what?</summary><p>If you have a backup, use <b>Backup → Restore</b>. Without one there is no way to get them back, so make one from time to time.</p></details>
+    <details><summary>Why don't Silver, Gold, Platinum and Elite change the chart?</summary><p>They multiply the task's reward, not the kill speed or the loot. The chart compares creatures, so it only looks at kills and loot per hour.</p></details>
+    <details><summary>Is loot gross or net?</summary><p>Net: log the hunt's loot after supplies, as the analyzer shows it.</p></details>
+    <details><summary>A new creature doesn't show in the suggestions.</summary><p>The list is updated after each Tibia update. Until then you can type the full name: the task saves normally, it just shows in red.</p></details>
+  </div>
+  <p><a class="back" href="index.html">← Back to the tracker</a></p>
+</div>
+
+<!-- ======================= ES ======================= -->
+<div data-lang="es" class="guide">
+  <div><h1>Cómo usar</h1><p class="lead">Lo que el sitio puede hacer y no es obvio solo mirando la pantalla.</p></div>
+  <section class="step"><span class="n">1</span><h2>Escribe solo una parte del nombre</h2><div>
+    <p>En el campo de la criatura, escribe parte del nombre, como <code class="k">gaz</code>, y pulsa <kbd>Enter</kbd> para elegir la primera sugerencia. Las teclas <kbd>↑</kbd> <kbd>↓</kbd> cambian de sugerencia.</p>
+    <p>Las criaturas del nivel de la task salen primero. Si eliges una criatura de otro nivel, el nivel de la fila cambia solo.</p></div></section>
+  <section class="step"><span class="n">2</span><h2>Lo que el sitio rellena solo</h2><div>
+    <p>La <b>fecha</b>, los <b>puntos</b>, los <b>Elite pts / Dust</b> (cuando activas Elite) y la <b>experiencia</b> de las tasks Master, calculada con los kills.</p>
+    <p>Haz clic en el <b>escudo</b> para cambiar el tipo y en <b>Elite</b> para activarlo o desactivarlo: los valores se ajustan al momento. Si el juego da otro número, escríbelo encima.</p></div></section>
+  <section class="step"><span class="n">3</span><h2>La forma más rápida de poner el tiempo</h2><div>
+    <p>Escribe <code class="k">1:25</code> para 1 hora y 25 minutos, o solo los minutos, como <code class="k">85</code>. Sin tiempo, la task no entra en el gráfico.</p></div></section>
+  <section class="step"><span class="n">4</span><h2>Criaturas secundarias sin hacer clic</h2><div>
+    <p>En el campo bajo la criatura principal, escribe el nombre y los kills juntos, como <code class="k">breach 335</code>, y pulsa <kbd>Enter</kbd>. El campo queda listo para la siguiente.</p>
+    <p>Si escribes solo el nombre y pulsas <kbd>Enter</kbd>, el sitio lo completa y espera los kills. Un número solo va a la última criatura sin kills. Para corregir, haz clic en el número de la etiqueta; para quitarla, en la <b>×</b>.</p></div></section>
+  <section class="step"><span class="n">5</span><h2>Cómo leer el gráfico “Qué vale la pena”</h2><div>
+    <p>Usa solo las tasks con tiempo anotado y necesita al menos dos criaturas distintas. La <b>nota de 0 a 100</b> es mitad velocidad (kills por hora) y mitad loot por hora, comparadas con tu mejor criatura.</p>
+    <p>Cambia entre <b>Overall</b>, <b>Kills/hora</b> y <b>Loot/hora</b> con los botones. Pasa el ratón por una barra para ver sus números. “Revisa el tiempo” significa que el tiempo de esa task parece erróneo y queda fuera del cálculo.</p></div></section>
+  <section class="step"><span class="n">6</span><h2>Ordena la tabla a tu manera</h2><div>
+    <p>Haz clic en el título de una columna para ordenar; otra vez para invertir. Usa el filtro para encontrar una criatura, también las secundarias.</p>
+    <p>En <b>Opciones de vista</b> eliges qué columnas y tarjetas se muestran. Ocultar no borra nada.</p></div></section>
+  <section class="step"><span class="n">7</span><h2>Guarda tus datos</h2><div>
+    <p>Tus tasks se guardan <b>solo en tu navegador</b>. En <b>Copia de seguridad</b>, descarga el archivo o copia el texto de vez en cuando. Para pasar a otro PC o navegador, abre el sitio allí y usa <b>Restaurar</b>.</p>
+    <p><b>Copiar tabla</b> copia todo en un formato que puedes pegar en Google Sheets o Excel.</p></div></section>
+
+  <h2 style="margin-top:10px">Preguntas rápidas</h2>
+  <div class="faq">
+    <details><summary>¿Alguien ve mis tasks?</summary><p>No. No se envía nada a ningún servidor. Se guardan solo en el navegador donde las anotaste.</p></details>
+    <details><summary>Borré el historial y mis tasks desaparecieron. ¿Y ahora?</summary><p>Si tienes una copia, usa <b>Copia de seguridad → Restaurar</b>. Sin copia no hay forma de recuperarlas, así que haz una de vez en cuando.</p></details>
+    <details><summary>¿Por qué Silver, Gold, Platinum y Elite no cambian el gráfico?</summary><p>Multiplican la recompensa de la task, no la velocidad de matar ni el loot. El gráfico compara criaturas, así que solo mira kills y loot por hora.</p></details>
+    <details><summary>¿El loot es bruto o neto?</summary><p>Neto: anota el loot de la hunt ya descontando los supplies, como lo muestra el analyzer.</p></details>
+    <details><summary>Una criatura nueva no aparece en las sugerencias.</summary><p>La lista se actualiza después de cada update de Tibia. Mientras tanto puedes escribir el nombre completo: la task se guarda igual, solo aparece en rojo.</p></details>
+  </div>
+  <p><a class="back" href="index.html">← Volver al tracker</a></p>
+</div>
+
+<!-- ======================= PL ======================= -->
+<div data-lang="pl" class="guide">
+  <div><h1>Jak używać</h1><p class="lead">Co potrafi strona, a czego nie widać na pierwszy rzut oka.</p></div>
+  <section class="step"><span class="n">1</span><h2>Wpisz tylko część nazwy</h2><div>
+    <p>W polu potwora wpisz część nazwy, np. <code class="k">gaz</code>, i naciśnij <kbd>Enter</kbd>, żeby wybrać pierwszą podpowiedź. Klawisze <kbd>↑</kbd> <kbd>↓</kbd> zmieniają podpowiedź.</p>
+    <p>Najpierw pokazują się potwory z poziomu taska. Jeśli wybierzesz potwora z innego poziomu, poziom wiersza zmieni się sam.</p></div></section>
+  <section class="step"><span class="n">2</span><h2>Co strona uzupełnia sama</h2><div>
+    <p><b>Datę</b>, <b>punkty</b>, <b>Elite pts / Dust</b> (po włączeniu Elite) i <b>doświadczenie</b> z tasków Master, liczone z killi.</p>
+    <p>Kliknij <b>tarczę</b>, żeby zmienić typ, i <b>Elite</b>, żeby go włączyć lub wyłączyć: wartości od razu się zmienią. Jeśli gra pokaże inną liczbę, po prostu ją wpisz.</p></div></section>
+  <section class="step"><span class="n">3</span><h2>Najszybszy sposób na czas</h2><div>
+    <p>Wpisz <code class="k">1:25</code> dla 1 godziny i 25 minut albo same minuty, np. <code class="k">85</code>. Task bez czasu nie trafia na wykres.</p></div></section>
+  <section class="step"><span class="n">4</span><h2>Dodatkowe potwory bez klikania</h2><div>
+    <p>W polu pod głównym potworem wpisz nazwę i kille razem, np. <code class="k">breach 335</code>, i naciśnij <kbd>Enter</kbd>. Pole jest od razu gotowe na następnego.</p>
+    <p>Jeśli wpiszesz samą nazwę i naciśniesz <kbd>Enter</kbd>, strona ją uzupełni i poczeka na kille. Sama liczba trafia do ostatniego potwora bez killi. Żeby poprawić kille, kliknij liczbę na etykiecie; żeby usunąć, kliknij <b>×</b>.</p></div></section>
+  <section class="step"><span class="n">5</span><h2>Jak czytać wykres „Co się opłaca”</h2><div>
+    <p>Wykres używa tylko tasków z zapisanym czasem i potrzebuje co najmniej dwóch różnych potworów. <b>Ocena od 0 do 100</b> to w połowie szybkość (kille na godzinę), a w połowie loot na godzinę, w porównaniu z Twoim najlepszym potworem.</p>
+    <p>Przełączaj między <b>Overall</b>, <b>Kille/godz.</b> i <b>Loot/godz.</b> przyciskami. Najedź na pasek, żeby zobaczyć liczby. „Sprawdź czas” oznacza, że czas tego taska wygląda na błędny, więc jest pominięty.</p></div></section>
+  <section class="step"><span class="n">6</span><h2>Ułóż tabelę po swojemu</h2><div>
+    <p>Kliknij tytuł kolumny, żeby sortować; kliknij ponownie, żeby odwrócić. Filtr znajdzie potwora, także dodatkowego.</p>
+    <p>W <b>Opcjach widoku</b> wybierasz, które kolumny i karty są widoczne. Ukrycie niczego nie usuwa.</p></div></section>
+  <section class="step"><span class="n">7</span><h2>Zabezpiecz swoje dane</h2><div>
+    <p>Twoje taski są zapisane <b>tylko w Twojej przeglądarce</b>. W <b>Kopii zapasowej</b> co jakiś czas pobierz plik albo skopiuj tekst. Żeby przenieść je na inny komputer lub przeglądarkę, otwórz tam stronę i użyj <b>Przywróć</b>.</p>
+    <p><b>Kopiuj tabelę</b> kopiuje wszystko w formacie, który wkleisz do Google Sheets albo Excela.</p></div></section>
+
+  <h2 style="margin-top:10px">Szybkie pytania</h2>
+  <div class="faq">
+    <details><summary>Czy ktoś widzi moje taski?</summary><p>Nie. Nic nie jest wysyłane na żaden serwer. Są zapisane tylko w przeglądarce, w której je wpisałeś.</p></details>
+    <details><summary>Wyczyściłem historię i taski zniknęły. Co teraz?</summary><p>Jeśli masz kopię, użyj <b>Kopia zapasowa → Przywróć</b>. Bez kopii nie da się ich odzyskać, więc rób ją co jakiś czas.</p></details>
+    <details><summary>Dlaczego Silver, Gold, Platinum i Elite nie zmieniają wykresu?</summary><p>Mnożą nagrodę za task, a nie szybkość zabijania ani loot. Wykres porównuje potwory, więc patrzy tylko na kille i loot na godzinę.</p></details>
+    <details><summary>Loot brutto czy netto?</summary><p>Netto: wpisz loot z polowania po odjęciu supplies, tak jak pokazuje analyzer.</p></details>
+    <details><summary>Nowego potwora nie ma w podpowiedziach.</summary><p>Lista jest aktualizowana po każdym updacie Tibii. Do tego czasu możesz wpisać pełną nazwę: task zapisze się normalnie, tylko będzie zaznaczony na czerwono.</p></details>
+  </div>
+  <p><a class="back" href="index.html">← Wróć do trackera</a></p>
+</div>
+
+</main>
+<script src="assets/common.js"></script>
+<script>shell('help');</script>
+</body>
+</html>
