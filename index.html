@@ -265,7 +265,7 @@ function render(){
 function stats(){
   const v=view();const E=v.reduce((s,r)=>s+(+r.e||0),0),P=v.reduce((s,r)=>s+(+r.p||0),0),M=v.reduce((s,r)=>s+(+r.m||0),0),K=v.reduce((s,r)=>s+(+r.k||0)+(r.s||[]).reduce((a,x)=>a+(+x.k||0),0),0),Lt=v.reduce((s,r)=>s+(+r.l||0),0),SU=v.reduce((s,r)=>s+(+r.su||0),0),DU=v.reduce((s,r)=>s+duOf(r),0);
   const timed=v.filter(r=>r.m),eh=timed.length?timed.reduce((s,r)=>s+(+r.e||0),0)/(timed.reduce((s,r)=>s+r.m,0)/60):0;
-  const all={tasks:['Tasks',fmt(v.length)],exp:['Total experience',fmt(E),1],loot:['Total loot',fmt(Lt)+' gp',1],supplies:['Total supplies',fmt(SU)+' gp'],profit:['Total profit',fmt(Lt-SU)+' gp',1],pts:['Points earned',fmt(P),1],dust:['Elite pts / Dust',fmt(DU)],time:['Total time',showTime(M)||'0:00'],kills:['Kills',fmt(K)]};
+  const all={tasks:['Tasks',fmt(v.length)],exp:['Total experience',fmt(E),1],loot:['Total loot',fmt(Lt)+' gp',1],supplies:['Total supplies',fmt(SU)+' gp'],profit:['Total profit',fmt(Lt-SU)+' gp',1],pts:['Points earned',fmt(P),1],dust:['Elite pts / Dust',fmt(DU)],kills:['Kills',fmt(K)]};
   const on=Object.keys(all).filter(k=>OPT.stats[k]);
   $('stats').hidden=!on.length;
   $('stats').innerHTML=on.map(k=>{const [l,val,h]=all[k];return `<div class="stat${h?' hl':''}"><div class="l">${l}</div><div class="v">${val}</div></div>`}).join('');
@@ -405,9 +405,9 @@ $('bkConfirm').onclick=()=>{if(!pending)return;try{if(!isExample)localStorage.se
   if(pending.opts){Object.assign(OPT.stats,pending.opts.stats||{});Object.assign(OPT.cols,pending.opts.cols||{});try{localStorage.setItem('bounty-opts-v1',JSON.stringify(OPT))}catch(e){}opts();applyCols()}
   save();render();$('bkConfirm').hidden=$('bkCancel').hidden=true;bkMsg(`Restored ${rows.length} task${rows.length===1?'':'s'}.`,true);pending=null;$('bkText').value=''};
 
-const STAT_L={tasks:'Tasks',exp:'Total experience',loot:'Total loot',supplies:'Total supplies',profit:'Total profit',pts:'Points earned',dust:'Elite pts / Dust',chart:'Worth-it chart',time:'Total time',kills:'Kills'};
+const STAT_L={tasks:'Tasks',exp:'Total experience',loot:'Total loot',supplies:'Total supplies',profit:'Total profit',pts:'Points earned',dust:'Elite pts / Dust',chart:'Worth-it chart',kills:'Kills'};
 const COL_L={d:'Date',t:'Tier',y:'Type',el:'Elite',k:'Kills',e:'Experience',l:'Loot',su:'Supplies',pr:'Profit',p:'Points',du:'Elite pts / Dust',m:'Time',sec:'Secondary creatures'};
-let OPT={stats:{tasks:false,exp:true,loot:true,supplies:false,profit:true,pts:false,dust:false,chart:true,time:false,kills:false},cols:{d:true,t:true,y:true,el:true,du:true,k:true,e:true,l:true,su:true,pr:true,p:true,m:true,sec:true}};
+let OPT={stats:{tasks:false,exp:true,loot:true,supplies:false,profit:true,pts:false,dust:false,chart:true,kills:false},cols:{d:true,t:true,y:true,el:true,du:true,k:true,e:true,l:true,su:true,pr:true,p:true,m:true,sec:true}};
 try{const o=JSON.parse(localStorage.getItem('bounty-opts-v1')||'null');if(o){Object.assign(OPT.stats,o.stats||{});Object.assign(OPT.cols,o.cols||{})}}catch(e){}
 function applyCols(){const t=$('tbl');Object.keys(COL_L).forEach(k=>t.classList.toggle('h-'+k,!OPT.cols[k]))}
 function opts(){
