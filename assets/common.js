@@ -2,25 +2,25 @@
 const LANGS = { pt: 'Português', en: 'English', es: 'Español', pl: 'Polski' };
 const DICT = {
   pt: {
-    boost_c: 'Criatura boostada', boost_b: 'Boss boostado', nav_track: 'Tracker', nav_chart: 'Gráfico', nav_new: 'Nova task', nav_main: 'Menu principal', nav_bounty: 'Bounty Tracker', nav_support: 'Apoiar', nav_about: 'Sobre', nav_help: 'Como usar', lang_label: 'Idioma', theme_dark: 'Mudar para tema escuro', theme_light: 'Mudar para tema claro',
+    nav_login: 'Entrar', boost_c: 'Criatura boostada', boost_b: 'Boss boostado', nav_track: 'Tracker', nav_chart: 'Gráfico', nav_new: 'Nova task', nav_main: 'Menu principal', nav_bounty: 'Bounty Tracker', nav_support: 'Apoiar', nav_about: 'Sobre', nav_help: 'Como usar', lang_label: 'Idioma', theme_dark: 'Mudar para tema escuro', theme_light: 'Mudar para tema claro',
     footer_1: 'Tibia é um jogo da <a href="https://www.cipsoft.com" target="_blank" rel="noopener">CipSoft GmbH</a>. Todo o conteúdo e as imagens do jogo vêm do <a href="https://www.tibia.com" target="_blank" rel="noopener">Tibia</a> e são protegidos por direitos autorais da CipSoft.',
     footer_2: 'Site feito por fã, não é oficial e é gratuito. Dados de criaturas: <a href="https://tibia.fandom.com" target="_blank" rel="noopener">TibiaWiki</a> (CC BY-SA).',
     sup_title: 'Apoiadores', sup_empty: 'Ainda não há apoiadores. O site é grátis; se quiser ajudar, veja como.', sup_go: 'Ver como apoiar →'
   },
   en: {
-    boost_c: 'Boosted creature', boost_b: 'Boosted boss', nav_track: 'Tracker', nav_chart: 'Chart', nav_new: 'New task', nav_main: 'Main menu', nav_bounty: 'Bounty Tracker', nav_support: 'Support', nav_about: 'About', nav_help: 'How to use', lang_label: 'Language', theme_dark: 'Switch to dark theme', theme_light: 'Switch to light theme',
+    nav_login: 'Sign in', boost_c: 'Boosted creature', boost_b: 'Boosted boss', nav_track: 'Tracker', nav_chart: 'Chart', nav_new: 'New task', nav_main: 'Main menu', nav_bounty: 'Bounty Tracker', nav_support: 'Support', nav_about: 'About', nav_help: 'How to use', lang_label: 'Language', theme_dark: 'Switch to dark theme', theme_light: 'Switch to light theme',
     footer_1: 'Tibia is a game by <a href="https://www.cipsoft.com" target="_blank" rel="noopener">CipSoft GmbH</a>. All game content and graphics come from <a href="https://www.tibia.com" target="_blank" rel="noopener">Tibia</a> and are copyrighted by CipSoft.',
     footer_2: 'Fan-made, unofficial and free. Creature data: <a href="https://tibia.fandom.com" target="_blank" rel="noopener">TibiaWiki</a> (CC BY-SA).',
     sup_title: 'Supporters', sup_empty: 'No supporters yet. The site is free; if you want to help, see how.', sup_go: 'See how to support →'
   },
   es: {
-    boost_c: 'Criatura boosteada', boost_b: 'Boss boosteado', nav_track: 'Tracker', nav_chart: 'Gráfico', nav_new: 'Nueva task', nav_main: 'Menú principal', nav_bounty: 'Bounty Tracker', nav_support: 'Apoyar', nav_about: 'Acerca de', nav_help: 'Cómo usar', lang_label: 'Idioma', theme_dark: 'Cambiar a tema oscuro', theme_light: 'Cambiar a tema claro',
+    nav_login: 'Iniciar sesión', boost_c: 'Criatura boosteada', boost_b: 'Boss boosteado', nav_track: 'Tracker', nav_chart: 'Gráfico', nav_new: 'Nueva task', nav_main: 'Menú principal', nav_bounty: 'Bounty Tracker', nav_support: 'Apoyar', nav_about: 'Acerca de', nav_help: 'Cómo usar', lang_label: 'Idioma', theme_dark: 'Cambiar a tema oscuro', theme_light: 'Cambiar a tema claro',
     footer_1: 'Tibia es un juego de <a href="https://www.cipsoft.com" target="_blank" rel="noopener">CipSoft GmbH</a>. Todo el contenido y los gráficos del juego vienen de <a href="https://www.tibia.com" target="_blank" rel="noopener">Tibia</a> y tienen copyright de CipSoft.',
     footer_2: 'Sitio hecho por fans, no oficial y gratuito. Datos de criaturas: <a href="https://tibia.fandom.com" target="_blank" rel="noopener">TibiaWiki</a> (CC BY-SA).',
     sup_title: 'Colaboradores', sup_empty: 'Todavía no hay colaboradores. El sitio es gratis; si quieres ayudar, mira cómo.', sup_go: 'Ver cómo apoyar →'
   },
   pl: {
-    boost_c: 'Boostowany potwór', boost_b: 'Boostowany boss', nav_track: 'Tracker', nav_chart: 'Wykres', nav_new: 'Nowy task', nav_main: 'Menu główne', nav_bounty: 'Bounty Tracker', nav_support: 'Wesprzyj', nav_about: 'O stronie', nav_help: 'Jak używać', lang_label: 'Język', theme_dark: 'Przełącz na ciemny motyw', theme_light: 'Przełącz na jasny motyw',
+    nav_login: 'Zaloguj się', boost_c: 'Boostowany potwór', boost_b: 'Boostowany boss', nav_track: 'Tracker', nav_chart: 'Wykres', nav_new: 'Nowy task', nav_main: 'Menu główne', nav_bounty: 'Bounty Tracker', nav_support: 'Wesprzyj', nav_about: 'O stronie', nav_help: 'Jak używać', lang_label: 'Język', theme_dark: 'Przełącz na ciemny motyw', theme_light: 'Przełącz na jasny motyw',
     footer_1: 'Tibia to gra firmy <a href="https://www.cipsoft.com" target="_blank" rel="noopener">CipSoft GmbH</a>. Cała zawartość i grafika z gry pochodzą z <a href="https://www.tibia.com" target="_blank" rel="noopener">Tibii</a> i są chronione prawami autorskimi CipSoft.',
     footer_2: 'Strona fanowska, nieoficjalna i darmowa. Dane o potworach: <a href="https://tibia.fandom.com" target="_blank" rel="noopener">TibiaWiki</a> (CC BY-SA).',
     sup_title: 'Wspierający', sup_empty: 'Nikt jeszcze nie wsparł strony. Strona jest darmowa; jeśli chcesz pomóc, zobacz jak.', sup_go: 'Zobacz, jak wesprzeć →'
@@ -53,6 +53,8 @@ function applyI18n() {
   const lb = document.getElementById('langBtn');
   if (lb) { lb.innerHTML = FLAGS[LANG] + `<span>${LANG.toUpperCase()}</span><svg viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>`; lb.setAttribute('aria-label', T('lang_label') + ': ' + LANGS[LANG]);
     document.querySelectorAll('[data-setlang]').forEach(b => b.setAttribute('aria-current', String(b.dataset.setlang === LANG))); }
+  const lg = document.querySelector('.loginbtn');
+  if (lg) lg.setAttribute('aria-label', T('nav_login'));
   const rl = document.querySelector('.dn-rail');
   if (rl) rl.setAttribute('aria-label', T('nav_main'));
   renderBoost();
@@ -86,6 +88,7 @@ function shell(active) {
   top.innerHTML = `<a class="dn-brand" href="index.html"><img src="img/c/fury.webp" alt="" width="28" height="28">Tibia <b>Bounty Tracker</b></a>
     <div class="dn-boost" id="dnBoost" hidden></div>
     <div class="tools">
+      <a class="iconbtn loginbtn" href="entrar.html"${active === 'login' ? ' aria-current="page"' : ''}><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span data-i18n="nav_login"></span></a>
       <button type="button" class="iconbtn" id="themeBtn"></button>
       <div class="langpick">
         <button type="button" class="iconbtn langbtn" id="langBtn" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu"></button>
@@ -178,5 +181,5 @@ function loadSupporters(cb) {
 }
 document.addEventListener('langchange', renderSupStrip);
 
-/* site settings: data/site.json -> {tibiaCharacter, pixKey, creatorName, contactEmail} */
+/* site settings: data/site.json -> {tibiaCharacter, creatorName, contactEmail} */
 function loadConfig(cb) { fetch('data/site.json', { cache: 'no-cache' }).then(r => r.json()).catch(() => ({})).then(c => cb(c || {})); }

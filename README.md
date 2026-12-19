@@ -25,7 +25,7 @@ Add an entry to `data/donors.json` (the same character can appear more than once
 Fill in `data/site.json` to show the donation options and contact details:
 
 ```json
-{ "tibiaCharacter": "Character that receives Tibia Coins", "pixKey": "random PIX key or email", "creatorName": "Your name or nickname", "contactEmail": "site email" }
+{ "tibiaCharacter": "Character that receives Tibia Coins", "creatorName": "Your name or nickname", "contactEmail": "site email" }
 ```
 
 Empty fields are hidden on the site.

@@ -18,10 +18,10 @@
     <h1 data-lang="en">Support the site</h1>
     <h1 data-lang="es">Apoya el sitio</h1>
     <h1 data-lang="pl">Wesprzyj stronę</h1>
-    <p class="lead" data-lang="pt">O Tibia Bounty Tracker é e sempre vai ser gratuito, sem anúncios e sem nada pago. Doar é totalmente opcional: as doações ajudam a manter o site no ar, cobrir os custos e incentivar o criador a continuar atualizando o site a cada update do Tibia. As Tibia Coins vão para o personagem do criador; o PIX ajuda com o domínio. Quem doa não ganha nenhuma vantagem no jogo nem no site, só o nome no ranking de apoiadores.</p>
-    <p class="lead" data-lang="en">Tibia Bounty Tracker is and will stay free, with no ads and nothing paid. Donating is completely optional: donations help keep the site online, cover its costs and keep the creator updating it with every Tibia update. Tibia Coins go to the creator’s character; PIX helps with the domain. Donors get no advantage in the game or on the site, just their name in the supporters ranking.</p>
-    <p class="lead" data-lang="es">Tibia Bounty Tracker es y seguirá siendo gratis, sin anuncios y sin nada de pago. Donar es totalmente opcional: las donaciones ayudan a mantener el sitio en línea, cubrir sus costos y animar al creador a seguir actualizándolo con cada update de Tibia. Las Tibia Coins van al personaje del creador; el PIX ayuda con el dominio. Quien dona no obtiene ninguna ventaja en el juego ni en el sitio, solo su nombre en el ranking de colaboradores.</p>
-    <p class="lead" data-lang="pl">Tibia Bounty Tracker jest i zawsze będzie darmowy, bez reklam i bez płatnych funkcji. Wsparcie jest całkowicie dobrowolne: datki pomagają utrzymać stronę, pokryć jej koszty i motywują twórcę do aktualizowania jej po każdym updacie Tibii. Tibia Coins trafiają na postać twórcy; PIX pomaga opłacić domenę. Wspierający nie dostają żadnej przewagi w grze ani na stronie, tylko swoje imię w rankingu wspierających.</p>
+    <p class="lead" data-lang="pt">O Tibia Bounty Tracker é gratuito. Doar Tibia Coins não é obrigatório, mas ajuda muito: as coins ajudam a pagar o domínio e o servidor, que vamos precisar para o login com conta. Quem doa não ganha nenhuma vantagem no jogo nem no site, só o nome no ranking de apoiadores.</p>
+    <p class="lead" data-lang="en">Tibia Bounty Tracker is free. Donating Tibia Coins is not required, but it helps a lot: coins help pay for the domain and the server we need for account login. Donors get no advantage in the game or on the site, just their name in the supporters ranking.</p>
+    <p class="lead" data-lang="es">Tibia Bounty Tracker es gratis. Donar Tibia Coins no es obligatorio, pero ayuda mucho: las coins ayudan a pagar el dominio y el servidor que necesitamos para el inicio de sesión con cuenta. Quien dona no obtiene ninguna ventaja en el juego ni en el sitio, solo su nombre en el ranking de colaboradores.</p>
+    <p class="lead" data-lang="pl">Tibia Bounty Tracker jest darmowy. Wsparcie w Tibia Coins nie jest obowiązkowe, ale bardzo pomaga: coinsy pomagają opłacić domenę i serwer, których potrzebujemy do logowania na konto. Wspierający nie dostają żadnej przewagi w grze ani na stronie, tylko swoje imię w rankingu wspierających.</p>
   </div>
 
   <div class="donate">
@@ -33,17 +33,9 @@
       <p data-lang="pl">Przekaż Tibia Coins w sklepie w grze na postać poniżej. Twoja postać trafi do rankingu wspierających.</p>
       <div class="copybox"><code id="char"></code><button class="btn" type="button" data-copy="char"><span data-lang="pt">Copiar</span><span data-lang="en">Copy</span><span data-lang="es">Copiar</span><span data-lang="pl">Kopiuj</span></button></div>
     </section>
-    <section class="way" id="wayPix">
-      <h2>PIX</h2>
-      <p data-lang="pt">Para quem está no Brasil. Se quiser aparecer no ranking, mande o nome do seu personagem na mensagem do PIX.</p>
-      <p data-lang="en">Brazil only. Add your character name to the PIX message to appear in the ranking.</p>
-      <p data-lang="es">Solo para Brasil. Pon el nombre de tu personaje en el mensaje del PIX para aparecer en el ranking.</p>
-      <p data-lang="pl">Tylko w Brazylii. Wpisz nazwę swojej postaci w wiadomości PIX, żeby pojawić się w rankingu.</p>
-      <div class="copybox"><code id="pix"></code><button class="btn" type="button" data-copy="pix"><span data-lang="pt">Copiar</span><span data-lang="en">Copy</span><span data-lang="es">Copiar</span><span data-lang="pl">Kopiuj</span></button></div>
-    </section>
   </div>
 
-  <p class="lead" id="soon" hidden><span data-lang="pt">As formas de doação vão aparecer aqui em breve.</span><span data-lang="en">Donation options will show up here soon.</span><span data-lang="es">Las formas de donar aparecerán aquí pronto.</span><span data-lang="pl">Sposoby wsparcia pojawią się tu wkrótce.</span></p>
+  <p class="lead" id="soon" hidden><span data-lang="pt">O personagem que recebe as Tibia Coins vai aparecer aqui em breve.</span><span data-lang="en">The character that receives Tibia Coins will show up here soon.</span><span data-lang="es">El personaje que recibe las Tibia Coins aparecerá aquí pronto.</span><span data-lang="pl">Postać, która otrzymuje Tibia Coins, pojawi się tu wkrótce.</span></p>
 
   <section class="panel">
     <h2 data-lang="pt">Ranking de apoiadores</h2>
@@ -72,8 +64,8 @@ function rank(){
 }
 document.addEventListener('langchange',rank);
 loadSupporters(rank);
-loadConfig(c=>{const ch=document.getElementById('char'),px=document.getElementById('pix');ch.textContent=c.tibiaCharacter||'';px.textContent=c.pixKey||'';
-  document.getElementById('wayCoins').hidden=!c.tibiaCharacter;document.getElementById('wayPix').hidden=!c.pixKey;document.getElementById('soon').hidden=!!(c.tibiaCharacter||c.pixKey)});
+loadConfig(c=>{document.getElementById('char').textContent=c.tibiaCharacter||'';
+  document.getElementById('wayCoins').hidden=!c.tibiaCharacter;document.getElementById('soon').hidden=!!c.tibiaCharacter});
 </script>
 </body>
 </html>
