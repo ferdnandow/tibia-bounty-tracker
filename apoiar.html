@@ -16,8 +16,12 @@
   <div>
     <h1 data-lang="pt">Apoie o site</h1>
     <h1 data-lang="en">Support the site</h1>
+    <h1 data-lang="es">Apoya el sitio</h1>
+    <h1 data-lang="pl">Wesprzyj stronę</h1>
     <p class="lead" data-lang="pt">O Tibia Bounty Tracker é e sempre vai ser gratuito, sem anúncios e sem nada pago. Doar é totalmente opcional: se o site te ajuda e você quiser apoiar, a doação ajuda a pagar o domínio e o tempo de criar ferramentas novas. Doação não dá nenhuma vantagem no jogo nem no site, só seu nome no ranking de apoiadores.</p>
     <p class="lead" data-lang="en">Tibia Bounty Tracker is and will stay free, with no ads and nothing paid. Donating is completely optional: if the site helps you and you want to support it, donations pay for the domain and the time spent building new tools. Donating gives no advantage in the game or on the site, just your name in the supporters ranking.</p>
+    <p class="lead" data-lang="es">Tibia Bounty Tracker es y seguirá siendo gratis, sin anuncios y sin nada de pago. Donar es totalmente opcional: si el sitio te ayuda y quieres apoyarlo, las donaciones pagan el dominio y el tiempo para crear herramientas nuevas. Donar no da ninguna ventaja en el juego ni en el sitio, solo tu nombre en el ranking de colaboradores.</p>
+    <p class="lead" data-lang="pl">Tibia Bounty Tracker jest i zawsze będzie darmowy, bez reklam i bez płatnych funkcji. Wsparcie jest całkowicie dobrowolne: jeśli strona Ci pomaga i chcesz ją wesprzeć, datki pokrywają domenę i czas na tworzenie nowych narzędzi. Wsparcie nie daje żadnej przewagi w grze ani na stronie, tylko Twoje imię w rankingu wspierających.</p>
   </div>
 
   <div class="donate">
@@ -25,24 +29,32 @@
       <h2>Tibia Coins</h2>
       <p data-lang="pt">Transfira Tibia Coins pela loja do jogo para o personagem abaixo. Seu personagem entra no ranking de apoiadores.</p>
       <p data-lang="en">Transfer Tibia Coins in the in-game Store to the character below. Your character joins the supporters ranking.</p>
-      <div class="copybox"><code id="char"></code><button class="btn" type="button" data-copy="char"><span data-lang="pt">Copiar</span><span data-lang="en">Copy</span></button></div>
+      <p data-lang="es">Transfiere Tibia Coins desde la Store del juego al personaje de abajo. Tu personaje entra en el ranking de colaboradores.</p>
+      <p data-lang="pl">Przekaż Tibia Coins w sklepie w grze na postać poniżej. Twoja postać trafi do rankingu wspierających.</p>
+      <div class="copybox"><code id="char"></code><button class="btn" type="button" data-copy="char"><span data-lang="pt">Copiar</span><span data-lang="en">Copy</span><span data-lang="es">Copiar</span><span data-lang="pl">Kopiuj</span></button></div>
     </section>
     <section class="way" id="wayPix">
       <h2>PIX</h2>
       <p data-lang="pt">Para quem está no Brasil. Se quiser aparecer no ranking, mande o nome do seu personagem na mensagem do PIX.</p>
       <p data-lang="en">Brazil only. Add your character name to the PIX message to appear in the ranking.</p>
-      <div class="copybox"><code id="pix"></code><button class="btn" type="button" data-copy="pix"><span data-lang="pt">Copiar</span><span data-lang="en">Copy</span></button></div>
+      <p data-lang="es">Solo para Brasil. Pon el nombre de tu personaje en el mensaje del PIX para aparecer en el ranking.</p>
+      <p data-lang="pl">Tylko w Brazylii. Wpisz nazwę swojej postaci w wiadomości PIX, żeby pojawić się w rankingu.</p>
+      <div class="copybox"><code id="pix"></code><button class="btn" type="button" data-copy="pix"><span data-lang="pt">Copiar</span><span data-lang="en">Copy</span><span data-lang="es">Copiar</span><span data-lang="pl">Kopiuj</span></button></div>
     </section>
   </div>
 
-  <p class="lead" id="soon" hidden><span data-lang="pt">As formas de doação vão aparecer aqui em breve.</span><span data-lang="en">Donation options will show up here soon.</span></p>
+  <p class="lead" id="soon" hidden><span data-lang="pt">As formas de doação vão aparecer aqui em breve.</span><span data-lang="en">Donation options will show up here soon.</span><span data-lang="es">Las formas de donar aparecerán aquí pronto.</span><span data-lang="pl">Sposoby wsparcia pojawią się tu wkrótce.</span></p>
 
   <section class="panel">
     <h2 data-lang="pt">Ranking de apoiadores</h2>
     <h2 data-lang="en">Supporters ranking</h2>
+    <h2 data-lang="es">Ranking de colaboradores</h2>
+    <h2 data-lang="pl">Ranking wspierających</h2>
     <div id="rank"></div>
     <p class="lead" data-lang="pt">O ranking é atualizado à mão, então sua doação pode levar alguns dias pra aparecer.</p>
     <p class="lead" data-lang="en">The ranking is updated by hand, so your donation may take a few days to show up.</p>
+    <p class="lead" data-lang="es">El ranking se actualiza a mano, así que tu donación puede tardar unos días en aparecer.</p>
+    <p class="lead" data-lang="pl">Ranking jest aktualizowany ręcznie, więc Twoje wsparcie może pojawić się po kilku dniach.</p>
   </section>
 </main>
 
@@ -50,13 +62,13 @@
 <script>
 shell('support');
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;const t=document.getElementById(b.dataset.copy).textContent;
-  const old=b.innerHTML;try{await navigator.clipboard.writeText(t);b.textContent=LANG==='pt'?'Copiado!':'Copied!';setTimeout(()=>b.innerHTML=old,1500)}catch(_){const r=document.createRange();r.selectNodeContents(document.getElementById(b.dataset.copy));const s=getSelection();s.removeAllRanges();s.addRange(r)}});
+  const old=b.innerHTML;try{await navigator.clipboard.writeText(t);b.textContent={pt:'Copiado!',en:'Copied!',es:'¡Copiado!',pl:'Skopiowano!'}[LANG]||'Copied!';setTimeout(()=>b.innerHTML=old,1500)}catch(_){const r=document.createRange();r.selectNodeContents(document.getElementById(b.dataset.copy));const s=getSelection();s.removeAllRanges();s.addRange(r)}});
 function rank(){
   const el=document.getElementById('rank');if(DONORS===null)return;
   const list=rankedDonors();
-  if(!list.length){el.innerHTML=`<p class="empty">${LANG==='pt'?'Ainda não há apoiadores. Seja o primeiro!':'No supporters yet. Be the first!'}</p>`;return}
-  el.innerHTML=`<table class="rank"><thead><tr><th>#</th><th>${LANG==='pt'?'Personagem':'Character'}</th><th class="num">Tibia Coins</th></tr></thead><tbody>${
-    list.map(([n,c],i)=>`<tr><td><span class="medal${i<3?' m'+(i+1):''}">${i+1}</span></td><td>${escS(n)}</td><td class="num">${c.toLocaleString(LANG==='pt'?'pt-BR':'en-US')}</td></tr>`).join('')}</tbody></table>`;
+  if(!list.length){el.innerHTML=`<p class="empty">${{pt:'Ainda não há apoiadores. Seja o primeiro!',en:'No supporters yet. Be the first!',es:'Todavía no hay colaboradores. ¡Sé el primero!',pl:'Nikt jeszcze nie wsparł strony. Bądź pierwszy!'}[LANG]}</p>`;return}
+  el.innerHTML=`<table class="rank"><thead><tr><th>#</th><th>${{pt:'Personagem',en:'Character',es:'Personaje',pl:'Postać'}[LANG]}</th><th class="num">Tibia Coins</th></tr></thead><tbody>${
+    list.map(([n,c],i)=>`<tr><td><span class="medal${i<3?' m'+(i+1):''}">${i+1}</span></td><td>${escS(n)}</td><td class="num">${numLoc(c)}</td></tr>`).join('')}</tbody></table>`;
 }
 document.addEventListener('langchange',rank);
 loadSupporters(rank);
