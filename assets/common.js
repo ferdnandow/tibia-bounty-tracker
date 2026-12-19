@@ -121,10 +121,12 @@ function shell(active) {
    Cached per Tibia day: the boost changes at server save, 10:00 Berlin time. */
 let BOOST = null;
 const tibiaDay = () => new Date(Date.now() - 10 * 3600e3).toLocaleDateString('en-CA', { timeZone: 'Europe/Berlin' });
+// local sprites live in img/c/<slug>.webp; bosses are not there, so they fall back to the image from tibia.com
+const slugOf = n => String(n).toLowerCase().replace(/['’.]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 function renderBoost() {
   const el = document.getElementById('dnBoost');
   if (!el || !BOOST) return;
-  const one = (x, key, href) => x ? `<a class="bst" href="${href}" target="_blank" rel="noopener" title="${escS(T(key) + ': ' + x.name)}"><img src="${escS(x.img)}" alt="" width="40" height="40" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"><span><small>${T(key)}</small><b>${escS(x.name)}</b></span></a>` : '';
+  const one = (x, key, href) => x ? `<a class="bst" href="${href}" target="_blank" rel="noopener" title="${escS(T(key) + ': ' + x.name)}"><img src="img/c/${slugOf(x.name)}.webp" data-remote="${escS(x.img)}" alt="" width="40" height="40" referrerpolicy="no-referrer" onerror="if(this.dataset.remote){this.src=this.dataset.remote;this.dataset.remote=''}else this.style.visibility='hidden'"><span><small>${T(key)}</small><b>${escS(x.name)}</b></span></a>` : '';
   el.innerHTML = one(BOOST.c, 'boost_c', 'https://www.tibia.com/library/?subtopic=creatures' + (BOOST.c && BOOST.c.race ? '&race=' + encodeURIComponent(BOOST.c.race) : ''))
     + one(BOOST.b, 'boost_b', 'https://www.tibia.com/library/?subtopic=boostablebosses');
   el.hidden = !el.innerHTML;
