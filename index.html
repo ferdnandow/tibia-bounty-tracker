@@ -593,17 +593,23 @@ $('copy').onclick=async()=>{
 
 /* ---------- worth-it chart ---------- */
 let chartMode='overall';
-function chart(){
-  const box=$('chart');box.hidden=!OPT.stats.chart;if(box.hidden)return;
+/* score 0-100 per creature: kills/hour and loot/hour, half each, against the user's best (outliers left out) */
+function worthList(){
   const by={};
   rows.forEach(r=>{if(!r.c||!(+r.m)||!(+r.k))return;const a=by[r.c]||(by[r.c]={c:r.c,n:0,k:0,m:0,l:0,ln:0,su:0});a.n++;a.k+=+r.k;a.m+=+r.m;if(r.l){a.l+=prOf(r);a.ln+=+r.m;if(r.su)a.su++}});
   const list=Object.values(by).map(a=>({...a,kph:a.k/(a.m/60),lph:a.ln?a.l/(a.ln/60):0}));
-  if(list.length<2){box.innerHTML=`<h2 id="chartTitle">${L("What's worth it")}</h2><p class="sub">${L('Log the time of at least two different creatures to compare them here.')}</p>`;return}
+  if(list.length<2)return list;
   const med=[...list.map(x=>x.kph)].sort((a,b)=>a-b)[Math.floor(list.length/2)];
   list.forEach(x=>{x.odd=x.kph>2*med});
   const ok=list.filter(x=>!x.odd);
   const mk=Math.max(...ok.map(x=>x.kph))||1,ml=Math.max(...ok.map(x=>x.lph))||1;
   list.forEach(x=>{x.score=Math.round(50*Math.min(1,x.kph/mk)+50*Math.min(1,x.lph/ml))});
+  return list}
+function chart(){
+  const box=$('chart');box.hidden=!OPT.stats.chart;if(box.hidden)return;
+  const list=worthList();
+  if(list.length<2){box.innerHTML=`<h2 id="chartTitle">${L("What's worth it")}</h2><p class="sub">${L('Log the time of at least two different creatures to compare them here.')}</p>`;return}
+  const ok=list.filter(x=>!x.odd);
   const byScore=[...ok].sort((a,b)=>b.score-a.score);
   const n=Math.min(3,Math.floor(ok.length/2));
   const best=byScore.slice(0,n),worst=byScore.slice(-n).reverse();
@@ -729,13 +735,20 @@ const ART_POOL=["acid-blob", "afflicted-strider", "angry-sugar-fairy", "animated
   btn.onclick=()=>{paused=!paused;try{localStorage.setItem('artPaused',paused?'1':'0')}catch(e){}label()};
   document.addEventListener('langchange',label);
   let last=-1;
+  // the user's creatures scoring 50+ in "What's worth it" (best first) show first and come back more often
+  const favs=()=>{if(isExample)return[];const have=new Set(ART_POOL);
+    return worthList().filter(x=>!x.odd&&x.score>=50).sort((a,b)=>b.score-a.score).map(x=>slugOf(x.c)).filter(n=>have.has(n)).map(n=>'img/art/'+n+'.webp')};
+  const first=favs().slice(0,6);
+  [...box.querySelectorAll('img')].forEach((im,i)=>{if(first[i])im.src=first[i]});
   function tick(){
     if(paused||reduce||document.hidden||$('hero').hidden)return;
     const imgs=[...box.querySelectorAll('img')].filter(im=>im.offsetParent!==null);if(!imgs.length)return;
     let k;do{k=Math.floor(Math.random()*imgs.length)}while(imgs.length>1&&k===last);last=k;
     const shown=new Set([...box.querySelectorAll('img')].map(im=>im.getAttribute('src')));
     const free=ART_POOL.map(n=>'img/art/'+n+'.webp').filter(u=>!shown.has(u));if(!free.length)return;
-    const next=free[Math.floor(Math.random()*free.length)],pre=new Image();
+    const fav=favs().filter(u=>!shown.has(u));
+    const pick=fav.length&&Math.random()<.5?fav:free;
+    const next=pick[Math.floor(Math.random()*pick.length)],pre=new Image();
     pre.onload=()=>{const im=imgs[k];im.classList.add('fade');setTimeout(()=>{im.src=next;im.classList.remove('fade')},450)};
     pre.src=next;
   }
