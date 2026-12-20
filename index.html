@@ -739,9 +739,15 @@ function acPick(n){const inp=acIn;ac.hidden=true;if(!inp)return;
   if(inp.matches('[data-secin]')){const m=inp.value.match(/\s*x?\s*(\d+)\s*$/i);if(m){secAdd(inp,n,+m[1]);return}inp.value=n+' ';inp.focus();inp.setAttribute('aria-expanded','false');return}
   inp.value=n;inp.dispatchEvent(new Event('change',{bubbles:true}))}
 function secResolve(q){q=q.trim();if(!q)return '';return LOWER[q.toLowerCase()]||matches(q)[0]||q}
-function secAdd(inp,name,kills){const r=find(inp);if(!r||!name)return;if(isExample)isExample=false;
+function secAdd(inp,name,kills,keepFocus){const r=find(inp);if(!r||!name)return;if(isExample)isExample=false;
   (r.s=r.s||[]).push({c:name,k:kills===''||kills==null?'':kills});save();render();
-  const n=$('list').querySelector(`tr[data-id="${r.id}"] [data-secin]`);if(n)n.focus()}
+  if(keepFocus===false)return;const n=$('list').querySelector(`tr[data-id="${r.id}"] [data-secin]`);if(n)n.focus()}
+/* salva a secundária ao sair do campo (clicou fora / Tab), não só com Enter */
+document.addEventListener('focusout',e=>{const inp=e.target;if(!inp.matches||!inp.matches('[data-secin]'))return;
+  setTimeout(()=>{if(!inp.isConnected||document.activeElement===inp)return;const v=inp.value.trim();if(!v)return;
+    const m=v.match(/^(.*?)\s*x?\s*(\d+)$/i),nm=m?m[1].trim():v;
+    if(m&&!nm){const r=find(inp),x=r&&(r.s||[]).slice().reverse().find(x=>x.k===''||x.k==null);if(x){if(isExample)isExample=false;x.k=+m[2];save();render()}return}
+    const c=LOWER[nm.toLowerCase()]||matches(nm)[0];if(!c)return;secAdd(inp,c,m?+m[2]:'',false)},200)});
 function acHide(){ac.hidden=true;if(acIn)acIn.setAttribute('aria-expanded','false')}
 const isCreat=el=>el&&el.matches&&el.matches('[data-f="c"],[data-sf="c"],[data-secin]');
 document.addEventListener('input',e=>{if(isCreat(e.target))acShow(e.target)});
