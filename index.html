@@ -152,6 +152,8 @@ footer{color:var(--muted);font-size:.82rem}
 .hero .arts img{transition:opacity .45s ease;}
 .hero .arts img.fade{opacity:0}
 .hero .artbar{grid-column:1/-1;display:flex;justify-content:flex-end;gap:18px;margin-top:-8px}
+/* intro hidden: only the posters stay */
+.hero.min>div:first-child,.hero.min>#feat{display:none}.hero.min{padding:16px 20px 10px;row-gap:12px}
 .hero .artbar .linkbtn{font-size:.8rem;color:var(--muted);min-height:32px}
 @media (prefers-reduced-motion: reduce){#artPause{display:none}}
 .hero .arts img{width:100%;height:auto;aspect-ratio:44/21;object-fit:cover;border-radius:8px;display:block;box-shadow:0 1px 0 var(--line)}
@@ -266,10 +268,9 @@ footer:not(.site){font-size:.8rem}
 .feat .fvis{display:grid;gap:8px;margin-top:6px}
 .feat .mini{background:var(--panel);min-width:0}
 .feat .mini b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.hero .shot .chip.o{background:var(--b-orange);color:var(--b-orange-i)}.hero .shot .chip.r{background:var(--bad-soft);color:var(--danger)}
-.feat .mini .chip+.chip{margin-left:6px}
-.feat .mini>.chip:first-of-type:not(:last-of-type){grid-area:s}
-@media (max-width:560px){.hero .shot .mini{grid-template-columns:34px minmax(0,1fr) auto;grid-template-areas:"i n c" "i s s" "i t t";column-gap:10px;padding:8px 10px}.hero .shot .mini>img{width:34px;height:34px;grid-area:i}.hero .shot .mini>.sc{justify-self:start;grid-area:s}.hero .shot .mini>.chip{min-width:0;grid-area:c}.feat .mini b{white-space:normal}.feat .mini>.chip:first-of-type:not(:last-of-type){grid-area:c}.feat .mini>.chip+.chip{grid-area:s;justify-self:start;margin-left:0}}
+.hero .shot .chip.o{background:var(--b-orange);color:var(--b-orange-i)}.hero .shot .chip.s{background:var(--soft);color:var(--muted);border:1px solid var(--line)}.hero .shot .chip.r{background:var(--bad-soft);color:var(--danger)}
+.feat .mini>.chips{grid-area:c;display:flex;gap:6px;align-self:center;justify-self:end}.feat .mini>.chips .chip{grid-row:auto}
+@media (max-width:560px){.hero .shot .mini{grid-template-columns:34px minmax(0,1fr) auto;grid-template-areas:"i n c" "i s s" "i t t";column-gap:10px;padding:8px 10px}.hero .shot .mini>img{width:34px;height:34px;grid-area:i}.hero .shot .mini>.sc{justify-self:start;grid-area:s}.hero .shot .mini>.chip{min-width:0;grid-area:c}.feat .mini b{white-space:normal}.feat .mini>.chips{grid-area:c}}
 .feat .ibx{grid-area:c;justify-self:end;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--accent);font:italic 700 .8rem/1 Georgia,serif;display:grid;place-items:center}
 .fchips{display:flex;flex-wrap:wrap;gap:8px}
 .fchip{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-weight:700;font-size:.85rem}
@@ -338,7 +339,10 @@ footer:not(.site){font-size:.8rem}
   .trk{font-size:1.6rem}
   .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .stat{padding:12px;gap:10px}.stat .ic{width:36px;height:36px;border-radius:10px}.stat .ic svg{width:18px;height:18px}
-  .stat .v{font-size:1.15rem}
+  .stat .v{font-size:1.02rem;letter-spacing:-.01em}
+}
+@media (max-width:430px){
+  .stats .stat .ic{display:none}
   .panel{padding:16px}.tbl{margin:0;padding:0}
   .tblhead .hint{margin-left:0}
   .hero{padding:20px}
@@ -361,9 +365,9 @@ footer:not(.site){font-size:.8rem}
       <div class="fsl">
       <div class="fs on" role="group" aria-roledescription="slide" aria-label="1 / 6"><span class="fic b"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><h3 data-t="See what’s worth it">See what’s worth it</h3><p data-t="A 0–100 score from kills and loot per hour, compared with your best creature.">A 0–100 score from kills and loot per hour, compared with your best creature.</p><div class="fvis"><div class="mini"><img src="img/c/chasm-spawn.webp" alt=""><b>Chasm Spawn</b><span class="sc"><span>85</span><small>/100</small></span><span class="chip g" data-t="Worth it">Worth it</span><small>658 kills/h · 1.09kk gp/h</small></div><div class="mini"><img src="img/c/weretiger.webp" alt=""><b>Weretiger</b><span class="sc bad"><span>36</span><small>/100</small></span><span class="chip b" data-t="Skip">Skip</span><small>234 kills/h · 844k gp/h</small></div></div></div>
       <div class="fs" role="group" aria-roledescription="slide" aria-label="2 / 6"><span class="fic o"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><h3 data-t="Kills on your world">Kills on your world</h3><p data-t="Pick your world and see if a spawn is contested or quiet, from yesterday’s kill statistics.">Pick your world and see if a spawn is contested or quiet, from yesterday’s kill statistics.</p><div class="fvis"><div class="mini"><img src="img/c/grim-reaper.webp" alt=""><b>Grim Reaper</b><span class="chip o" data-t="Contested">Contested</span><small>Antica · 16.4K</small></div><div class="mini"><img src="img/c/chasm-spawn.webp" alt=""><b>Chasm Spawn</b><span class="chip g" data-t="Quiet">Quiet</span><small>Antica · 3.7K</small></div></div></div>
-      <div class="fs" role="group" aria-roledescription="slide" aria-label="3 / 6"><span class="fic g"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h6"/></svg></span><h3 data-t="Points, Elite and Dust filled in">Points, Elite and Dust filled in</h3><p data-t="742 creatures from Beginner to Master. You only type the kills.">742 creatures from Beginner to Master. You only type the kills.</p><div class="fvis"><div class="mini"><img src="img/c/fury.webp" alt=""><b>Fury</b><span class="chip r">Master</span><span class="chip b">Elite</span><small>400 kills → 27 pts · 60 Dust</small></div></div></div>
-      <div class="fs" role="group" aria-roledescription="slide" aria-label="4 / 6"><span class="fic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></span><h3 data-t="Show only what you use">Show only what you use</h3><p data-t="In “Display options”, pick which summary cards and table columns appear. Hide the rest.">In “Display options”, pick which summary cards and table columns appear. Hide the rest.</p><div class="fvis"><div class="fchips"><span class="fopt on"><i aria-hidden="true">✓</i><span data-t="Total experience">Total experience</span></span><span class="fopt on"><i aria-hidden="true">✓</i><span data-t="Total loot">Total loot</span></span><span class="fopt"><i aria-hidden="true"></i><span data-t="Points earned">Points earned</span></span><span class="fopt"><i aria-hidden="true"></i><span data-t="Kills">Kills</span></span><span class="fopt on"><i aria-hidden="true">✓</i><span data-t="Time">Time</span></span><span class="fopt on"><i aria-hidden="true">✓</i><span data-t="Elite">Elite</span></span></div></div></div>
-      <div class="fs" role="group" aria-roledescription="slide" aria-label="5 / 6"><span class="fic b"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg></span><h3 data-t="Creature info in one click">Creature info in one click</h3><p data-t="Hit points, experience and weaknesses, without leaving the page.">Hit points, experience and weaknesses, without leaving the page.</p><div class="fvis"><div class="mini"><img src="img/c/gazer-spectre.webp" alt=""><b>Gazer Spectre</b><span class="ibx" aria-hidden="true">i</span><small>4,500 HP · 4,200 exp · ice</small></div></div></div>
+      <div class="fs" role="group" aria-roledescription="slide" aria-label="3 / 6"><span class="fic g"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h6"/></svg></span><h3 data-t="Points, Elite and Dust filled in">Points, Elite and Dust filled in</h3><p data-t="742 creatures from Beginner to Master. You only type the kills.">742 creatures from Beginner to Master. You only type the kills.</p><div class="fvis"><div class="mini"><img src="img/c/fury.webp" alt=""><b>Fury</b><span class="chips"><span class="chip r">Master</span><span class="chip b">Elite</span></span><small>400 kills → 27 pts · 60 Dust</small></div><div class="mini"><img src="img/c/hydra.webp" alt=""><b>Hydra</b><span class="chips"><span class="chip o">Expert</span><span class="chip s">Silver</span></span><small>350 kills → 32 pts</small></div></div></div>
+      <div class="fs" role="group" aria-roledescription="slide" aria-label="4 / 6"><span class="fic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></span><h3 data-t="Show only what you use">Show only what you use</h3><p data-t="In “Display options”, pick which summary cards and table columns appear. Hide the rest.">In “Display options”, pick which summary cards and table columns appear. Hide the rest.</p><div class="fvis"><div class="fchips"><span class="fopt on"><i aria-hidden="true">✓</i><span data-t="Total experience">Total experience</span></span><span class="fopt on"><i aria-hidden="true">✓</i><span data-t="Total loot">Total loot</span></span><span class="fopt"><i aria-hidden="true"></i><span data-t="Points earned">Points earned</span></span><span class="fopt"><i aria-hidden="true"></i><span data-t="Kills">Kills</span></span><span class="fopt on"><i aria-hidden="true">✓</i><span data-t="Time">Time</span></span><span class="fopt on"><i aria-hidden="true">✓</i><span data-t="Elite">Elite</span></span><span class="fopt on"><i aria-hidden="true">✓</i><span data-t="Date">Date</span></span><span class="fopt"><i aria-hidden="true"></i><span data-t="Elite pts / Dust">Elite pts / Dust</span></span><span class="fopt on"><i aria-hidden="true">✓</i><span data-t="Secondary creatures">Secondary creatures</span></span><span class="fopt"><i aria-hidden="true"></i><span data-t="Worth-it chart">Worth-it chart</span></span></div></div></div>
+      <div class="fs" role="group" aria-roledescription="slide" aria-label="5 / 6"><span class="fic b"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg></span><h3 data-t="Creature info in one click">Creature info in one click</h3><p data-t="Hit points, experience and weaknesses, without leaving the page.">Hit points, experience and weaknesses, without leaving the page.</p><div class="fvis"><div class="mini"><img src="img/c/gazer-spectre.webp" alt=""><b>Gazer Spectre</b><span class="ibx" aria-hidden="true">i</span><small>4,500 HP · 4,200 exp · ice</small></div><div class="mini"><img src="img/c/grim-reaper.webp" alt=""><b>Grim Reaper</b><span class="ibx" aria-hidden="true">i</span><small>3,900 HP · 5,500 exp · fire</small></div></div></div>
       <div class="fs" role="group" aria-roledescription="slide" aria-label="6 / 6"><span class="fic o"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><h3 data-t="Don’t lose your tasks">Don’t lose your tasks</h3><p data-t="One-click backup, and an optional login to keep them in the cloud.">One-click backup, and an optional login to keep them in the cloud.</p><div class="fvis"><div class="fchips"><span class="fchip">↓ Backup</span><span class="fchip dc">Discord</span><span class="fchip">Google</span><span class="fchip">E-mail</span></div></div></div>
       </div>
       <div class="fnav"><button type="button" class="farr" data-fp aria-label="Previous" data-tl="Previous">‹</button><div class="fdots"><button type="button" data-fd="0" aria-label="1" aria-current="true"></button><button type="button" data-fd="1" aria-label="2"></button><button type="button" data-fd="2" aria-label="3"></button><button type="button" data-fd="3" aria-label="4"></button><button type="button" data-fd="4" aria-label="5"></button><button type="button" data-fd="5" aria-label="6"></button></div><button type="button" class="farr" data-fn aria-label="Next" data-tl="Next">›</button></div>
@@ -377,13 +381,12 @@ footer:not(.site){font-size:.8rem}
       <span class="art"><img src="img/art/walking-dread.webp" alt="" width="440" height="210" loading="lazy"></span>
       <span class="art"><img src="img/art/shell-drake.webp" alt="" width="440" height="210" loading="lazy"></span>
     </div>
-    <div class="artbar"><button type="button" class="linkbtn" id="artPause" aria-pressed="false" data-t="Pause posters">Pause posters</button><button type="button" class="linkbtn" id="heroHide" data-t="Hide intro">Hide intro</button></div>
+    <div class="artbar"><button type="button" class="linkbtn" id="artPause" aria-pressed="false" data-t="Pause posters">Pause posters</button><button type="button" class="linkbtn" id="heroHide" data-t="Hide intro">Hide intro</button><button type="button" class="linkbtn" id="heroShow" hidden data-t="Show intro">Show intro</button></div>
   </section>
 
   <header id="tracker">
     <div>
       <h2 class="trk">Bounty Tasks <span class="badge" id="exBadge" hidden data-t="example">example</span></h2>
-      <button type="button" class="linkbtn" id="heroShow" hidden data-t="Show intro">Show intro</button>
       <p class="localnote" id="localNote"><span data-t="Your tasks are saved only in this browser.">Your tasks are saved only in this browser.</span> <a href="entrar.html" data-t="Sign in to keep them safe">Sign in to keep them safe</a> · <a href="#backup" id="lnBackup" data-t="or make a backup">or make a backup</a></p>
       <p data-t="Log every task. The date fills in by itself and points are calculated from the task tier.">Log every task. The date fills in by itself and points are calculated from the task tier.</p>
     </div>
@@ -835,7 +838,7 @@ $('opts').addEventListener('change',e=>{const c=e.target;if(!c.dataset.g)return;
 $('optBtn').onclick=()=>{const p=$('opts');p.hidden=!p.hidden;$('optBtn').setAttribute('aria-expanded',String(!p.hidden))};
 opts();applyCols();load();applyStatic();render();
 const heroOff=()=>{try{return localStorage.getItem('hideHero')==='1'}catch(e){return false}};
-function heroState(){const off=heroOff();$('hero').hidden=off;$('heroShow').hidden=!off}
+function heroState(){const off=heroOff();$('hero').classList.toggle('min',off);$('heroHide').hidden=off;$('heroShow').hidden=!off}
 if(!isExample){$('heroAdd').dataset.t='Log a task';$('heroAdd').textContent=L('Log a task')}
 heroState();
 /* posters: one slot at a time fades to another creature from the pool */
@@ -854,7 +857,7 @@ const ART_POOL=["acid-blob", "afflicted-strider", "angry-sugar-fairy", "animated
   const first=favs().slice(0,6);
   [...box.querySelectorAll('img')].forEach((im,i)=>{if(first[i])im.src=first[i]});
   function tick(){
-    if(paused||reduce||document.hidden||$('hero').hidden)return;
+    if(paused||reduce||document.hidden)return;
     const imgs=[...box.querySelectorAll('img')].filter(im=>im.offsetParent!==null);if(!imgs.length)return;
     let k;do{k=Math.floor(Math.random()*imgs.length)}while(imgs.length>1&&k===last);last=k;
     const shown=new Set([...box.querySelectorAll('img')].map(im=>im.getAttribute('src')));
@@ -875,7 +878,7 @@ const ART_POOL=["acid-blob", "afflicted-strider", "angry-sugar-fairy", "animated
   box.addEventListener('mouseenter',()=>hover=true);box.addEventListener('mouseleave',()=>hover=false);
   const lbl=()=>{box.setAttribute('aria-label',L(box.dataset.tl));box.querySelectorAll('.farr').forEach(b=>b.setAttribute('aria-label',L(b.dataset.tl)))};lbl();document.addEventListener('langchange',lbl);
   if(!reduce)setInterval(()=>{let paused=false;try{paused=localStorage.getItem('artPaused')==='1'}catch(e){}
-    if(hover||paused||document.hidden||$('hero').hidden||box.querySelector(':focus-visible'))return;show(i+1)},5000);show(0);
+    if(hover||paused||document.hidden||$('hero').classList.contains('min')||box.querySelector(':focus-visible'))return;show(i+1)},5000);show(0);
 })();
 $('heroHide').onclick=()=>{try{localStorage.setItem('hideHero','1')}catch(e){}heroState();$('heroShow').focus()};
 $('heroShow').onclick=()=>{try{localStorage.removeItem('hideHero')}catch(e){}heroState();$('hero').scrollIntoView({behavior:'smooth'})};
