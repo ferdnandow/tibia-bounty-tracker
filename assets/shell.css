@@ -124,6 +124,7 @@ table.rank td:first-child{width:56px}
   .dn-boost{gap:4px}.bst{padding:0}.bst small{display:none}.bst img{width:34px;height:34px}.bst b{font-size:.74rem;max-width:72px}.iconbtn{min-height:44px;min-width:44px}.bst{min-height:44px;min-width:44px;justify-content:center}
   .dn-boost:not([hidden])~.tools{margin-left:0}
   .dn-boost:not([hidden]){margin-right:auto}
+  .dn-top{flex-wrap:nowrap;gap:8px}.dn-boost{min-width:0;flex:1 1 auto}.dn-boost .bst{flex:0 1 auto;min-width:34px}.tools{flex:none}
   .langbtn span{display:none}
   .loginbtn span{display:none}
   body.dn .wrap{padding:16px max(16px,env(safe-area-inset-right,0px)) 28px max(16px,env(safe-area-inset-left,0px));gap:16px}
