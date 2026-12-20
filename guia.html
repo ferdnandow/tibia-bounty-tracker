@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bounty Task guide · Tibia Bounty Tracker</title>
+<meta name="description" content="How Tibia Bounty Tasks work: tiers, kills, Bounty Points, Silver, Gold and Platinum tasks, Elite and Dust, task experience and the Bounty Talisman.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tibia Bounty Tracker">
+<meta property="og:title" content="Bounty Task guide · Tibia Bounty Tracker">
+<meta property="og:description" content="How Tibia Bounty Tasks work: tiers, kills, Bounty Points, Silver, Gold and Platinum tasks, Elite and Dust, task experience and the Bounty Talisman.">
+<meta property="og:image" content="https://ferdnandow.github.io/tibia-bounty-tracker/share.png">
+<meta property="og:url" content="https://ferdnandow.github.io/tibia-bounty-tracker/guia.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="img/icon-48.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/shell.css">
+<style>
+.gd{display:grid;gap:14px;max-width:860px}
+.gd .lead{color:var(--muted);margin:0;max-width:68ch}
+.gd section{display:grid;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.gd h2{font-size:1.15rem;margin:0}
+.gd p{margin:0;max-width:68ch}
+.gd ul{margin:0;padding-left:1.2em;display:grid;gap:4px;max-width:68ch}
+.tw{overflow-x:auto}
+.gt{border-collapse:collapse;width:100%;min-width:420px;font-size:.92rem}
+.gt th,.gt td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.gt th{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.gt td.n{font-variant-numeric:tabular-nums}
+.gt .soon{color:var(--muted)}
+@media (max-width:560px){.gd section{padding:14px 12px}.gt{min-width:0;font-size:.82rem}.gt th,.gt td{padding:6px 4px;white-space:normal}.gt th{font-size:.62rem;letter-spacing:.02em}.gt td.n{white-space:nowrap}}
+@media (max-width:360px){.gt{font-size:.76rem}.gt th,.gt td{padding:6px 3px}}
+.src{font-size:.82rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<!-- ======================= PT ======================= -->
+<div class="gd" data-lang="pt">
+  <h1>Guia de Bounty Tasks</h1>
+  <p class="lead">Como funcionam as Bounty Tasks do Task Board (update 15.20): níveis, pontos, tipos de task, Elite, Dust e o Bounty Talisman.</p>
+  <section>
+    <h2>Níveis</h2>
+    <p>Cada task pede uma criatura e uma quantidade de kills. Quanto mais alto o nível, mais kills e mais pontos.</p>
+    <div class="tw"><table class="gt"><thead><tr><th>Nível</th><th>Kills</th><th>Bounty Points</th><th>Level mínimo</th><th>Exp por kill</th></tr></thead><tbody>
+      <tr><td>Beginner</td><td class="n">50–100</td><td class="n">3</td><td class="n">—</td><td class="soon">em breve</td></tr>
+      <tr><td>Adept</td><td class="n">100–200</td><td class="n">7</td><td class="n">30</td><td class="soon">em breve</td></tr>
+      <tr><td>Expert</td><td class="n">200–400</td><td class="n">16</td><td class="n">150</td><td class="soon">em breve</td></tr>
+      <tr><td>Master</td><td class="n">300–600</td><td class="n">27</td><td class="n">400</td><td class="n">1.875</td></tr>
+    </tbody></table></div>
+    <p>Toda task também dá 1 Reroll Token. A exp por kill é a recompensa da task, separada da exp normal das criaturas. Os níveis abaixo de Master ainda estão sendo medidos.</p>
+  </section>
+  <section>
+    <h2>Silver, Gold e Platinum</h2>
+    <p>Às vezes a task vem com um tipo melhor, que multiplica a <b>exp da recompensa</b> e os <b>Bounty Points</b>:</p>
+    <ul><li><b>Silver:</b> 2x</li><li><b>Gold:</b> 4x</li><li><b>Platinum:</b> 8x</li></ul>
+    <p>Exemplo: uma Master Gold de 400 kills dá 27 × 4 = 108 pontos e 400 × 1.875 × 4 = 3.000.000 de exp.</p>
+  </section>
+  <section>
+    <h2>Elite e Dust</h2>
+    <p>Na task Elite, as criaturas causam 75% mais dano e recebem 25% menos, mas a exp da recompensa dobra. Ela também dá Dust:</p>
+    <ul><li>Beginner: 1</li><li>Adept: 10</li><li>Expert: 30</li><li>Master: 60</li></ul>
+    <p>O Dust também é multiplicado pelo tipo. Uma Master Elite Gold dá 60 × 4 = 240 Dust.</p>
+  </section>
+  <section>
+    <h2>Quem ganha o kill</h2>
+    <ul><li>Normalmente, conta pra quem causou mais dano.</li><li>Em party com experiência compartilhada ligada, conta pra todo mundo.</li><li>Summons não contam. Procure o ícone de Bounty Task do lado do nome da criatura certa (útil em Acid Blob, por exemplo).</li></ul>
+  </section>
+  <section>
+    <h2>Bounty Points</h2>
+    <p>Os pontos servem pra melhorar o Bounty Talisman, trocar de task (reroll) e escolher criaturas preferidas ou evitadas.</p>
+  </section>
+  <section>
+    <h2>Bounty Talisman</h2>
+    <p>Fica no slot extra e é vendido por vários NPCs (Augustin, Edmund e outros) e no Market. Com Bounty Points, ele ganha bônus contra as criaturas da sua task:</p>
+    <ul><li><b>Dano contra a criatura:</b> até 50% (também soma com o Prey de dano)</li><li><b>Life Leech:</b> até 50%</li><li><b>Mais loot:</b> até 50%</li><li><b>Chance de progresso dobrado no Bestiary:</b> até 100%</li></ul>
+    <p>O custo de cada melhoria ainda não está documentado. Vamos adicionar quando tivermos os números.</p>
+  </section>
+  <p class="src">Fonte: <a href="https://tibia.fandom.com/wiki/Task_Board" target="_blank" rel="noopener">TibiaWiki – Task Board</a> e tasks anotadas no site.</p>
+</div>
+
+<!-- ======================= EN ======================= -->
+<div class="gd" data-lang="en">
+  <h1>Bounty Task guide</h1>
+  <p class="lead">How Bounty Tasks from the Task Board (update 15.20) work: tiers, points, task types, Elite, Dust and the Bounty Talisman.</p>
+  <section>
+    <h2>Tiers</h2>
+    <p>Each task names a creature and a number of kills. Higher tiers ask for more kills and give more points.</p>
+    <div class="tw"><table class="gt"><thead><tr><th>Tier</th><th>Kills</th><th>Bounty Points</th><th>Min level</th><th>Exp per kill</th></tr></thead><tbody>
+      <tr><td>Beginner</td><td class="n">50–100</td><td class="n">3</td><td class="n">—</td><td class="soon">coming soon</td></tr>
+      <tr><td>Adept</td><td class="n">100–200</td><td class="n">7</td><td class="n">30</td><td class="soon">coming soon</td></tr>
+      <tr><td>Expert</td><td class="n">200–400</td><td class="n">16</td><td class="n">150</td><td class="soon">coming soon</td></tr>
+      <tr><td>Master</td><td class="n">300–600</td><td class="n">27</td><td class="n">400</td><td class="n">1,875</td></tr>
+    </tbody></table></div>
+    <p>Every task also gives 1 Reroll Token. Exp per kill is the task reward, on top of the creatures' normal experience. Tiers below Master are still being measured.</p>
+  </section>
+  <section>
+    <h2>Silver, Gold and Platinum</h2>
+    <p>Sometimes a task rolls a better type, which multiplies the <b>reward experience</b> and the <b>Bounty Points</b>:</p>
+    <ul><li><b>Silver:</b> 2x</li><li><b>Gold:</b> 4x</li><li><b>Platinum:</b> 8x</li></ul>
+    <p>Example: a Master Gold task of 400 kills gives 27 × 4 = 108 points and 400 × 1,875 × 4 = 3,000,000 experience.</p>
+  </section>
+  <section>
+    <h2>Elite and Dust</h2>
+    <p>In an Elite task, creatures deal 75% more damage and take 25% less, but the reward experience doubles. It also gives Dust:</p>
+    <ul><li>Beginner: 1</li><li>Adept: 10</li><li>Expert: 30</li><li>Master: 60</li></ul>
+    <p>Dust is multiplied by the type too. A Master Elite Gold task gives 60 × 4 = 240 Dust.</p>
+  </section>
+  <section>
+    <h2>Who gets the kill</h2>
+    <ul><li>Normally, whoever dealt the most damage.</li><li>In a party with shared experience on, everyone gets it.</li><li>Summons don't count. Look for the Bounty Task icon next to the right creature's name (handy with Acid Blobs, for example).</li></ul>
+  </section>
+  <section>
+    <h2>Bounty Points</h2>
+    <p>Points upgrade the Bounty Talisman, reroll tasks and set preferred or avoided creatures.</p>
+  </section>
+  <section>
+    <h2>Bounty Talisman</h2>
+    <p>It goes in the extra slot and is sold by several NPCs (Augustin, Edmund and others) and on the Market. With Bounty Points it gets bonuses against your task creatures:</p>
+    <ul><li><b>Damage against the creature:</b> up to 50% (also adds to damage Prey)</li><li><b>Life Leech:</b> up to 50%</li><li><b>More loot:</b> up to 50%</li><li><b>Chance for double Bestiary progress:</b> up to 100%</li></ul>
+    <p>The cost of each upgrade isn't documented yet. We'll add it once we have the numbers.</p>
+  </section>
+  <p class="src">Source: <a href="https://tibia.fandom.com/wiki/Task_Board" target="_blank" rel="noopener">TibiaWiki – Task Board</a> and tasks logged on this site.</p>
+</div>
+
+<!-- ======================= ES ======================= -->
+<div class="gd" data-lang="es">
+  <h1>Guía de Bounty Tasks</h1>
+  <p class="lead">Cómo funcionan las Bounty Tasks del Task Board (update 15.20): niveles, puntos, tipos de task, Elite, Dust y el Bounty Talisman.</p>
+  <section>
+    <h2>Niveles</h2>
+    <p>Cada task pide una criatura y una cantidad de kills. Cuanto más alto el nivel, más kills y más puntos.</p>
+    <div class="tw"><table class="gt"><thead><tr><th>Nivel</th><th>Kills</th><th>Bounty Points</th><th>Nivel mínimo</th><th>Exp por kill</th></tr></thead><tbody>
+      <tr><td>Beginner</td><td class="n">50–100</td><td class="n">3</td><td class="n">—</td><td class="soon">pronto</td></tr>
+      <tr><td>Adept</td><td class="n">100–200</td><td class="n">7</td><td class="n">30</td><td class="soon">pronto</td></tr>
+      <tr><td>Expert</td><td class="n">200–400</td><td class="n">16</td><td class="n">150</td><td class="soon">pronto</td></tr>
+      <tr><td>Master</td><td class="n">300–600</td><td class="n">27</td><td class="n">400</td><td class="n">1.875</td></tr>
+    </tbody></table></div>
+    <p>Cada task también da 1 Reroll Token. La exp por kill es la recompensa de la task, aparte de la exp normal de las criaturas. Los niveles por debajo de Master todavía se están midiendo.</p>
+  </section>
+  <section>
+    <h2>Silver, Gold y Platinum</h2>
+    <p>A veces la task sale de un tipo mejor, que multiplica la <b>exp de la recompensa</b> y los <b>Bounty Points</b>:</p>
+    <ul><li><b>Silver:</b> 2x</li><li><b>Gold:</b> 4x</li><li><b>Platinum:</b> 8x</li></ul>
+    <p>Ejemplo: una Master Gold de 400 kills da 27 × 4 = 108 puntos y 400 × 1.875 × 4 = 3.000.000 de exp.</p>
+  </section>
+  <section>
+    <h2>Elite y Dust</h2>
+    <p>En una task Elite, las criaturas hacen 75% más daño y reciben 25% menos, pero la exp de la recompensa se duplica. También da Dust:</p>
+    <ul><li>Beginner: 1</li><li>Adept: 10</li><li>Expert: 30</li><li>Master: 60</li></ul>
+    <p>El Dust también se multiplica por el tipo. Una Master Elite Gold da 60 × 4 = 240 Dust.</p>
+  </section>
+  <section>
+    <h2>Quién se lleva el kill</h2>
+    <ul><li>Normalmente, quien hizo más daño.</li><li>En party con experiencia compartida activada, cuenta para todos.</li><li>Los summons no cuentan. Busca el icono de Bounty Task junto al nombre de la criatura correcta (útil con Acid Blob, por ejemplo).</li></ul>
+  </section>
+  <section>
+    <h2>Bounty Points</h2>
+    <p>Los puntos sirven para mejorar el Bounty Talisman, cambiar de task (reroll) y elegir criaturas preferidas o evitadas.</p>
+  </section>
+  <section>
+    <h2>Bounty Talisman</h2>
+    <p>Va en el slot extra y lo venden varios NPCs (Augustin, Edmund y otros) y el Market. Con Bounty Points gana bonus contra las criaturas de tu task:</p>
+    <ul><li><b>Daño contra la criatura:</b> hasta 50% (también suma con el Prey de daño)</li><li><b>Life Leech:</b> hasta 50%</li><li><b>Más loot:</b> hasta 50%</li><li><b>Probabilidad de progreso doble en el Bestiary:</b> hasta 100%</li></ul>
+    <p>El coste de cada mejora todavía no está documentado. Lo añadiremos cuando tengamos los números.</p>
+  </section>
+  <p class="src">Fuente: <a href="https://tibia.fandom.com/wiki/Task_Board" target="_blank" rel="noopener">TibiaWiki – Task Board</a> y tasks anotadas en el sitio.</p>
+</div>
+
+<!-- ======================= PL ======================= -->
+<div class="gd" data-lang="pl">
+  <h1>Poradnik Bounty Tasków</h1>
+  <p class="lead">Jak działają Bounty Taski z Task Boardu (update 15.20): poziomy, punkty, typy tasków, Elite, Dust i Bounty Talisman.</p>
+  <section>
+    <h2>Poziomy</h2>
+    <p>Każdy task to potwór i liczba killi. Im wyższy poziom, tym więcej killi i więcej punktów.</p>
+    <div class="tw"><table class="gt"><thead><tr><th>Poziom</th><th>Kille</th><th>Bounty Points</th><th>Min. level</th><th>Exp za kill</th></tr></thead><tbody>
+      <tr><td>Beginner</td><td class="n">50–100</td><td class="n">3</td><td class="n">—</td><td class="soon">wkrótce</td></tr>
+      <tr><td>Adept</td><td class="n">100–200</td><td class="n">7</td><td class="n">30</td><td class="soon">wkrótce</td></tr>
+      <tr><td>Expert</td><td class="n">200–400</td><td class="n">16</td><td class="n">150</td><td class="soon">wkrótce</td></tr>
+      <tr><td>Master</td><td class="n">300–600</td><td class="n">27</td><td class="n">400</td><td class="n">1 875</td></tr>
+    </tbody></table></div>
+    <p>Każdy task daje też 1 Reroll Token. Exp za kill to nagroda za task, osobno od zwykłego doświadczenia z potworów. Poziomy poniżej Master wciąż mierzymy.</p>
+  </section>
+  <section>
+    <h2>Silver, Gold i Platinum</h2>
+    <p>Czasem task trafia się w lepszym typie, który mnoży <b>exp z nagrody</b> i <b>Bounty Points</b>:</p>
+    <ul><li><b>Silver:</b> 2x</li><li><b>Gold:</b> 4x</li><li><b>Platinum:</b> 8x</li></ul>
+    <p>Przykład: Master Gold na 400 killi daje 27 × 4 = 108 punktów i 400 × 1 875 × 4 = 3 000 000 exp.</p>
+  </section>
+  <section>
+    <h2>Elite i Dust</h2>
+    <p>W tasku Elite potwory zadają 75% więcej obrażeń i otrzymują 25% mniej, ale exp z nagrody jest podwójny. Daje też Dust:</p>
+    <ul><li>Beginner: 1</li><li>Adept: 10</li><li>Expert: 30</li><li>Master: 60</li></ul>
+    <p>Dust też mnoży się przez typ. Master Elite Gold daje 60 × 4 = 240 Dust.</p>
+  </section>
+  <section>
+    <h2>Kto dostaje kill</h2>
+    <ul><li>Zwykle ten, kto zadał najwięcej obrażeń.</li><li>W party z włączonym dzieleniem doświadczenia liczy się każdemu.</li><li>Summony się nie liczą. Szukaj ikony Bounty Taska obok nazwy właściwego potwora (przydatne np. przy Acid Blobach).</li></ul>
+  </section>
+  <section>
+    <h2>Bounty Points</h2>
+    <p>Punkty służą do ulepszania Bounty Talismanu, zmiany taska (reroll) i wybierania preferowanych lub unikanych potworów.</p>
+  </section>
+  <section>
+    <h2>Bounty Talisman</h2>
+    <p>Zakłada się go w dodatkowy slot. Sprzedaje go kilku NPC (Augustin, Edmund i inni) i można go kupić na Markecie. Za Bounty Points dostaje bonusy przeciw potworom z taska:</p>
+    <ul><li><b>Obrażenia przeciw potworowi:</b> do 50% (sumuje się też z Preyem na obrażenia)</li><li><b>Life Leech:</b> do 50%</li><li><b>Więcej lootu:</b> do 50%</li><li><b>Szansa na podwójny postęp w Bestiary:</b> do 100%</li></ul>
+    <p>Koszt każdego ulepszenia nie jest jeszcze opisany. Dodamy go, gdy będziemy mieć liczby.</p>
+  </section>
+  <p class="src">Źródło: <a href="https://tibia.fandom.com/wiki/Task_Board" target="_blank" rel="noopener">TibiaWiki – Task Board</a> i taski zapisane na stronie.</p>
+</div>
+
+</main>
+<script src="assets/common.js"></script>
+<script src="assets/auth.js"></script>
+<script>shell('guide');</script>
+</body>
+</html>
