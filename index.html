@@ -296,6 +296,7 @@ footer:not(.site){font-size:.8rem}
 .sync a{color:var(--accent)}
 .localnote{margin:6px 0 0;font-size:.85rem;color:var(--muted)}
 .localnote a{font-weight:700}
+.lastbk:not(:empty)::before{content:" · "}.lastbk.warn{color:var(--orange,#ea580c);font-weight:700}
 .wsel{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--muted);font-weight:600}
 .wsel select{background:var(--panel);border:1px solid var(--line);padding:8px 10px;font-weight:700;color:var(--ink);min-height:40px}
 .wtag{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin:4px 0 0 40px;font-size:.74rem;color:var(--muted);white-space:nowrap}
@@ -389,7 +390,7 @@ footer:not(.site){font-size:.8rem}
   <header id="tracker">
     <div>
       <h2 class="trk">Bounty Tasks <span class="badge" id="exBadge" hidden data-t="example">example</span></h2>
-      <p class="localnote" id="localNote"><span data-t="Your tasks are saved only in this browser.">Your tasks are saved only in this browser.</span> <a href="entrar.html" data-t="Sign in to keep them safe">Sign in to keep them safe</a> · <a href="#backup" id="lnBackup" data-t="or make a backup">or make a backup</a></p>
+      <p class="localnote" id="localNote"><span data-t="Your tasks are saved only in this browser.">Your tasks are saved only in this browser.</span> <a href="entrar.html" data-t="Sign in to keep them safe">Sign in to keep them safe</a> · <a href="#backup" id="lnBackup" data-t="or make a backup">or make a backup</a><span class="lastbk" id="lastBk"></span></p>
       <p data-t="Log every task. The date fills in by itself and points are calculated from the task tier.">Log every task. The date fills in by itself and points are calculated from the task tier.</p>
     </div>
     <div class="row">
@@ -469,7 +470,19 @@ Object.assign(TRS.pl,{"What the site does": "Co robi strona", "Previous": "Poprz
 Object.assign(TRS.pt,{"Show only what you use": "Mostre só o que você usa", "In “Display options”, pick which summary cards and table columns appear. Hide the rest.": "Em “Opções de exibição”, escolha quais cartões e colunas aparecem. O resto fica escondido."});
 Object.assign(TRS.es,{"Show only what you use": "Muestra solo lo que usas", "In “Display options”, pick which summary cards and table columns appear. Hide the rest.": "En “Opciones de vista”, elige qué tarjetas y columnas aparecen. El resto se oculta."});
 Object.assign(TRS.pl,{"Show only what you use": "Pokazuj tylko to, czego używasz", "In “Display options”, pick which summary cards and table columns appear. Hide the rest.": "W „Opcjach widoku” wybierz, które karty i kolumny mają być widoczne. Resztę ukryj."});
+Object.assign(TRS.pt,{"Last backup: never":"Último backup: nunca","Last backup: today":"Último backup: hoje","Last backup: yesterday":"Último backup: ontem","Last backup: {n} days ago":"Último backup: há {n} dias"});
+Object.assign(TRS.es,{"Last backup: never":"Última copia: nunca","Last backup: today":"Última copia: hoy","Last backup: yesterday":"Última copia: ayer","Last backup: {n} days ago":"Última copia: hace {n} días"});
+Object.assign(TRS.pl,{"Last backup: never":"Ostatnia kopia: nigdy","Last backup: today":"Ostatnia kopia: dziś","Last backup: yesterday":"Ostatnia kopia: wczoraj","Last backup: {n} days ago":"Ostatnia kopia: {n} dni temu"});
 const L=t=>(typeof LANG!=='undefined'&&TRS[LANG]&&TRS[LANG][t])||t;
+/* when the user last saved a backup (download or copy); only shown to people who are not signed in */
+const BK_K='bounty-lastbackup-v1';
+function markBk(){try{localStorage.setItem(BK_K,String(Date.now()))}catch(e){}paintBk()}
+function paintBk(){const el=document.getElementById('lastBk');if(!el)return;
+  if(isExample||!rows.length){el.textContent='';el.className='lastbk';return}
+  let t=0;try{t=+localStorage.getItem(BK_K)||0}catch(e){}
+  const d=t?Math.floor((Date.now()-t)/864e5):-1;
+  el.textContent=d<0?L('Last backup: never'):d===0?L('Last backup: today'):d===1?L('Last backup: yesterday'):L('Last backup: {n} days ago').replace('{n}',d);
+  el.className='lastbk'+((d>=30)||(d<0&&rows.length>=10)?' warn':'')}
 function applyStatic(){
   document.querySelectorAll('[data-t]').forEach(el=>{el.textContent=L(el.dataset.t)});
   document.querySelectorAll('[data-tp]').forEach(el=>{el.placeholder=L(el.dataset.tp)});
@@ -656,7 +669,7 @@ function stats(){
   $('stats').hidden=!on.length;
   $('stats').innerHTML=on.map(k=>{const [l,val]=all[k];const [ic,col]=STAT_IC[k];return `<div class="stat"><span class="ic ${col}" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic}</svg></span><div class="tx"><div class="l">${L(l)}</div><div class="v">${val}</div></div></div>`}).join('');
   chart();
-  paintWorld();
+  paintWorld();paintBk();
 }
 function find(el){const tr=el.closest('tr[data-id]');return tr&&rows.find(r=>r.id==tr.dataset.id)}
 
@@ -800,8 +813,8 @@ window.addEventListener('scroll',()=>{if(!ac.hidden&&acIn&&document.contains(acI
 function backupText(){return JSON.stringify({app:'bounty-tasks',version:1,saved:new Date().toISOString(),rows,opts:OPT})}
 function bkMsg(t,ok){const m=$('bkMsg');m.textContent=t;m.className='msg '+(ok?'ok':'err')}
 $('bkBtn').onclick=()=>{const p=$('bk');p.hidden=!p.hidden;$('bkBtn').setAttribute('aria-expanded',String(!p.hidden));$('bkCount').textContent=isExample?L('Only example tasks right now.'):`${rows.length} ${L(rows.length===1?'task':'tasks')} ${L('to save.')}`};
-$('bkSave').onclick=()=>{try{const blob=new Blob([backupText()],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`bounty-tasks-backup-${today()}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);bkMsg(L('Backup file sent to your downloads. If nothing was saved, use “Copy backup text” and paste it into a note.'),true)}catch(e){bkMsg(L('Could not create the file here. Use “Copy backup text” instead.'))}};
-$('bkCopy').onclick=async()=>{const t=backupText();try{await navigator.clipboard.writeText(t);bkMsg(L('Backup copied. Paste it into a note or a .txt file and keep it.'),true)}catch(e){$('bkText').value=t;$('bkText').select();bkMsg(L('Select all the text in the box below and copy it (Ctrl+C).'),true)}};
+$('bkSave').onclick=()=>{try{const blob=new Blob([backupText()],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`bounty-tasks-backup-${today()}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);markBk();bkMsg(L('Backup file sent to your downloads. If nothing was saved, use “Copy backup text” and paste it into a note.'),true)}catch(e){bkMsg(L('Could not create the file here. Use “Copy backup text” instead.'))}};
+$('bkCopy').onclick=async()=>{const t=backupText();try{await navigator.clipboard.writeText(t);markBk();bkMsg(L('Backup copied. Paste it into a note or a .txt file and keep it.'),true)}catch(e){$('bkText').value=t;$('bkText').select();markBk();bkMsg(L('Select all the text in the box below and copy it (Ctrl+C).'),true)}};
 $('bkFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{$('bkText').value=rd.result;bkMsg(L('File loaded. Press Restore.'),true)};rd.readAsText(f)};
 function parseTSV(txt){
   const lines=txt.split(/\r?\n/).filter(l=>l.trim());if(lines.length<2)return null;
@@ -888,7 +901,7 @@ $('lnBackup').onclick=e=>{e.preventDefault();if($('bk').hidden)$('bkBtn').click(
 if(location.hash==='#backup'){history.replaceState(null,'',location.pathname+location.search);setTimeout(()=>{if($('bk').hidden)$('bkBtn').click();$('bk').scrollIntoView()},0)}
 if(location.hash==='#new'){history.replaceState(null,'',location.pathname+location.search);setTimeout(()=>$('heroAdd').click(),0)}
 loadWorlds();loadKS();
-document.addEventListener('langchange',()=>{loadWorlds();paintWorld()});
+document.addEventListener('langchange',()=>{loadWorlds();paintWorld();paintBk()});
 $('heroAdd').onclick=()=>{$('tracker').scrollIntoView({behavior:'smooth'});$('add').click()};
 $('heroRestore').onclick=()=>{$('bk').hidden=false;$('bkBtn').setAttribute('aria-expanded','true');$('bk').scrollIntoView({behavior:'smooth'})};
 document.addEventListener('langchange',()=>{applyStatic();opts();render()});
