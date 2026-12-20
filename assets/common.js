@@ -2,25 +2,25 @@
 const LANGS = { pt: 'Português', en: 'English', es: 'Español', pl: 'Polski' };
 const DICT = {
   pt: {
-    nav_account: 'Minha conta', footer_3: '<a href="privacidade.html">Política de privacidade</a>', nav_login: 'Entrar', boost_c: 'Criatura boostada', boost_b: 'Boss boostado', nav_track: 'Tracker', nav_chart: 'Gráfico', nav_new: 'Nova task', nav_main: 'Menu principal', nav_bounty: 'Bounty Tracker', nav_support: 'Apoiar', nav_about: 'Sobre', nav_help: 'Como usar', lang_label: 'Idioma', theme_dark: 'Mudar para tema escuro', theme_light: 'Mudar para tema claro',
+    nav_account: 'Minha conta', footer_3: '<a href="privacidade.html">Política de privacidade</a>', nav_login: 'Entrar', boost_c: 'Criatura boostada', boost_b: 'Boss boostado', rashid: 'Rashid hoje', nav_track: 'Tracker', nav_chart: 'Gráfico', nav_new: 'Nova task', nav_main: 'Menu principal', nav_bounty: 'Bounty Tracker', nav_support: 'Apoiar', nav_about: 'Sobre', nav_help: 'Como usar', lang_label: 'Idioma', theme_dark: 'Mudar para tema escuro', theme_light: 'Mudar para tema claro',
     footer_1: 'Tibia é um jogo da <a href="https://www.cipsoft.com" target="_blank" rel="noopener">CipSoft GmbH</a>. Todo o conteúdo e as imagens do jogo vêm do <a href="https://www.tibia.com" target="_blank" rel="noopener">Tibia</a> e são protegidos por direitos autorais da CipSoft.',
     footer_2: 'Site feito por fã, não é oficial e é gratuito. Dados de criaturas: <a href="https://tibia.fandom.com" target="_blank" rel="noopener">TibiaWiki</a> (CC BY-SA).',
     sup_title: 'Apoiadores', sup_empty: 'Ainda não há apoiadores. O site é grátis; se quiser ajudar, veja como.', sup_go: 'Ver como apoiar →'
   },
   en: {
-    nav_account: 'My account', footer_3: '<a href="privacidade.html">Privacy policy</a>', nav_login: 'Sign in', boost_c: 'Boosted creature', boost_b: 'Boosted boss', nav_track: 'Tracker', nav_chart: 'Chart', nav_new: 'New task', nav_main: 'Main menu', nav_bounty: 'Bounty Tracker', nav_support: 'Support', nav_about: 'About', nav_help: 'How to use', lang_label: 'Language', theme_dark: 'Switch to dark theme', theme_light: 'Switch to light theme',
+    nav_account: 'My account', footer_3: '<a href="privacidade.html">Privacy policy</a>', nav_login: 'Sign in', boost_c: 'Boosted creature', boost_b: 'Boosted boss', rashid: 'Rashid today', nav_track: 'Tracker', nav_chart: 'Chart', nav_new: 'New task', nav_main: 'Main menu', nav_bounty: 'Bounty Tracker', nav_support: 'Support', nav_about: 'About', nav_help: 'How to use', lang_label: 'Language', theme_dark: 'Switch to dark theme', theme_light: 'Switch to light theme',
     footer_1: 'Tibia is a game by <a href="https://www.cipsoft.com" target="_blank" rel="noopener">CipSoft GmbH</a>. All game content and graphics come from <a href="https://www.tibia.com" target="_blank" rel="noopener">Tibia</a> and are copyrighted by CipSoft.',
     footer_2: 'Fan-made, unofficial and free. Creature data: <a href="https://tibia.fandom.com" target="_blank" rel="noopener">TibiaWiki</a> (CC BY-SA).',
     sup_title: 'Supporters', sup_empty: 'No supporters yet. The site is free; if you want to help, see how.', sup_go: 'See how to support →'
   },
   es: {
-    nav_account: 'Mi cuenta', footer_3: '<a href="privacidade.html">Política de privacidad</a>', nav_login: 'Iniciar sesión', boost_c: 'Criatura boosteada', boost_b: 'Boss boosteado', nav_track: 'Tracker', nav_chart: 'Gráfico', nav_new: 'Nueva task', nav_main: 'Menú principal', nav_bounty: 'Bounty Tracker', nav_support: 'Apoyar', nav_about: 'Acerca de', nav_help: 'Cómo usar', lang_label: 'Idioma', theme_dark: 'Cambiar a tema oscuro', theme_light: 'Cambiar a tema claro',
+    nav_account: 'Mi cuenta', footer_3: '<a href="privacidade.html">Política de privacidad</a>', nav_login: 'Iniciar sesión', boost_c: 'Criatura boosteada', boost_b: 'Boss boosteado', rashid: 'Rashid hoy', nav_track: 'Tracker', nav_chart: 'Gráfico', nav_new: 'Nueva task', nav_main: 'Menú principal', nav_bounty: 'Bounty Tracker', nav_support: 'Apoyar', nav_about: 'Acerca de', nav_help: 'Cómo usar', lang_label: 'Idioma', theme_dark: 'Cambiar a tema oscuro', theme_light: 'Cambiar a tema claro',
     footer_1: 'Tibia es un juego de <a href="https://www.cipsoft.com" target="_blank" rel="noopener">CipSoft GmbH</a>. Todo el contenido y los gráficos del juego vienen de <a href="https://www.tibia.com" target="_blank" rel="noopener">Tibia</a> y tienen copyright de CipSoft.',
     footer_2: 'Sitio hecho por fans, no oficial y gratuito. Datos de criaturas: <a href="https://tibia.fandom.com" target="_blank" rel="noopener">TibiaWiki</a> (CC BY-SA).',
     sup_title: 'Colaboradores', sup_empty: 'Todavía no hay colaboradores. El sitio es gratis; si quieres ayudar, mira cómo.', sup_go: 'Ver cómo apoyar →'
   },
   pl: {
-    nav_account: 'Moje konto', footer_3: '<a href="privacidade.html">Polityka prywatności</a>', nav_login: 'Zaloguj się', boost_c: 'Boostowany potwór', boost_b: 'Boostowany boss', nav_track: 'Tracker', nav_chart: 'Wykres', nav_new: 'Nowy task', nav_main: 'Menu główne', nav_bounty: 'Bounty Tracker', nav_support: 'Wesprzyj', nav_about: 'O stronie', nav_help: 'Jak używać', lang_label: 'Język', theme_dark: 'Przełącz na ciemny motyw', theme_light: 'Przełącz na jasny motyw',
+    nav_account: 'Moje konto', footer_3: '<a href="privacidade.html">Polityka prywatności</a>', nav_login: 'Zaloguj się', boost_c: 'Boostowany potwór', boost_b: 'Boostowany boss', rashid: 'Rashid dziś', nav_track: 'Tracker', nav_chart: 'Wykres', nav_new: 'Nowy task', nav_main: 'Menu główne', nav_bounty: 'Bounty Tracker', nav_support: 'Wesprzyj', nav_about: 'O stronie', nav_help: 'Jak używać', lang_label: 'Język', theme_dark: 'Przełącz na ciemny motyw', theme_light: 'Przełącz na jasny motyw',
     footer_1: 'Tibia to gra firmy <a href="https://www.cipsoft.com" target="_blank" rel="noopener">CipSoft GmbH</a>. Cała zawartość i grafika z gry pochodzą z <a href="https://www.tibia.com" target="_blank" rel="noopener">Tibii</a> i są chronione prawami autorskimi CipSoft.',
     footer_2: 'Strona fanowska, nieoficjalna i darmowa. Dane o potworach: <a href="https://tibia.fandom.com" target="_blank" rel="noopener">TibiaWiki</a> (CC BY-SA).',
     sup_title: 'Wspierający', sup_empty: 'Nikt jeszcze nie wsparł strony. Strona jest darmowa; jeśli chcesz pomóc, zobacz jak.', sup_go: 'Zobacz, jak wesprzeć →'
@@ -125,12 +125,26 @@ function shell(active) {
 let BOOST = null;
 // animated sprites: creatures in img/c/<slug>.webp, boostable bosses in img/b/<slug>.webp; anything missing falls back to the image from tibia.com
 const slugOf = n => String(n).toLowerCase().replace(/[.]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+/* Rashid moves city every day at server save (10:00 Berlin): fixed weekly route, from TibiaWiki */
+const RASHID = ['Carlin', 'Svargrond', 'Liberty Bay', 'Port Hope', 'Ankrahmun', 'Darashia', 'Edron']; // index = weekday, 0 = Sunday
+function rashidCity() {
+  const p = {}; new Intl.DateTimeFormat('en-US', { timeZone: 'Europe/Berlin', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', hourCycle: 'h23' })
+    .formatToParts(new Date()).forEach(x => p[x.type] = +x.value || x.value);
+  const d = new Date(Date.UTC(p.year, p.month - 1, p.day, p.hour) - 10 * 3600e3);
+  return RASHID[d.getUTCDay()];
+}
+function rashidHtml() {
+  const c = rashidCity();
+  return `<a class="bst rsh" href="https://tibia.fandom.com/wiki/Rashid" target="_blank" rel="noopener" title="${escS(T('rashid') + ': ' + c)}"><img src="img/npc/rashid.webp" alt="" width="40" height="40"><span><small>${T('rashid')}</small><b>${escS(c)}</b></span></a>`;
+}
 function renderBoost() {
   const el = document.getElementById('dnBoost');
-  if (!el || !BOOST) return;
+  if (!el) return;
+  BOOST = BOOST || {};
   const one = (x, key, href, dir) => x ? `<a class="bst" href="${href}" target="_blank" rel="noopener" title="${escS(T(key) + ': ' + x.name)}"><img src="img/${dir}/${slugOf(x.name)}.webp" data-remote="${escS(x.img)}" alt="" width="40" height="40" referrerpolicy="no-referrer" onerror="if(this.dataset.remote){this.src=this.dataset.remote;this.dataset.remote=''}else this.style.visibility='hidden'"><span><small>${T(key)}</small><b>${escS(x.name)}</b></span></a>` : '';
   el.innerHTML = one(BOOST.c, 'boost_c', 'https://www.tibia.com/library/?subtopic=creatures' + (BOOST.c && BOOST.c.race ? '&race=' + encodeURIComponent(BOOST.c.race) : ''), 'c')
-    + one(BOOST.b, 'boost_b', 'https://www.tibia.com/library/?subtopic=boostablebosses', 'b');
+    + one(BOOST.b, 'boost_b', 'https://www.tibia.com/library/?subtopic=boostablebosses', 'b')
+    + rashidHtml();
   el.hidden = !el.innerHTML;
   document.body.classList.toggle('has-boost', !el.hidden);
   document.dispatchEvent(new Event('boostready'));

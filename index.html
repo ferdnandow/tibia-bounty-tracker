@@ -215,9 +215,7 @@ footer{color:var(--muted);font-size:.82rem}
 .hero .shot .chip.g{background:var(--b-green);color:var(--b-green-i)}.hero .shot .chip.b{background:var(--bad-soft);color:var(--danger)}
 .hero .arts img{border-radius:12px}
 .hero .arts .art{position:relative;display:block;min-width:0;border-radius:12px}
-.hero .arts .art.bad::after{content:"";position:absolute;inset:0;border:3px solid var(--danger);border-radius:inherit;pointer-events:none}
-.hero .arts .atag{display:none;position:absolute;top:6px;right:6px;background:var(--bad-soft);color:var(--danger);font:700 .68rem/1 var(--f-ui,inherit);letter-spacing:.05em;text-transform:uppercase;padding:4px 7px;border-radius:999px;box-shadow:0 1px 2px rgba(0,0,0,.15)}
-.hero .arts .art.bad .atag{display:block}
+.hero .arts .atag{display:none}
 
 header#tracker{align-items:flex-end;gap:14px 20px}
 .trk{font-size:2rem;font-weight:800;letter-spacing:-.025em;margin:0;line-height:1.15}
@@ -320,12 +318,21 @@ footer:not(.site){font-size:.8rem}
   table{min-width:1060px}
   th{white-space:normal;line-height:1.25;vertical-align:bottom;padding:10px 4px}
   td{padding:7px 4px}
-  .w-date{width:122px}.w-tier{width:112px}.w-type{width:42px}.w-el{width:62px}.w-kills{width:78px}.w-exp{width:118px}.w-loot{width:118px}.w-pts{width:58px}.w-du{width:66px}.w-time{width:62px}
+  .w-date{width:122px}.w-tier{width:112px}.w-type{width:42px}.w-el{width:62px}.w-kills{width:78px}.w-exp{width:118px}.w-loot{width:118px}.w-pts{width:64px}.w-du{width:66px}.w-time{width:62px}
   td input,td select{padding:5px 6px}
   td input[type=date]{font-size:.86rem;padding:5px 4px}
-  select.tier{padding-right:2px}
+  select.tier{padding-right:2px;font-size:.9rem}
   .crit{min-width:180px}
   td input.secin{min-width:120px}
+  /* creature column stops swallowing the free space when columns are hidden */
+  th[data-k="c"]{width:24%}th.nosort{width:30px}
+  td input.n{font-size:.9rem;padding:5px 4px}
+  td input[type=number]{-moz-appearance:textfield;appearance:textfield}
+  td input[type=number]::-webkit-inner-spin-button,td input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+}
+@media (min-width:761px) and (max-width:1400px){
+  table td input[type=date]{font-size:.8rem;padding:5px 2px}
+  table select.tier{font-size:.86rem;padding-left:4px}
 }
 @media (max-width:760px){
   .trk{font-size:1.6rem}
@@ -482,7 +489,11 @@ const LOC={pt:'pt-BR',en:'en-US',es:'es-ES',pl:'pl-PL'};
 const fmt=n=>Math.round(n).toLocaleString(LOC[typeof LANG!=='undefined'?LANG:'en']||'en-US');
 const today=()=>{const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)};
 const LOWER={};TIERS.forEach(t=>CREA[t].forEach(n=>{LOWER[n.toLowerCase()]=n}));
-function parseTime(s){s=String(s||'').trim();if(!s)return 0;let m=s.match(/^(\d+)\s*[:h]\s*(\d{1,2})?\s*m?i?n?$/i);if(m)return (+m[1])*60+(+(m[2]||0));m=s.match(/^(\d+)\s*m?i?n?$/i);return m?+m[1]:0}
+function parseTime(s){s=String(s||'').trim();if(!s)return 0;
+  // 3-4 digits without a separator read as h:mm (124 = 1:24); 1-2 digits are minutes (45 = 0:45)
+  {const d=s.match(/^(\d{1,2})(\d{2})$/);if(d&&+d[2]<60)return (+d[1])*60+(+d[2])}
+  {const d=s.match(/^(\d+)[.,](\d{2})$/);if(d&&+d[2]<60)return (+d[1])*60+(+d[2])}
+  let m=s.match(/^(\d+)\s*[:h]\s*(\d{1,2})?\s*m?i?n?$/i);if(m)return (+m[1])*60+(+(m[2]||0));m=s.match(/^(\d+)\s*m?i?n?$/i);return m?+m[1]:0}
 const showTime=min=>min?`${Math.floor(min/60)}:${String(min%60).padStart(2,'0')}`:'';
 const pts=r=>BASE[r.t]*MULT[r.y];
 let rows=[],isExample=false,sortK=null,sortDir=1;
@@ -747,6 +758,10 @@ function secResolve(q){q=q.trim();if(!q)return '';return LOWER[q.toLowerCase()]|
 function secAdd(inp,name,kills,keepFocus){const r=find(inp);if(!r||!name)return;if(isExample)isExample=false;
   (r.s=r.s||[]).push({c:name,k:kills===''||kills==null?'':kills});save();render();
   if(keepFocus===false)return;const n=$('list').querySelector(`tr[data-id="${r.id}"] [data-secin]`);if(n)n.focus()}
+/* experience updates while typing the kills, not only after leaving the field */
+document.addEventListener('input',e=>{const el=e.target;if(!el.matches||!el.matches('#list [data-f="k"]'))return;const r=find(el);if(!r||!EXPK[r.t])return;
+  const k=Math.max(0,+el.value||0),ei=el.closest('tr').querySelector('[data-f="e"]');if(!ei)return;
+  ei.value=k?fmt(Math.round(k*EXPK[r.t]*(MULT[r.y]||1)*(r.el?2:1))):''});
 /* salva a secundária ao sair do campo (clicou fora / Tab), não só com Enter */
 document.addEventListener('focusout',e=>{const inp=e.target;if(!inp.matches||!inp.matches('[data-secin]'))return;
   setTimeout(()=>{if(!inp.isConnected||document.activeElement===inp)return;const v=inp.value.trim();if(!v)return;
