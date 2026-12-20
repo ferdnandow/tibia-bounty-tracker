@@ -179,7 +179,7 @@ footer{color:var(--muted);font-size:.82rem}
 .hero .shot .sc small{font-size:.72rem;color:var(--muted);font-weight:400}
 .hero .shot .chip{grid-row:span 2;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px}
 .hero .shot .chip.g{background:var(--good-soft);color:var(--good)}.hero .shot .chip.b{background:var(--bad-soft);color:var(--danger)}
-@media (max-width:860px){.hero{grid-template-columns:minmax(0,1fr);padding:20px;padding-top:48px}.hero .shot{display:none}}
+@media (max-width:860px){.hero{grid-template-columns:minmax(0,1fr);padding:20px;padding-top:48px}}
 @media (max-width:760px){
   table{min-width:0}
   thead{display:none}
@@ -250,6 +250,40 @@ tr.elite td{background:color-mix(in srgb,var(--orange) 5%,transparent)}
 .opts fieldset{border-radius:12px}
 .ac{border-radius:12px}
 footer:not(.site){font-size:.8rem}
+.feat{position:relative;align-self:stretch;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto;gap:10px;background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:20px 20px 12px}
+.feat .fsl{display:grid;grid-template-columns:minmax(0,1fr);min-width:0}
+.feat .fs{min-width:0}
+.feat{min-width:0}
+.feat .fs{grid-area:1/1;display:grid;align-content:start;gap:8px;visibility:hidden;opacity:0}
+.feat .fs.on{visibility:visible;opacity:1;animation:fsin .45s ease}
+@keyframes fsin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.feat .fic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--b-navy);color:var(--b-navy-i)}
+.feat .fic.g{background:var(--b-green);color:var(--b-green-i)}.feat .fic.o{background:var(--b-orange);color:var(--b-orange-i)}.feat .fic.b{background:var(--b-blue);color:var(--b-blue-i)}
+.feat h3{margin:4px 0 0;font-size:1.15rem;font-weight:800;letter-spacing:-.015em}
+.feat p{margin:0;color:var(--muted);font-size:.92rem;max-width:46ch}
+.feat .fvis{display:grid;gap:8px;margin-top:6px}
+.feat .mini{background:var(--panel);min-width:0}
+.feat .mini b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hero .shot .chip.o{background:var(--b-orange);color:var(--b-orange-i)}.hero .shot .chip.r{background:var(--bad-soft);color:var(--danger)}
+.feat .mini .chip+.chip{margin-left:6px}
+.feat .mini>.chip:first-of-type:not(:last-of-type){grid-area:s}
+.feat .ibx{grid-area:c;justify-self:end;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--accent);font:italic 700 .8rem/1 Georgia,serif;display:grid;place-items:center}
+.fchips{display:flex;flex-wrap:wrap;gap:8px}
+.fchip{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-weight:700;font-size:.85rem}
+.fopt{display:inline-flex;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:.82rem;font-weight:600;color:var(--muted)}
+.fopt i{width:16px;height:16px;border-radius:4px;border:1.5px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:.7rem;font-weight:800}
+.fopt.on{color:var(--ink)}.fopt.on i{background:var(--orange);border-color:var(--orange);color:#fff}
+.fchip.dc{background:#5865F2;border-color:#5865F2;color:#fff}
+.fnav{display:flex;align-items:center;justify-content:center;gap:6px}
+.farr{background:none;border:0;color:var(--muted);font-size:1.4rem;line-height:1;cursor:pointer;min-width:36px;min-height:36px;border-radius:10px}
+.farr:hover{color:var(--ink);background:var(--panel)}
+.fdots{display:flex;gap:2px}
+.fdots button{width:24px;height:24px;border:0;background:none;cursor:pointer;display:grid;place-items:center;padding:0}
+.fdots button::before{content:"";width:8px;height:8px;border-radius:999px;background:var(--line);transition:width .2s,background .2s}
+.fdots button[aria-current="true"]::before{width:20px;background:var(--orange)}
+@media (max-width:860px){.feat{padding:16px 16px 8px}.farr,.fdots button{min-width:44px;min-height:44px}}
+@media (max-width:400px){.fnav{gap:0}.fdots{gap:0}.fdots button{min-width:28px;width:28px}.farr{min-width:40px}}
+@media (prefers-reduced-motion:reduce){.feat .fs{animation:none}}
 .sync{font-size:.8rem;font-weight:700;color:var(--muted);display:inline-flex;align-items:center;gap:6px}
 .sync:empty{display:none}
 .sync.ok{color:var(--good)}.sync.err{color:var(--danger)}
@@ -312,12 +346,16 @@ footer:not(.site){font-size:.8rem}
         <button class="btn" id="heroRestore" type="button" data-t="Restore a backup">Restore a backup</button>
       </div>
     </div>
-    <div class="shot">
-      <p class="shot-t" data-t="Example: the “What's worth it” chart">Example: the “What's worth it” chart</p>
-      <p class="shot-s" data-t="Score from 0 to 100: kills and loot per hour, compared with your best creature.">Score from 0 to 100: kills and loot per hour, compared with your best creature.</p>
-      <div class="mini"><img src="img/c/chasm-spawn.webp" alt=""><b>Chasm Spawn</b><span class="sc"><span>85</span><small>/100</small></span><small>658 kills/h · 1.09kk gp/h</small><span class="chip g" data-t="Worth it">Worth it</span></div>
-      <div class="mini"><img src="img/c/fury.webp" alt=""><b>Fury</b><span class="sc"><span>84</span><small>/100</small></span><small>546 kills/h · 1.28kk gp/h</small><span class="chip g" data-t="Worth it">Worth it</span></div>
-      <div class="mini"><img src="img/c/weretiger.webp" alt=""><b>Weretiger</b><span class="sc bad"><span>36</span><small>/100</small></span><small>234 kills/h · 844k gp/h</small><span class="chip b" data-t="Skip">Skip</span></div>
+    <div class="shot feat" id="feat" role="region" aria-roledescription="carousel" aria-label="What the site does" data-tl="What the site does">
+      <div class="fsl">
+      <div class="fs on" role="group" aria-roledescription="slide" aria-label="1 / 6"><span class="fic b"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><h3 data-t="See what’s worth it">See what’s worth it</h3><p data-t="A 0–100 score from kills and loot per hour, compared with your best creature.">A 0–100 score from kills and loot per hour, compared with your best creature.</p><div class="fvis"><div class="mini"><img src="img/c/chasm-spawn.webp" alt=""><b>Chasm Spawn</b><span class="sc"><span>85</span><small>/100</small></span><span class="chip g" data-t="Worth it">Worth it</span><small>658 kills/h · 1.09kk gp/h</small></div><div class="mini"><img src="img/c/weretiger.webp" alt=""><b>Weretiger</b><span class="sc bad"><span>36</span><small>/100</small></span><span class="chip b" data-t="Skip">Skip</span><small>234 kills/h · 844k gp/h</small></div></div></div>
+      <div class="fs" role="group" aria-roledescription="slide" aria-label="2 / 6"><span class="fic o"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><h3 data-t="Kills on your world">Kills on your world</h3><p data-t="Pick your world and see if a spawn is contested or quiet, from yesterday’s kill statistics.">Pick your world and see if a spawn is contested or quiet, from yesterday’s kill statistics.</p><div class="fvis"><div class="mini"><img src="img/c/grim-reaper.webp" alt=""><b>Grim Reaper</b><span class="chip o" data-t="Contested">Contested</span><small>Antica · 16.4K</small></div><div class="mini"><img src="img/c/chasm-spawn.webp" alt=""><b>Chasm Spawn</b><span class="chip g" data-t="Quiet">Quiet</span><small>Antica · 3.7K</small></div></div></div>
+      <div class="fs" role="group" aria-roledescription="slide" aria-label="3 / 6"><span class="fic g"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h6"/></svg></span><h3 data-t="Points, Elite and Dust filled in">Points, Elite and Dust filled in</h3><p data-t="742 creatures from Beginner to Master. You only type the kills.">742 creatures from Beginner to Master. You only type the kills.</p><div class="fvis"><div class="mini"><img src="img/c/fury.webp" alt=""><b>Fury</b><span class="chip r">Master</span><span class="chip b">Elite</span><small>400 kills → 27 pts · 60 Dust</small></div></div></div>
+      <div class="fs" role="group" aria-roledescription="slide" aria-label="4 / 6"><span class="fic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></span><h3 data-t="Show only what you use">Show only what you use</h3><p data-t="In “Display options”, pick which summary cards and table columns appear. Hide the rest.">In “Display options”, pick which summary cards and table columns appear. Hide the rest.</p><div class="fvis"><div class="fchips"><span class="fopt on"><i aria-hidden="true">✓</i><span data-t="Total experience">Total experience</span></span><span class="fopt on"><i aria-hidden="true">✓</i><span data-t="Total loot">Total loot</span></span><span class="fopt"><i aria-hidden="true"></i><span data-t="Points earned">Points earned</span></span><span class="fopt"><i aria-hidden="true"></i><span data-t="Kills">Kills</span></span><span class="fopt on"><i aria-hidden="true">✓</i><span data-t="Time">Time</span></span><span class="fopt on"><i aria-hidden="true">✓</i><span data-t="Elite">Elite</span></span></div></div></div>
+      <div class="fs" role="group" aria-roledescription="slide" aria-label="5 / 6"><span class="fic b"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg></span><h3 data-t="Creature info in one click">Creature info in one click</h3><p data-t="Hit points, experience and weaknesses, without leaving the page.">Hit points, experience and weaknesses, without leaving the page.</p><div class="fvis"><div class="mini"><img src="img/c/gazer-spectre.webp" alt=""><b>Gazer Spectre</b><span class="ibx" aria-hidden="true">i</span><small>4,500 HP · 4,200 exp · ice</small></div></div></div>
+      <div class="fs" role="group" aria-roledescription="slide" aria-label="6 / 6"><span class="fic o"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><h3 data-t="Don’t lose your tasks">Don’t lose your tasks</h3><p data-t="One-click backup, and an optional login to keep them in the cloud.">One-click backup, and an optional login to keep them in the cloud.</p><div class="fvis"><div class="fchips"><span class="fchip">↓ Backup</span><span class="fchip dc">Discord</span><span class="fchip">Google</span><span class="fchip">E-mail</span></div></div></div>
+      </div>
+      <div class="fnav"><button type="button" class="farr" data-fp aria-label="Previous" data-tl="Previous">‹</button><div class="fdots"><button type="button" data-fd="0" aria-label="1" aria-current="true"></button><button type="button" data-fd="1" aria-label="2"></button><button type="button" data-fd="2" aria-label="3"></button><button type="button" data-fd="3" aria-label="4"></button><button type="button" data-fd="4" aria-label="5"></button><button type="button" data-fd="5" aria-label="6"></button></div><button type="button" class="farr" data-fn aria-label="Next" data-tl="Next">›</button></div>
     </div>
       <!-- Newest creatures with official bestiary art. Swap these when a new update adds creatures. -->
     <div class="arts" id="arts" aria-hidden="true">
@@ -409,6 +447,12 @@ Object.assign(TRS.pl,{"Your tasks":"Twoje taski","Your world":"Twój świat","No
 Object.assign(TRS.pt,{"Saving to the cloud…": "Salvando na nuvem…", "Saved to your account": "Salvo na sua conta", "Could not save to the cloud. Your tasks are still in this browser.": "Não deu pra salvar na nuvem. Suas tasks continuam neste navegador.", "Your tasks are saved only in this browser.": "Suas tasks ficam salvas só neste navegador.", "Sign in to keep them safe": "Entre pra não perder", "or make a backup": "ou faça um backup"});
 Object.assign(TRS.es,{"Saving to the cloud…": "Guardando en la nube…", "Saved to your account": "Guardado en tu cuenta", "Could not save to the cloud. Your tasks are still in this browser.": "No se pudo guardar en la nube. Tus tasks siguen en este navegador.", "Your tasks are saved only in this browser.": "Tus tasks se guardan solo en este navegador.", "Sign in to keep them safe": "Inicia sesión para no perderlas", "or make a backup": "o haz una copia"});
 Object.assign(TRS.pl,{"Saving to the cloud…": "Zapisywanie w chmurze…", "Saved to your account": "Zapisano na koncie", "Could not save to the cloud. Your tasks are still in this browser.": "Nie udało się zapisać w chmurze. Taski nadal są w tej przeglądarce.", "Your tasks are saved only in this browser.": "Twoje taski są zapisane tylko w tej przeglądarce.", "Sign in to keep them safe": "Zaloguj się, żeby ich nie stracić", "or make a backup": "albo zrób kopię"});
+Object.assign(TRS.pt,{"What the site does": "O que o site faz", "Previous": "Anterior", "Next": "Próximo", "See what’s worth it": "Veja o que compensa", "A 0–100 score from kills and loot per hour, compared with your best creature.": "Nota de 0 a 100 com kills e loot por hora, comparados com a sua melhor criatura.", "Kills on your world": "Mortes no seu mundo", "Pick your world and see if a spawn is contested or quiet, from yesterday’s kill statistics.": "Escolha seu mundo e veja se o spawn está disputado ou tranquilo, pelas mortes de ontem.", "Points, Elite and Dust filled in": "Pontos, Elite e Dust automáticos", "742 creatures from Beginner to Master. You only type the kills.": "742 criaturas, do Beginner ao Master. Você só digita os kills.", "Creature info in one click": "Dados da criatura num clique", "Hit points, experience and weaknesses, without leaving the page.": "Vida, exp e fraquezas, sem sair da página.", "Don’t lose your tasks": "Não perca suas tasks", "One-click backup, and an optional login to keep them in the cloud.": "Backup em um clique e login opcional pra salvar na nuvem."});
+Object.assign(TRS.es,{"What the site does": "Lo que hace el sitio", "Previous": "Anterior", "Next": "Siguiente", "See what’s worth it": "Mira qué compensa", "A 0–100 score from kills and loot per hour, compared with your best creature.": "Nota de 0 a 100 con kills y loot por hora, comparados con tu mejor criatura.", "Kills on your world": "Muertes en tu mundo", "Pick your world and see if a spawn is contested or quiet, from yesterday’s kill statistics.": "Elige tu mundo y mira si el spawn está disputado o tranquilo, según las muertes de ayer.", "Points, Elite and Dust filled in": "Puntos, Elite y Dust automáticos", "742 creatures from Beginner to Master. You only type the kills.": "742 criaturas, de Beginner a Master. Solo escribes los kills.", "Creature info in one click": "Datos de la criatura en un clic", "Hit points, experience and weaknesses, without leaving the page.": "Vida, experiencia y debilidades, sin salir de la página.", "Don’t lose your tasks": "No pierdas tus tasks", "One-click backup, and an optional login to keep them in the cloud.": "Copia de seguridad en un clic e inicio de sesión opcional para guardarlas en la nube."});
+Object.assign(TRS.pl,{"What the site does": "Co robi strona", "Previous": "Poprzedni", "Next": "Następny", "See what’s worth it": "Zobacz, co się opłaca", "A 0–100 score from kills and loot per hour, compared with your best creature.": "Ocena od 0 do 100 z killi i lootu na godzinę w porównaniu z Twoim najlepszym potworem.", "Kills on your world": "Zabici na Twoim świecie", "Pick your world and see if a spawn is contested or quiet, from yesterday’s kill statistics.": "Wybierz świat i sprawdź, czy spawn jest oblegany czy spokojny, na podstawie wczorajszych zabójstw.", "Points, Elite and Dust filled in": "Punkty, Elite i Dust same się liczą", "742 creatures from Beginner to Master. You only type the kills.": "742 potwory od Beginner do Master. Wpisujesz tylko kille.", "Creature info in one click": "Dane potwora jednym kliknięciem", "Hit points, experience and weaknesses, without leaving the page.": "Punkty życia, doświadczenie i słabości bez wychodzenia ze strony.", "Don’t lose your tasks": "Nie trać swoich tasków", "One-click backup, and an optional login to keep them in the cloud.": "Kopia zapasowa jednym kliknięciem i opcjonalne logowanie, żeby trzymać je w chmurze."});
+Object.assign(TRS.pt,{"Show only what you use": "Mostre só o que você usa", "In “Display options”, pick which summary cards and table columns appear. Hide the rest.": "Em “Opções de exibição”, escolha quais cartões e colunas aparecem. O resto fica escondido."});
+Object.assign(TRS.es,{"Show only what you use": "Muestra solo lo que usas", "In “Display options”, pick which summary cards and table columns appear. Hide the rest.": "En “Opciones de vista”, elige qué tarjetas y columnas aparecen. El resto se oculta."});
+Object.assign(TRS.pl,{"Show only what you use": "Pokazuj tylko to, czego używasz", "In “Display options”, pick which summary cards and table columns appear. Hide the rest.": "W „Opcjach widoku” wybierz, które karty i kolumny mają być widoczne. Resztę ukryj."});
 const L=t=>(typeof LANG!=='undefined'&&TRS[LANG]&&TRS[LANG][t])||t;
 function applyStatic(){
   document.querySelectorAll('[data-t]').forEach(el=>{el.textContent=L(el.dataset.t)});
@@ -463,9 +507,9 @@ function raceOf(name){if(!RACES)return null;const k=rs(name);if(RACES[k])return 
 function killsOf(name){if(!KS)return null;const r=raceOf(name),l=name.toLowerCase();
   const keys=[r&&r.pl,l+'s',l.replace(/y$/,'ies'),l+'es',l.replace(/f$/,'ves'),l];for(const k of keys)if(k&&KS[k])return KS[k];return null}
 function loadKS(){if(!WORLD){KS=null;paintWorld();return}
-  const day=ksDay(),c=cGet('ks-v1');if(c&&c.day===day&&c.world===WORLD){KS=c.m;loadRaces().then(paintWorld);return}
+  const day=ksDay(),c=cGet('ks-v1');if(c&&c.world===WORLD){KS=c.m;loadRaces().then(paintWorld);if(c.day===day&&c.t&&Date.now()-c.t<2*3600e3)return}
   Promise.all([tdGet('killstatistics/'+encodeURIComponent(WORLD)),loadRaces()]).then(([j])=>{if(!j||!j.killstatistics)return;const m={};
-    (j.killstatistics.entries||[]).forEach(e=>{m[e.race.toLowerCase()]=[e.last_day_killed,e.last_week_killed]});KS=m;cSet('ks-v1',{day,world:WORLD,m});paintWorld()})}
+    (j.killstatistics.entries||[]).forEach(e=>{m[e.race.toLowerCase()]=[e.last_day_killed,e.last_week_killed]});KS=m;cSet('ks-v1',{day,t:Date.now(),world:WORLD,m});paintWorld()})}
 function loadWorlds(){const sel=$('world');const fill=()=>{const list=WORLDS||[];if(WORLD&&!list.includes(WORLD))list.unshift(WORLD);
     sel.innerHTML=`<option value="">${L('No world')}</option>`+list.map(w=>`<option${w===WORLD?' selected':''}>${esc(w)}</option>`).join('')};
   const c=cGet('td-worlds-v1');if(c&&Date.now()-c.t<7*864e5){WORLDS=c.w;fill();return}fill();
@@ -797,6 +841,16 @@ const ART_POOL=["acid-blob", "afflicted-strider", "angry-sugar-fairy", "animated
     pre.src=next;
   }
   if(!reduce)setInterval(tick,3500);
+})();
+(function(){
+  const box=$('feat');if(!box)return;const sl=[...box.querySelectorAll('.fs')],dots=[...box.querySelectorAll('[data-fd]')];
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let i=0,hover=false;
+  const show=n=>{i=(n+sl.length)%sl.length;sl.forEach((s,k)=>{s.classList.toggle('on',k===i);s.setAttribute('aria-hidden',String(k!==i));s.inert=k!==i});dots.forEach((d,k)=>d.setAttribute('aria-current',String(k===i)))};
+  box.addEventListener('click',e=>{const d=e.target.closest('[data-fd]');if(d)show(+d.dataset.fd);if(e.target.closest('[data-fp]'))show(i-1);if(e.target.closest('[data-fn]'))show(i+1)});
+  box.addEventListener('mouseenter',()=>hover=true);box.addEventListener('mouseleave',()=>hover=false);
+  const lbl=()=>{box.setAttribute('aria-label',L(box.dataset.tl));box.querySelectorAll('.farr').forEach(b=>b.setAttribute('aria-label',L(b.dataset.tl)))};lbl();document.addEventListener('langchange',lbl);
+  if(!reduce)setInterval(()=>{let paused=false;try{paused=localStorage.getItem('artPaused')==='1'}catch(e){}
+    if(hover||paused||document.hidden||$('hero').hidden||box.querySelector(':focus-visible'))return;show(i+1)},5000);show(0);
 })();
 $('heroHide').onclick=()=>{try{localStorage.setItem('hideHero','1')}catch(e){}heroState();$('heroShow').focus()};
 $('heroShow').onclick=()=>{try{localStorage.removeItem('hideHero')}catch(e){}heroState();$('hero').scrollIntoView({behavior:'smooth'})};

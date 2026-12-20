@@ -123,7 +123,6 @@ function shell(active) {
 /* boosted creature and boss of the day, from TibiaData (public API, CORS open).
    Cached per Tibia day: the boost changes at server save, 10:00 Berlin time. */
 let BOOST = null;
-const tibiaDay = () => new Date(Date.now() - 10 * 3600e3).toLocaleDateString('en-CA', { timeZone: 'Europe/Berlin' });
 // animated sprites: creatures in img/c/<slug>.webp, boostable bosses in img/b/<slug>.webp; anything missing falls back to the image from tibia.com
 const slugOf = n => String(n).toLowerCase().replace(/[.]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 function renderBoost() {
@@ -137,17 +136,23 @@ function renderBoost() {
   document.dispatchEvent(new Event('boostready'));
 }
 function loadBoost() {
-  const day = tibiaDay();
-  try { const c = JSON.parse(localStorage.getItem('boosted-v1') || 'null'); if (c && c.day === day) { BOOST = c; renderBoost(); return; } } catch (e) {}
-  const get = u => fetch('https://api.tibiadata.com/v4/' + u).then(r => r.ok ? r.json() : null).catch(() => null);
+  // Show the saved copy right away, then ask TibiaData again if it is older than 20 minutes.
+  // The boost changes at server save and TibiaData can take a while to catch up, so a fixed "per day" cache could keep yesterday's creature.
+  let c = null;
+  try { c = JSON.parse(localStorage.getItem('boosted-v1') || 'null'); } catch (e) {}
+  if (c && (c.c || c.b)) { BOOST = c; renderBoost(); }
+  if (c && c.t && Date.now() - c.t < 20 * 60e3) return;
+  const get = u => fetch('https://api.tibiadata.com/v4/' + u, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
   Promise.all([get('creatures'), get('boostablebosses')]).then(([a, b]) => {
-    const c = a && a.creatures && a.creatures.boosted, s = b && b.boostable_bosses && b.boostable_bosses.boosted;
-    if (!c && !s) return;
-    BOOST = { day, c: c && c.name ? { name: c.name, race: c.race, img: c.image_url } : null, b: s && s.name ? { name: s.name, img: s.image_url } : null };
+    const cr = a && a.creatures && a.creatures.boosted, bo = b && b.boostable_bosses && b.boostable_bosses.boosted;
+    if (!cr && !bo) return;
+    BOOST = { t: Date.now(), c: cr && cr.name ? { name: cr.name, race: cr.race, img: cr.image_url } : null, b: bo && bo.name ? { name: bo.name, img: bo.image_url } : null };
     try { localStorage.setItem('boosted-v1', JSON.stringify(BOOST)); } catch (e) {}
     renderBoost();
   });
 }
+setInterval(() => { if (!document.hidden && document.getElementById('dnBoost')) loadBoost(); }, 20 * 60e3);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && document.getElementById('dnBoost')) loadBoost(); });
 
 /* supporters: data/donors.json -> {donors:[{character, coins, date}]} */
 let DONORS = null;
