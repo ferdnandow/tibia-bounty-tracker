@@ -10,7 +10,7 @@ create table if not exists public.user_data (
 
 -- Every save gets a fresh timestamp from the server, so devices can tell which copy is newer.
 create or replace function public.touch_user_data() returns trigger
-language plpgsql as $$
+language plpgsql set search_path = '' as $$
 begin
   new.updated_at := now();
   return new;
@@ -22,6 +22,10 @@ create trigger user_data_touch before insert or update on public.user_data
 
 -- Row Level Security: each person can only read and write their own row.
 alter table public.user_data enable row level security;
+
+-- The project does not expose new tables by itself, so open this one to signed-in users only (RLS still limits them to their own row).
+revoke all on public.user_data from anon;
+grant select, insert, update, delete on public.user_data to authenticated;
 
 drop policy if exists "own row: read"   on public.user_data;
 drop policy if exists "own row: insert" on public.user_data;
