@@ -1,6 +1,6 @@
 /* Optional login (Supabase). Stays off until data/site.json has supabaseUrl and supabaseKey.
    The key there is the public "publishable/anon" key; Row Level Security on the table keeps each account's data private. */
-const SB_LIB = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js';
+const SB_LIB = 'assets/vendor/supabase-2.119.2.js'; // copy of @supabase/supabase-js 2.119.2 (MIT), served from this site
 const AUTH = { client: null, user: null, on: false };
 AUTH.ready = new Promise(resolve => {
   loadConfig(c => {
