@@ -1,5 +1,7 @@
 {
   "tibiaCharacter": "",
   "creatorName": "",
-  "contactEmail": ""
+  "contactEmail": "",
+  "supabaseUrl": "",
+  "supabaseKey": ""
 }
