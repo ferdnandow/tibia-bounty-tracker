@@ -157,8 +157,8 @@ footer{color:var(--muted);font-size:.82rem}
 .hero .artbar .linkbtn{font-size:.8rem;color:var(--muted);min-height:32px}
 @media (prefers-reduced-motion: reduce){.hero .artbar{display:none}}
 .hero .arts img{width:100%;height:auto;aspect-ratio:44/21;object-fit:cover;border-radius:8px;display:block;box-shadow:0 1px 0 var(--line)}
-@media (max-width:1100px){.hero .arts{grid-template-columns:repeat(4,minmax(0,1fr))}.hero .arts img:nth-child(n+5){display:none}}
-@media (max-width:560px){.hero .arts{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .arts img:nth-child(n+3){display:none}}
+@media (max-width:1100px){.hero .arts{grid-template-columns:repeat(4,minmax(0,1fr))}.hero .arts .art:nth-child(n+5){display:none}}
+@media (max-width:560px){.hero .arts{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .arts .art:nth-child(n+3){display:none}}
 .hero h1{font-size:clamp(1.9rem,1.2rem + 2.2vw,2.9rem);line-height:1.1;text-wrap:balance;margin:0}
 .hero .sub{font-size:1.12rem;color:var(--ink);margin:12px 0 0;max-width:52ch}
 .hero .fact{color:var(--muted);margin:8px 0 0;max-width:56ch}
@@ -214,6 +214,11 @@ footer{color:var(--muted);font-size:.82rem}
 .hero .shot .shot-t{font-weight:800;font-size:1rem}
 .hero .shot .chip.g{background:var(--b-green);color:var(--b-green-i)}.hero .shot .chip.b{background:var(--bad-soft);color:var(--danger)}
 .hero .arts img{border-radius:12px}
+.hero .arts .art{position:relative;display:block;min-width:0;border-radius:12px}
+.hero .arts .art.bad::after{content:"";position:absolute;inset:0;border:3px solid var(--danger);border-radius:inherit;pointer-events:none}
+.hero .arts .atag{display:none;position:absolute;top:6px;right:6px;background:var(--bad-soft);color:var(--danger);font:700 .68rem/1 var(--f-ui,inherit);letter-spacing:.05em;text-transform:uppercase;padding:4px 7px;border-radius:999px;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.hero .arts .art.bad .atag{display:block}
+
 header#tracker{align-items:flex-end;gap:14px 20px}
 .trk{font-size:2rem;font-weight:800;letter-spacing:-.025em;margin:0;line-height:1.15}
 header#tracker p{color:var(--muted);margin:4px 0 0}
@@ -359,12 +364,12 @@ footer:not(.site){font-size:.8rem}
     </div>
       <!-- Newest creatures with official bestiary art. Swap these when a new update adds creatures. -->
     <div class="arts" id="arts" aria-hidden="true">
-      <img src="img/art/jaracal.webp" alt="" width="440" height="210" loading="lazy">
-      <img src="img/art/silverfrost-sentinel.webp" alt="" width="440" height="210" loading="lazy">
-      <img src="img/art/creepy-crawler.webp" alt="" width="440" height="210" loading="lazy">
-      <img src="img/art/night-harpy.webp" alt="" width="440" height="210" loading="lazy">
-      <img src="img/art/walking-dread.webp" alt="" width="440" height="210" loading="lazy">
-      <img src="img/art/shell-drake.webp" alt="" width="440" height="210" loading="lazy">
+      <span class="art"><img src="img/art/jaracal.webp" alt="" width="440" height="210" loading="lazy"><span class="atag"></span></span>
+      <span class="art"><img src="img/art/silverfrost-sentinel.webp" alt="" width="440" height="210" loading="lazy"><span class="atag"></span></span>
+      <span class="art"><img src="img/art/creepy-crawler.webp" alt="" width="440" height="210" loading="lazy"><span class="atag"></span></span>
+      <span class="art"><img src="img/art/night-harpy.webp" alt="" width="440" height="210" loading="lazy"><span class="atag"></span></span>
+      <span class="art"><img src="img/art/walking-dread.webp" alt="" width="440" height="210" loading="lazy"><span class="atag"></span></span>
+      <span class="art"><img src="img/art/shell-drake.webp" alt="" width="440" height="210" loading="lazy"><span class="atag"></span></span>
     </div>
     <div class="artbar"><button type="button" class="linkbtn" id="artPause" aria-pressed="false" data-t="Pause posters">Pause posters</button></div>
   </section>
@@ -832,8 +837,13 @@ const ART_POOL=["acid-blob", "afflicted-strider", "angry-sugar-fairy", "animated
   // the user's creatures scoring 50+ in "What's worth it" (best first) show first and come back more often
   const favs=()=>{if(isExample)return[];const have=new Set(ART_POOL);
     return worthList().filter(x=>!x.odd&&x.score>=50).sort((a,b)=>b.score-a.score).map(x=>slugOf(x.c)).filter(n=>have.has(n)).map(n=>'img/art/'+n+'.webp')};
+  // creatures the user logged that score under 50 get a thin red border and a "Skip · 47" tag
+  const mark=im=>{const w=im.parentNode;if(!w||!w.classList.contains('art'))return;const sl=(im.getAttribute('src')||'').replace(/^.*\/|\.webp$/g,'');
+    const x=isExample?null:worthList().find(x=>!x.odd&&x.score<50&&slugOf(x.c)===sl);w.classList.toggle('bad',!!x);w.querySelector('.atag').textContent=x?L('Skip')+' · '+x.score:''};
+  const markAll=()=>box.querySelectorAll('img').forEach(mark);
   const first=favs().slice(0,6);
-  [...box.querySelectorAll('img')].forEach((im,i)=>{if(first[i])im.src=first[i]});
+  [...box.querySelectorAll('img')].forEach((im,i)=>{if(first[i])im.src=first[i]});markAll();
+  document.addEventListener('langchange',markAll);
   function tick(){
     if(paused||reduce||document.hidden||$('hero').hidden)return;
     const imgs=[...box.querySelectorAll('img')].filter(im=>im.offsetParent!==null);if(!imgs.length)return;
@@ -843,7 +853,7 @@ const ART_POOL=["acid-blob", "afflicted-strider", "angry-sugar-fairy", "animated
     const fav=favs().filter(u=>!shown.has(u));
     const pick=fav.length&&Math.random()<.5?fav:free;
     const next=pick[Math.floor(Math.random()*pick.length)],pre=new Image();
-    pre.onload=()=>{const im=imgs[k];im.classList.add('fade');setTimeout(()=>{im.src=next;im.classList.remove('fade')},450)};
+    pre.onload=()=>{const im=imgs[k];im.classList.add('fade');im.parentNode.classList.remove('bad');setTimeout(()=>{im.src=next;mark(im);im.classList.remove('fade')},450)};
     pre.src=next;
   }
   if(!reduce)setInterval(tick,3500);
