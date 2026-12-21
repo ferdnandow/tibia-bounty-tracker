@@ -20,6 +20,20 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/shell.css">
+<style>
+.sug{display:grid;gap:8px;max-width:560px}
+.sug p{margin:0}
+.sug textarea,.sug input{font:inherit;font-size:.95rem;width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink)}
+.sug textarea{resize:vertical;min-height:96px}
+.sug-row{display:flex;gap:8px;flex-wrap:wrap}
+.sug-row input{flex:1 1 200px;width:auto;min-height:44px}
+.sug button{font:inherit;font-weight:700;min-height:44px;padding:0 20px;border:0;border-radius:10px;background:var(--ink);color:var(--panel);cursor:pointer}
+.sug button:disabled{opacity:.6;cursor:default}
+.sug .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.sug-msg{font-size:.9rem;font-weight:600;min-height:1.3em}
+.sug-msg.ok{color:var(--green,#16a34a)}.sug-msg.bad{color:var(--orange,#ea580c)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
 </head>
 <body>
 <main class="wrap">
@@ -39,6 +53,16 @@
     <p>O site é gratuito. Quem quiser pode apoiar doando Tibia Coins na página <a href="apoiar.html">Apoiar</a>. Não é obrigatório, mas ajuda a pagar o domínio e o servidor do login com conta. Quem doa não ganha nenhuma vantagem no jogo nem no site.</p>
     <h2>Contato</h2>
     <p class="contact" data-l="pt"></p>
+    <h2>Sugestões</h2>
+    <form class="sug" data-l="pt" data-sending="Enviando…" data-ok="Valeu! Sua sugestão chegou." data-err="Não deu pra enviar agora. Tente mais tarde." data-short="Escreva pelo menos 3 letras." hidden>
+      <p>Tem uma ideia ou achou um erro? Manda aqui. Não precisa de conta.</p>
+      <label class="sr" for="sugm-pt">Sua sugestão</label>
+      <textarea id="sugm-pt" name="message" maxlength="1000" rows="4" placeholder="Sua sugestão" required></textarea>
+      <div class="sug-row"><label class="sr" for="sugn-pt">Seu nick no Tibia (opcional)</label><input id="sugn-pt" name="nick" maxlength="40" placeholder="Seu nick no Tibia (opcional)" autocomplete="nickname">
+      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit">Enviar</button></div>
+      <p class="sug-msg" role="status"></p>
+    </form>
   </section>
 
   <section class="panel prose" data-lang="en">
@@ -52,6 +76,16 @@
     <p>The site is free. Anyone who wants to can support it by donating Tibia Coins on the <a href="apoiar.html">Support</a> page. It is not required, but it helps pay for the domain and the server for account login. Donors get no advantage in the game or on the site.</p>
     <h2>Contact</h2>
     <p class="contact" data-l="en"></p>
+    <h2>Suggestions</h2>
+    <form class="sug" data-l="en" data-sending="Sending…" data-ok="Thanks! Your suggestion arrived." data-err="Could not send it right now. Try again later." data-short="Write at least 3 characters." hidden>
+      <p>Have an idea or found a bug? Send it here. No account needed.</p>
+      <label class="sr" for="sugm-en">Your suggestion</label>
+      <textarea id="sugm-en" name="message" maxlength="1000" rows="4" placeholder="Your suggestion" required></textarea>
+      <div class="sug-row"><label class="sr" for="sugn-en">Your Tibia name (optional)</label><input id="sugn-en" name="nick" maxlength="40" placeholder="Your Tibia name (optional)" autocomplete="nickname">
+      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit">Send</button></div>
+      <p class="sug-msg" role="status"></p>
+    </form>
   </section>
   <section class="panel prose" data-lang="es">
     <h2>Qué es este sitio</h2>
@@ -64,6 +98,16 @@
     <p>El sitio es gratis. Quien quiera puede apoyarlo donando Tibia Coins en la página <a href="apoiar.html">Apoyar</a>. No es obligatorio, pero ayuda a pagar el dominio y el servidor del inicio de sesión con cuenta. Quien dona no obtiene ninguna ventaja en el juego ni en el sitio.</p>
     <h2>Contacto</h2>
     <p class="contact" data-l="es"></p>
+    <h2>Sugerencias</h2>
+    <form class="sug" data-l="es" data-sending="Enviando…" data-ok="¡Gracias! Tu sugerencia llegó." data-err="No se pudo enviar ahora. Inténtalo más tarde." data-short="Escribe al menos 3 letras." hidden>
+      <p>¿Tienes una idea o encontraste un error? Envíalo aquí. No necesitas cuenta.</p>
+      <label class="sr" for="sugm-es">Tu sugerencia</label>
+      <textarea id="sugm-es" name="message" maxlength="1000" rows="4" placeholder="Tu sugerencia" required></textarea>
+      <div class="sug-row"><label class="sr" for="sugn-es">Tu nick en Tibia (opcional)</label><input id="sugn-es" name="nick" maxlength="40" placeholder="Tu nick en Tibia (opcional)" autocomplete="nickname">
+      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit">Enviar</button></div>
+      <p class="sug-msg" role="status"></p>
+    </form>
   </section>
 
   <section class="panel prose" data-lang="pl">
@@ -77,6 +121,16 @@
     <p>Strona jest darmowa. Kto chce, może ją wesprzeć, przekazując Tibia Coins na stronie <a href="apoiar.html">Wesprzyj</a>. Nie jest to obowiązkowe, ale pomaga opłacić domenę i serwer do logowania na konto. Wspierający nie dostają żadnej przewagi w grze ani na stronie.</p>
     <h2>Kontakt</h2>
     <p class="contact" data-l="pl"></p>
+    <h2>Sugestie</h2>
+    <form class="sug" data-l="pl" data-sending="Wysyłanie…" data-ok="Dzięki! Sugestia dotarła." data-err="Nie udało się wysłać. Spróbuj później." data-short="Napisz co najmniej 3 znaki." hidden>
+      <p>Masz pomysł albo znalazłeś błąd? Napisz tutaj. Konto nie jest potrzebne.</p>
+      <label class="sr" for="sugm-pl">Twoja sugestia</label>
+      <textarea id="sugm-pl" name="message" maxlength="1000" rows="4" placeholder="Twoja sugestia" required></textarea>
+      <div class="sug-row"><label class="sr" for="sugn-pl">Twój nick w Tibii (opcjonalnie)</label><input id="sugn-pl" name="nick" maxlength="40" placeholder="Twój nick w Tibii (opcjonalnie)" autocomplete="nickname">
+      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit">Wyślij</button></div>
+      <p class="sug-msg" role="status"></p>
+    </form>
   </section>
 
 </main>
@@ -89,6 +143,19 @@ function contact(c){const W={pt:['Feito por ','Personagem no Tibia: ','E-mail: '
   if(c.tibiaCharacter)parts.push(w[1]+'<b>'+escS(c.tibiaCharacter)+'</b>.');
   if(c.contactEmail)parts.push(w[2]+'<b>'+escS(c.contactEmail)+'</b>.');
   p.innerHTML=parts.length?parts.join(' '):w[3]})}
-loadConfig(contact);</script>
+loadConfig(contact);
+loadConfig(c=>{if(!c||!c.supabaseUrl||!c.supabaseKey)return;
+  document.querySelectorAll('form.sug').forEach(f=>{f.hidden=false;const msg=f.querySelector('.sug-msg'),btn=f.querySelector('button');
+    f.addEventListener('submit',e=>{e.preventDefault();const m=f.message.value.trim();msg.className='sug-msg';
+      if(f.website.value)return;
+      if(m.length<3){msg.textContent=f.dataset.short;msg.classList.add('bad');return}
+      let last=0;try{last=+localStorage.getItem('sug-last')||0}catch(_){}
+      if(Date.now()-last<30e3){msg.textContent=f.dataset.ok;msg.classList.add('ok');return}
+      btn.disabled=true;const label=btn.textContent;btn.textContent=f.dataset.sending;
+      fetch(c.supabaseUrl+'/rest/v1/suggestions',{method:'POST',headers:{apikey:c.supabaseKey,'Content-Type':'application/json',Prefer:'return=minimal'},
+        body:JSON.stringify({message:m.slice(0,1000),nick:f.nick.value.trim().slice(0,40)||null,lang:f.dataset.l})})
+      .then(r=>{if(!r.ok)throw 0;try{localStorage.setItem('sug-last',String(Date.now()))}catch(_){}f.reset();msg.textContent=f.dataset.ok;msg.classList.add('ok')})
+      .catch(()=>{msg.textContent=f.dataset.err;msg.classList.add('bad')})
+      .finally(()=>{btn.disabled=false;btn.textContent=label})})})});</script>
 </body>
 </html>
