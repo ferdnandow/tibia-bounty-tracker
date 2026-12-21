@@ -47,6 +47,10 @@
 .rk-list .nm{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rk-list .v{font-variant-numeric:tabular-nums;text-align:right;min-width:64px}
 .rk-list .v small{display:block;font-size:.7rem;color:var(--muted);font-weight:600}
+.rk-q{width:100%;max-width:320px;font:inherit;font-size:.92rem;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink);min-height:40px}
+.rk-more{justify-self:start;font:inherit;font-weight:700;font-size:.88rem;padding:8px 14px;min-height:40px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);cursor:pointer}
+.rk-more:hover{background:var(--soft)}
+.rk-list li.rk-none{display:block;color:var(--muted);font-size:.9rem}
 .rk-note{font-size:.82rem;color:var(--muted)}
 @media (max-width:420px){.rk-list li{grid-template-columns:20px 28px minmax(0,1fr) auto;gap:8px}.rk-list img{width:28px;height:28px}.rk-list .v.w{display:none}.seg button{padding:6px 9px}}
 .src{font-size:.82rem;color:var(--muted)}
@@ -241,26 +245,36 @@
 <script>shell('guide');</script>
 <script>
 (function(){
-const TX={pt:{h:'Mais caçadas ontem',sub:'Soma de todos os {w} mundos. Mostra o que a galera mais mata, não o que compensa: criatura que nasce em bando sempre aparece no topo.',y:'ontem',wk:'7 dias',up:'Atualizado em',err:'Não deu pra carregar o ranking.'},
-en:{h:'Most hunted yesterday',sub:'Total over all {w} worlds. It shows what people kill the most, not what is worth it: creatures that spawn in big groups always rank high.',y:'yesterday',wk:'7 days',up:'Updated',err:'Could not load the ranking.'},
-es:{h:'Más cazadas ayer',sub:'Suma de los {w} mundos. Muestra lo que más se mata, no lo que compensa: las criaturas que salen en grupo siempre quedan arriba.',y:'ayer',wk:'7 días',up:'Actualizado',err:'No se pudo cargar el ranking.'},
-pl:{h:'Najczęściej zabijane wczoraj',sub:'Suma ze wszystkich {w} światów. Pokazuje, co gracze zabijają najczęściej, a nie co się opłaca: potwory, które chodzą w dużych grupach, zawsze są wysoko.',y:'wczoraj',wk:'7 dni',up:'Aktualizacja',err:'Nie udało się wczytać rankingu.'}};
+const TX={pt:{h:'Mais caçadas ontem',sub:'Soma de todos os {w} mundos. Mostra o que a galera mais mata, não o que compensa: criatura que nasce em bando sempre aparece no topo.',y:'ontem',wk:'7 dias',up:'Atualizado em',err:'Não deu pra carregar o ranking.',q:'Buscar criatura',more:'Ver mais',none:'Nenhuma criatura desse nível com esse nome.',of:'de'},
+en:{h:'Most hunted yesterday',sub:'Total over all {w} worlds. It shows what people kill the most, not what is worth it: creatures that spawn in big groups always rank high.',y:'yesterday',wk:'7 days',up:'Updated',err:'Could not load the ranking.',q:'Search creature',more:'Show more',none:'No creature with that name in this tier.',of:'of'},
+es:{h:'Más cazadas ayer',sub:'Suma de los {w} mundos. Muestra lo que más se mata, no lo que compensa: las criaturas que salen en grupo siempre quedan arriba.',y:'ayer',wk:'7 días',up:'Actualizado',err:'No se pudo cargar el ranking.',q:'Buscar criatura',more:'Ver más',none:'Ninguna criatura de este nivel con ese nombre.',of:'de'},
+pl:{h:'Najczęściej zabijane wczoraj',sub:'Suma ze wszystkich {w} światów. Pokazuje, co gracze zabijają najczęściej, a nie co się opłaca: potwory, które chodzą w dużych grupach, zawsze są wysoko.',y:'wczoraj',wk:'7 dni',up:'Aktualizacja',err:'Nie udało się wczytać rankingu.',q:'Szukaj potwora',more:'Pokaż więcej',none:'Brak potwora o tej nazwie na tym poziomie.',of:'z'}};
 const LOCS={pt:'pt-BR',en:'en-US',es:'es-ES',pl:'pl-PL'};const TIERS=['Beginner','Adept','Expert','Master'];
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const slug=n=>n.toLowerCase().replace(/\s*\(.*\)/,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const norm=t=>t.toLowerCase().normalize('NFD').replace(/[^a-z0-9 ]/g,'');
 let tier='Master';try{tier=localStorage.getItem('rankTier')||'Master'}catch(e){}
-function paint(d){document.querySelectorAll('[data-rank]').forEach(el=>{
-  const lg=el.closest('[data-lang]').dataset.lang,t=TX[lg],nf=new Intl.NumberFormat(LOCS[lg]),cf=new Intl.NumberFormat(LOCS[lg],{notation:'compact',maximumFractionDigits:1});
-  if(!d){el.innerHTML=`<h2>${t.h}</h2><p class="rk-note">${t.err}</p>`;return}
-  const rows=(d.tiers[tier]||[]).slice().sort((a,b)=>b[1]-a[1]||b[2]-a[2]).slice(0,10);
-  const when=new Date(d.updated.replace('Z',':00Z')).toLocaleDateString(LOCS[lg],{day:'numeric',month:'short'});
+let DATA=null,SHOW=10,Q='';
+const ranked=()=>(DATA.tiers[tier]||[]).slice().sort((a,b)=>b[1]-a[1]||b[2]-a[2]).map((r,i)=>[i+1,...r]);
+function list(el){const lg=el.closest('[data-lang]').dataset.lang,t=TX[lg],nf=new Intl.NumberFormat(LOCS[lg]),cf=new Intl.NumberFormat(LOCS[lg],{notation:'compact',maximumFractionDigits:1});
+  const all=ranked(),q=norm(Q.trim());const rows=q?all.filter(r=>norm(r[1]).includes(q)):all.slice(0,SHOW);
+  el.querySelector('.rk-list').innerHTML=rows.length?rows.map(r=>`<li><span class="p">${r[0]}</span><img src="img/c/${slug(r[1])}.webp" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span class="nm">${esc(r[1])}</span><span class="v" title="${nf.format(r[2])}">${cf.format(r[2])}<small>${t.y}</small></span><span class="v w" title="${nf.format(r[3])}">${cf.format(r[3])}<small>${t.wk}</small></span></li>`).join(''):`<li class="rk-none">${t.none}</li>`;
+  const m=el.querySelector('.rk-more');m.hidden=!!q||SHOW>=all.length;m.textContent=`${t.more} (${Math.min(SHOW,all.length)} ${t.of} ${all.length})`}
+function paint(){document.querySelectorAll('[data-rank]').forEach(el=>{
+  const lg=el.closest('[data-lang]').dataset.lang,t=TX[lg];
+  if(!DATA){el.innerHTML=`<h2>${t.h}</h2><p class="rk-note">${t.err}</p>`;return}
+  const when=new Date(DATA.updated.replace('Z',':00Z')).toLocaleDateString(LOCS[lg],{day:'numeric',month:'short'});
   el.innerHTML=`<div class="rk-head"><h2>${t.h}</h2><div class="seg" role="group">${TIERS.map(x=>`<button type="button" data-tier="${x}" aria-pressed="${x===tier}">${x}</button>`).join('')}</div></div>
-  <p>${t.sub.replace('{w}',d.worlds)}</p>
-  <ol class="rk-list">${rows.map((r,i)=>`<li><span class="p">${i+1}</span><img src="img/c/${slug(r[0])}.webp" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span class="nm">${esc(r[0])}</span><span class="v" title="${nf.format(r[1])}">${cf.format(r[1])}<small>${t.y}</small></span><span class="v w" title="${nf.format(r[2])}">${cf.format(r[2])}<small>${t.wk}</small></span></li>`).join('')}</ol>
-  <p class="rk-note">${t.up} ${when} · TibiaData / tibia.com</p>`})}
-let DATA=null;
-document.addEventListener('click',e=>{const b=e.target.closest('[data-rank] [data-tier]');if(!b||!DATA)return;tier=b.dataset.tier;try{localStorage.setItem('rankTier',tier)}catch(e){}paint(DATA)});
-fetch('data/ranking.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{DATA=d;paint(d)}).catch(()=>paint(null));
+  <p>${t.sub.replace('{w}',DATA.worlds)}</p>
+  <input class="rk-q" type="search" placeholder="${t.q}" aria-label="${t.q}" autocomplete="off" value="${esc(Q)}">
+  <ol class="rk-list"></ol>
+  <button type="button" class="rk-more"></button>
+  <p class="rk-note">${t.up} ${when} · TibiaData / tibia.com</p>`;list(el)})}
+document.addEventListener('click',e=>{if(!DATA)return;const b=e.target.closest('[data-rank] [data-tier]');
+  if(b){tier=b.dataset.tier;SHOW=10;try{localStorage.setItem('rankTier',tier)}catch(e){}paint();return}
+  if(e.target.closest('[data-rank] .rk-more')){SHOW+=20;document.querySelectorAll('[data-rank]').forEach(list)}});
+document.addEventListener('input',e=>{if(!e.target.matches('[data-rank] .rk-q'))return;Q=e.target.value;list(e.target.closest('[data-rank]'))});
+fetch('data/ranking.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{DATA=d;paint()}).catch(()=>paint());
 })();
 </script>
 
