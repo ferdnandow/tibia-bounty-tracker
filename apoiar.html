@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Support · Tibia Bounty Tracker</title>
 <meta name="description" content="Help keep Tibia Bounty Tracker online with Tibia Coins. Not required: the site stays free for everyone.">
+<meta name="robots" content="noindex">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tibia Bounty Tracker">
 <meta property="og:title" content="Support · Tibia Bounty Tracker">
@@ -63,6 +64,7 @@
 <script src="assets/common.js"></script>
 <script src="assets/auth.js"></script>
 <script>
+if(!DONATIONS_ON)location.replace('index.html');
 shell('support');
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;const t=document.getElementById(b.dataset.copy).textContent;
   const old=b.innerHTML;try{await navigator.clipboard.writeText(t);b.textContent={pt:'Copiado!',en:'Copied!',es:'¡Copiado!',pl:'Skopiowano!'}[LANG]||'Copied!';setTimeout(()=>b.innerHTML=old,1500)}catch(_){const r=document.createRange();r.selectNodeContents(document.getElementById(b.dataset.copy));const s=getSelection();s.removeAllRanges();s.addRange(r)}});

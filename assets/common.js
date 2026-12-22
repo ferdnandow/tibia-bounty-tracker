@@ -1,4 +1,6 @@
 /* Shared header/footer, language switch (pt, en, es, pl) and the supporters list. */
+/* Archived for now: Support page, supporters ranking and every donation text. Set to true to bring it all back. */
+const DONATIONS_ON = false;
 const LANGS = { pt: 'Português', en: 'English', es: 'Español', pl: 'Polski' };
 const DICT = {
   pt: {
@@ -72,6 +74,7 @@ const RAIL_IC = {
 };
 const railIcon = k => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${RAIL_IC[k]}</svg>`;
 function shell(active) {
+  document.querySelectorAll('[data-donate]').forEach(el => { el.hidden = !DONATIONS_ON; });
   const item = (href, ic, key, on, extra = '') => `<a class="dn-link${extra}" href="${href}"${on ? ' aria-current="page"' : ''}>${railIcon(ic)}<span data-i18n="${key}"></span></a>`;
   const rail = document.createElement('nav');
   rail.className = 'dn-rail';
@@ -83,7 +86,7 @@ function shell(active) {
     <span class="dn-div" aria-hidden="true"></span>
     ${item('index.html#new', 'add', 'nav_new', false, ' dn-action')}
     <span class="dn-div" aria-hidden="true"></span>
-    ${item('apoiar.html', 'heart', 'nav_support', active === 'support')}
+    ${DONATIONS_ON ? item('apoiar.html', 'heart', 'nav_support', active === 'support') : ''}
     ${item('sobre.html', 'info', 'nav_about', active === 'about')}`;
   const top = document.createElement('header');
   top.className = 'dn-top';
@@ -197,6 +200,7 @@ function renderSupStrip() {
       : `<li class="open">${medalHtml(i)}<span>---</span></li>`).join('')}</ol>` + `<a class="go" href="apoiar.html">${T('sup_go')}</a>`;
 }
 function loadSupporters(cb) {
+  if (!DONATIONS_ON) return;
   fetch('data/donors.json', { cache: 'no-cache' }).then(r => r.json()).then(j => { DONORS = j.donors || []; })
     .catch(() => { DONORS = []; }).finally(() => { renderSupStrip(); if (cb) cb(); });
 }
