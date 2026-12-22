@@ -140,6 +140,13 @@ table.h-d .c-d,table.h-t .c-t,table.h-y .c-y,table.h-k .c-k,table.h-e .c-e,table
 td.pr{text-align:right;font-family:var(--f-num);padding-right:10px;white-space:nowrap}td.pr.neg{color:var(--danger)}
 .bk{display:grid;gap:10px}.bk textarea{width:100%;min-height:90px;background:var(--soft);border:1px solid var(--line);border-radius:7px;padding:8px;font-family:var(--f-num);font-size:.8rem;color:inherit}
 .bk{grid-template-columns:minmax(0,1fr)}.bk input[type=file]{max-width:100%;min-width:0}
+.tm{display:flex;gap:4px;justify-content:flex-end;margin-top:4px}
+.tmb{border:1px solid var(--line);background:var(--panel);border-radius:7px;min-width:26px;height:24px;padding:0;display:inline-grid;place-items:center;cursor:pointer;color:var(--muted)}
+.tmb svg{width:12px;height:12px;fill:currentColor;display:block}
+.tmb:hover{border-color:currentColor}.tmb.go{color:var(--good)}.tmb.ps{color:var(--gold)}.tmb.st{color:var(--danger)}
+.tmv{display:block;text-align:right;font-family:var(--f-num);font-variant-numeric:tabular-nums;font-size:.86rem;font-weight:700;padding:5px 0;white-space:nowrap}.tmv.on{color:var(--good)}.tmv.off{color:var(--muted)}
+.tmw{display:block;margin:4px 0 0 auto;background:none;border:0;padding:0;font-size:.7rem;font-weight:700;color:var(--danger);cursor:pointer;text-align:right;line-height:1.2}
+@media (max-width:760px){.tm{justify-content:flex-start}.tmb{min-width:44px;height:44px}.tmb svg{width:16px;height:16px}.tmv{text-align:left;font-size:1.05rem;padding:10px 0}.tmw{margin-left:0;min-height:44px;text-align:left}}
 .ha-prev{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}.ha-prev label{display:grid;gap:4px;font-size:.8rem;font-weight:700;color:var(--muted)}.ha-prev select{font:inherit;font-size:.92rem;padding:7px 8px;border:1px solid var(--line);border-radius:7px;background:var(--soft);color:var(--ink);min-height:40px}.ha-prev dl{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:0}.ha-prev dl div{background:var(--soft);border:1px solid var(--line);border-radius:7px;padding:6px 10px}.ha-prev dt{font-size:.72rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}.ha-prev dd{margin:2px 0 0;font-weight:700;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .bk .msg{font-size:.88rem;margin:0}.bk .msg.ok{color:var(--good)}.bk .msg.err{color:var(--danger)}
 .btn.danger{background:var(--danger);border-color:var(--danger);color:var(--panel);font-weight:700}
@@ -493,6 +500,9 @@ Object.assign(TRS.pl,{"Last backup: never":"Ostatnia kopia: nigdy","Last backup:
 Object.assign(TRS.pt,{"Or pick the exported file (.txt or .json):": "Ou escolha o arquivo exportado (.txt ou .json):", "Paste Hunt Analyser": "Colar Hunt Analyser", "In Tibia, copy your Hunt Analyser (its copy to clipboard option) at the end of the task and paste it here. The site fills in the date, time, net loot (Balance), kills and secondary creatures.": "No Tibia, copie o Hunt Analyser (a opção de copiar pra área de transferência) no fim da task e cole aqui. O site preenche a data, o tempo, o loot líquido (Balance), os kills e as criaturas secundárias.", "Paste the Hunt Analyser here": "Cole o Hunt Analyser aqui", "Main creature": "Criatura principal", "Add task": "Adicionar task", "Nothing found. Copy the whole Hunt Analyser and paste it here.": "Não achei nada. Copie o Hunt Analyser inteiro e cole aqui.", "Negative balance: the loot will be saved as 0.": "Balance negativo: o loot vai ficar 0.", "Task added. Set the type (shield) and Elite in the table if needed.": "Task adicionada. Se precisar, ajuste o tipo (escudo) e o Elite na tabela.", "Net loot": "Loot líquido", "today": "hoje", "Date": "Data", "Kills": "Kills", "Time": "Tempo"});
 Object.assign(TRS.es,{"Or pick the exported file (.txt or .json):": "O elige el archivo exportado (.txt o .json):", "Paste Hunt Analyser": "Pegar Hunt Analyser", "In Tibia, copy your Hunt Analyser (its copy to clipboard option) at the end of the task and paste it here. The site fills in the date, time, net loot (Balance), kills and secondary creatures.": "En Tibia, copia el Hunt Analyser (su opción de copiar al portapapeles) al terminar la task y pégalo aquí. El sitio rellena la fecha, el tiempo, el loot neto (Balance), los kills y las criaturas secundarias.", "Paste the Hunt Analyser here": "Pega el Hunt Analyser aquí", "Main creature": "Criatura principal", "Add task": "Añadir task", "Nothing found. Copy the whole Hunt Analyser and paste it here.": "No encontré nada. Copia el Hunt Analyser entero y pégalo aquí.", "Negative balance: the loot will be saved as 0.": "Balance negativo: el loot quedará en 0.", "Task added. Set the type (shield) and Elite in the table if needed.": "Task añadida. Si hace falta, ajusta el tipo (escudo) y el Elite en la tabla.", "Net loot": "Loot neto", "today": "hoy", "Date": "Fecha", "Kills": "Kills", "Time": "Tiempo"});
 Object.assign(TRS.pl,{"Or pick the exported file (.txt or .json):": "Albo wybierz wyeksportowany plik (.txt lub .json):", "Paste Hunt Analyser": "Wklej Hunt Analyser", "In Tibia, copy your Hunt Analyser (its copy to clipboard option) at the end of the task and paste it here. The site fills in the date, time, net loot (Balance), kills and secondary creatures.": "W Tibii skopiuj Hunt Analyser (opcja kopiowania do schowka) na koniec taska i wklej tutaj. Strona uzupełni datę, czas, czysty loot (Balance), kille i dodatkowe potwory.", "Paste the Hunt Analyser here": "Wklej tutaj Hunt Analyser", "Main creature": "Główny potwór", "Add task": "Dodaj task", "Nothing found. Copy the whole Hunt Analyser and paste it here.": "Nic nie znalazłem. Skopiuj cały Hunt Analyser i wklej tutaj.", "Negative balance: the loot will be saved as 0.": "Ujemny balance: loot zapisze się jako 0.", "Task added. Set the type (shield) and Elite in the table if needed.": "Task dodany. W razie potrzeby ustaw typ (tarczę) i Elite w tabeli.", "Net loot": "Czysty loot", "today": "dziś", "Date": "Data", "Kills": "Kille", "Time": "Czas"});
+Object.assign(TRS.pt,{"Start timer": "Iniciar cronômetro", "Pause timer": "Pausar cronômetro", "Resume timer": "Continuar cronômetro", "Finish and fill in the time": "Finalizar e preencher o tempo", "Check the time?": "Confere o tempo?", "Click if the time is right": "Clique se o tempo estiver certo"});
+Object.assign(TRS.es,{"Start timer": "Iniciar cronómetro", "Pause timer": "Pausar cronómetro", "Resume timer": "Continuar cronómetro", "Finish and fill in the time": "Terminar y rellenar el tiempo", "Check the time?": "¿Revisas el tiempo?", "Click if the time is right": "Haz clic si el tiempo es correcto"});
+Object.assign(TRS.pl,{"Start timer": "Uruchom stoper", "Pause timer": "Wstrzymaj stoper", "Resume timer": "Wznów stoper", "Finish and fill in the time": "Zakończ i wpisz czas", "Check the time?": "Sprawdź czas?", "Click if the time is right": "Kliknij, jeśli czas się zgadza"});
 const L=t=>(typeof LANG!=='undefined'&&TRS[LANG]&&TRS[LANG][t])||t;
 /* when the user last saved a backup (download or copy); only shown to people who are not signed in */
 const BK_K='bounty-lastbackup-v1';
@@ -641,6 +651,27 @@ async function cloudSync(){if(!signedIn()||syncing)return;syncing=true;paintSync
 if(typeof AUTH!=='undefined'){AUTH.ready.then(()=>{paintSync();if(signedIn())cloudSync()});
   document.addEventListener('authchange',e=>{paintSync();if(signedIn()&&(e.detail==='SIGNED_IN'||e.detail==='INITIAL_SESSION'))cloudSync()})}
 
+/* stopwatch per task: r.tm={a: ms already counted, s: start timestamp, 0 when paused}. Only the start time is stored, so it keeps counting with the page closed. */
+const TM_MAX=360; // minutes; above this the site asks to check the time
+const tmMs=r=>r.tm?(+r.tm.a||0)+(r.tm.s?Math.max(0,Date.now()-r.tm.s):0):0;
+const tmText=ms=>{const t=Math.floor(ms/1000);return `${Math.floor(t/3600)}:${String(Math.floor(t/60)%60).padStart(2,'0')}:${String(t%60).padStart(2,'0')}`};
+const TM_IC={go:'M3 1.5v9l7.5-4.5z',ps:'M2.5 1.5h2.5v9H2.5zM7 1.5h2.5v9H7z',st:'M2 2h8v8H2z'};
+const tmBtn=(a,l)=>`<button type="button" class="tmb ${a}" data-tm="${a}" title="${L(l)}" aria-label="${L(l)}"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="${TM_IC[a]}"/></svg></button>`;
+function timeCell(r){
+  if(r.tm)return `<span class="tmv ${r.tm.s?'on':'off'}" data-tmv role="timer" aria-label="${L('Time')}">${tmText(tmMs(r))}</span><div class="tm">${r.tm.s?tmBtn('ps','Pause timer'):tmBtn('go','Resume timer')}${tmBtn('st','Finish and fill in the time')}</div>`;
+  return `<input class="n" type="text" data-f="m" value="${showTime(r.m)}" placeholder="0:00" aria-label="Time">${r.tw?`<button type="button" class="tmw" data-tm="ok" title="${L('Click if the time is right')}">${L('Check the time?')}</button>`:''}<div class="tm">${tmBtn('go','Start timer')}</div>`}
+function tmPause(r){if(r.tm&&r.tm.s)r.tm={a:tmMs(r),s:0}}
+function tmDo(id,a){const r=rows.find(x=>x.id==id);if(!r)return;if(isExample)isExample=false;
+  if(a==='go'){rows.forEach(tmPause);r.tm={a:r.tm?r.tm.a:(+r.m||0)*6e4,s:Date.now()};delete r.tw}
+  else if(a==='ps')tmPause(r);
+  else if(a==='st'&&r.tm){r.m=Math.max(1,Math.round(tmMs(r)/6e4));delete r.tm;if(r.m>TM_MAX)r.tw=1;else delete r.tw}
+  else if(a==='ok')delete r.tw;
+  save();render();const n=$('list').querySelector(`tr[data-id="${r.id}"] [data-tm]`);if(n)n.focus({preventScroll:true})}
+function tmTick(){document.querySelectorAll('#list [data-tmv].on').forEach(el=>{const r=find(el);if(r&&r.tm)el.textContent=tmText(tmMs(r))})}
+setInterval(tmTick,1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)tmTick()});
+/* keep the focused field until the click, then save what was typed in it before redrawing the table */
+document.addEventListener('mousedown',e=>{if(e.target.closest&&e.target.closest('#list [data-tm]'))e.preventDefault()});
+
 function rowHtml(r){
   const eh=r.m?r.e/(r.m/60):0;
   const known=!r.c||LOWER[r.c.toLowerCase()];
@@ -659,7 +690,7 @@ function rowHtml(r){
   
   <td class="w-pts c-p" data-l="${L('Points')}"><input class="n" type="number" min="0" data-f="p" value="${r.p??''}" aria-label="Points"></td>
   <td class="w-du c-du" data-l="${L('Elite pts / Dust')}"><input class="n" type="number" min="0" data-f="du" value="${duOf(r)||''}" placeholder="${r.el?'0':'—'}" aria-label="Elite Bounty Points and Dust"></td>
-  <td class="w-time c-m" data-l="${L('Time')}"><input class="n" type="text" data-f="m" value="${showTime(r.m)}" placeholder="0:00" aria-label="Time"></td>
+  <td class="w-time c-m" data-l="${L('Time')}">${timeCell(r)}</td>
   <td class="xd"><button type="button" class="x" data-del aria-label="${L('Delete row')}">×</button></td></tr>`}
 
 function view(){
@@ -709,7 +740,7 @@ $('list').addEventListener('change',e=>{
   else if(f==='c'){r.c=LOWER[el.value.trim().toLowerCase()]||el.value.trim();
     if(r.c&&!CREA[r.t].includes(r.c)){const t=TIERS.find(t=>CREA[t].includes(r.c));if(t){r.t=t;r.p=pts(r);if(r.el)autoDust(r)}}autoExp(r)}
   else if(f==='e'||f==='l'||f==='su'){r[f]=+el.value.replace(/\D/g,'')||0}
-  else if(f==='m'){r.m=parseTime(el.value)}
+  else if(f==='m'){r.m=parseTime(el.value);delete r.tw}
   else if(f==='du'){r.du=r.ep=el.value===''?'':Math.max(0,+el.value)}
   else if(f==='k'||f==='p'){r[f]=el.value===''?'':Math.max(0,+el.value);if(f==='k')autoExp(r)}
   else r[f]=el.value;
@@ -717,6 +748,7 @@ $('list').addEventListener('change',e=>{
   const next=$('list').children[pos];if(next){const same=next.querySelector(`[data-f="${f}"]`);}
 });
 $('list').addEventListener('click',e=>{
+  const tb=e.target.closest('[data-tm]');if(tb){const r=find(tb),a=tb.dataset.tm;if(!r)return;const ae=document.activeElement,wait=ae&&ae.matches('[data-secin]')&&ae.value.trim()?250:0;if(ae&&ae!==tb)ae.blur();setTimeout(()=>tmDo(r.id,a),wait);return} // a secondary creature being typed is saved 200 ms after leaving its field
   const eb=e.target.closest('[data-el]');if(eb){const r=find(eb);if(isExample)isExample=false;r.el=!r.el;autoDust(r);autoExp(r);save();render();return}
   const sb=e.target.closest('[data-y]');if(sb){const r=find(sb);if(isExample)isExample=false;const ys=Object.keys(MULT);r.y=ys[(ys.indexOf(r.y)+1)%ys.length];r.p=pts(r);if(r.el)autoDust(r);autoExp(r);save();render();return}
   const a=e.target.closest('[data-addsec]');if(a){const r=find(a);if(isExample)isExample=false;r.s=(r.s||[]).concat({c:'',k:''});save();render();
@@ -895,7 +927,7 @@ function parseTSV(txt){
 let pending=null;
 $('bkCheck').onclick=()=>{const t=$('bkText').value.trim();pending=null;
   if(!t){bkMsg(L('Pick a backup file or paste the text first.'));return}
-  try{if(/^[\[{]/.test(t)){const o=JSON.parse(t);const rs=Array.isArray(o)?o:o.rows;if(!Array.isArray(rs))throw 0;pending={rows:rs.filter(r=>r&&typeof r==='object'),opts:o.opts}}
+  try{if(/^[\[{]/.test(t)){const o=JSON.parse(t);const rs=Array.isArray(o)?o:o.rows;if(!Array.isArray(rs))throw 0;const at=Date.parse(o.saved)||0;pending={rows:rs.filter(r=>r&&typeof r==='object').map(r=>r.tm&&r.tm.s?{...r,tm:{a:(+r.tm.a||0)+Math.max(0,at-r.tm.s),s:0}}:r),opts:o.opts}}
     else{const rs=parseTSV(t);if(!rs||!rs.length)throw 0;pending={rows:rs}}}
   catch(e){bkMsg(L("This doesn't look like a backup or a copied table. Nothing was changed."));return}
   bkMsg(`${L('Found')} ${pending.rows.length} ${L(pending.rows.length===1?'task':'tasks')}. ${L('This replaces the')} ${isExample?0:rows.length} ${L(!isExample&&rows.length===1?'task':'tasks')} ${L('on this page. Your current tasks are kept as a safety copy in this browser.')}`,true);
