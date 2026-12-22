@@ -139,6 +139,8 @@ table.h-d .c-d,table.h-t .c-t,table.h-y .c-y,table.h-k .c-k,table.h-e .c-e,table
 .c-eh{display:none!important}
 td.pr{text-align:right;font-family:var(--f-num);padding-right:10px;white-space:nowrap}td.pr.neg{color:var(--danger)}
 .bk{display:grid;gap:10px}.bk textarea{width:100%;min-height:90px;background:var(--soft);border:1px solid var(--line);border-radius:7px;padding:8px;font-family:var(--f-num);font-size:.8rem;color:inherit}
+.bk{grid-template-columns:minmax(0,1fr)}.bk input[type=file]{max-width:100%;min-width:0}
+.ha-prev{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}.ha-prev label{display:grid;gap:4px;font-size:.8rem;font-weight:700;color:var(--muted)}.ha-prev select{font:inherit;font-size:.92rem;padding:7px 8px;border:1px solid var(--line);border-radius:7px;background:var(--soft);color:var(--ink);min-height:40px}.ha-prev dl{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:0}.ha-prev dl div{background:var(--soft);border:1px solid var(--line);border-radius:7px;padding:6px 10px}.ha-prev dt{font-size:.72rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}.ha-prev dd{margin:2px 0 0;font-weight:700;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .bk .msg{font-size:.88rem;margin:0}.bk .msg.ok{color:var(--good)}.bk .msg.err{color:var(--danger)}
 .btn.danger{background:var(--danger);border-color:var(--danger);color:var(--panel);font-weight:700}
 .hint{color:var(--muted);font-size:.85rem;margin:0}
@@ -397,11 +399,12 @@ footer:not(.site){font-size:.8rem}
       <button class="btn" id="optBtn" type="button" aria-expanded="false" aria-controls="opts" data-t="Display options">Display options</button>
       <button class="btn" id="copy" type="button" data-t="Copy table">Copy table</button>
       <button class="btn" id="bkBtn" type="button" aria-expanded="false" aria-controls="bk" data-t="Backup">Backup</button>
+      <button class="btn" id="haBtn" type="button" aria-expanded="false" aria-controls="ha" data-t="Paste Hunt Analyser">Paste Hunt Analyser</button>
       <button class="btn primary" id="add" type="button" data-t="+ New task">+ New task</button>
     </div>
   </header>
 
-  <section class="sup" id="sup" aria-label="Supporters"></section>
+  <section class="sup" id="sup" data-donate hidden aria-label="Supporters"></section>
 
   <section class="panel" id="opts" hidden>
     <div class="opts">
@@ -419,6 +422,20 @@ footer:not(.site){font-size:.8rem}
     <textarea id="bkText" placeholder="…or paste here" data-tp="…or paste here" aria-label="Backup text"></textarea>
     <div class="row"><button class="btn" id="bkCheck" type="button" data-t="Restore">Restore</button><button class="btn danger" id="bkConfirm" type="button" hidden data-t="Yes, replace my tasks">Yes, replace my tasks</button><button class="btn" id="bkCancel" type="button" hidden data-t="Cancel">Cancel</button></div>
     <p class="msg" id="bkMsg" role="status"></p>
+  </section>
+
+  <section class="panel bk ha" id="ha" hidden aria-label="Hunt Analyser">
+    <h2 style="font-size:1.1rem;font-weight:800;margin:0">Hunt Analyser</h2>
+    <p class="hint" data-t="In Tibia, copy your Hunt Analyser (its copy to clipboard option) at the end of the task and paste it here. The site fills in the date, time, net loot (Balance), kills and secondary creatures.">In Tibia, copy your Hunt Analyser (its copy to clipboard option) at the end of the task and paste it here. The site fills in the date, time, net loot (Balance), kills and secondary creatures.</p>
+    <textarea id="haText" placeholder="Paste the Hunt Analyser here" data-tp="Paste the Hunt Analyser here" aria-label="Hunt Analyser"></textarea>
+    <div class="row" id="haFiles" hidden><span class="hint" data-t="Or pick the exported file (.txt or .json):">Or pick the exported file (.txt or .json):</span><input type="file" id="haFile" accept=".txt,.json,application/json,text/plain" aria-label="Hunt Analyser (.txt, .json)"></div>
+    <div class="ha-prev" id="haPrev" hidden>
+      <label><span data-t="Main creature">Main creature</span><select id="haMain"></select></label>
+      <label><span data-t="Tier">Tier</span><select id="haTier"></select></label>
+      <dl id="haInfo"></dl>
+    </div>
+    <div class="row"><button class="btn primary" id="haAdd" type="button" disabled data-t="Add task">Add task</button><button class="btn" id="haCancel" type="button" data-t="Cancel">Cancel</button></div>
+    <p class="msg" id="haMsg" role="status"></p>
   </section>
 
   <div class="stats" id="stats"></div>
@@ -473,6 +490,9 @@ Object.assign(TRS.pl,{"Show only what you use": "Pokazuj tylko to, czego używas
 Object.assign(TRS.pt,{"Last backup: never":"Último backup: nunca","Last backup: today":"Último backup: hoje","Last backup: yesterday":"Último backup: ontem","Last backup: {n} days ago":"Último backup: há {n} dias"});
 Object.assign(TRS.es,{"Last backup: never":"Última copia: nunca","Last backup: today":"Última copia: hoy","Last backup: yesterday":"Última copia: ayer","Last backup: {n} days ago":"Última copia: hace {n} días"});
 Object.assign(TRS.pl,{"Last backup: never":"Ostatnia kopia: nigdy","Last backup: today":"Ostatnia kopia: dziś","Last backup: yesterday":"Ostatnia kopia: wczoraj","Last backup: {n} days ago":"Ostatnia kopia: {n} dni temu"});
+Object.assign(TRS.pt,{"Or pick the exported file (.txt or .json):": "Ou escolha o arquivo exportado (.txt ou .json):", "Paste Hunt Analyser": "Colar Hunt Analyser", "In Tibia, copy your Hunt Analyser (its copy to clipboard option) at the end of the task and paste it here. The site fills in the date, time, net loot (Balance), kills and secondary creatures.": "No Tibia, copie o Hunt Analyser (a opção de copiar pra área de transferência) no fim da task e cole aqui. O site preenche a data, o tempo, o loot líquido (Balance), os kills e as criaturas secundárias.", "Paste the Hunt Analyser here": "Cole o Hunt Analyser aqui", "Main creature": "Criatura principal", "Add task": "Adicionar task", "Nothing found. Copy the whole Hunt Analyser and paste it here.": "Não achei nada. Copie o Hunt Analyser inteiro e cole aqui.", "Negative balance: the loot will be saved as 0.": "Balance negativo: o loot vai ficar 0.", "Task added. Set the type (shield) and Elite in the table if needed.": "Task adicionada. Se precisar, ajuste o tipo (escudo) e o Elite na tabela.", "Net loot": "Loot líquido", "today": "hoje", "Date": "Data", "Kills": "Kills", "Time": "Tempo"});
+Object.assign(TRS.es,{"Or pick the exported file (.txt or .json):": "O elige el archivo exportado (.txt o .json):", "Paste Hunt Analyser": "Pegar Hunt Analyser", "In Tibia, copy your Hunt Analyser (its copy to clipboard option) at the end of the task and paste it here. The site fills in the date, time, net loot (Balance), kills and secondary creatures.": "En Tibia, copia el Hunt Analyser (su opción de copiar al portapapeles) al terminar la task y pégalo aquí. El sitio rellena la fecha, el tiempo, el loot neto (Balance), los kills y las criaturas secundarias.", "Paste the Hunt Analyser here": "Pega el Hunt Analyser aquí", "Main creature": "Criatura principal", "Add task": "Añadir task", "Nothing found. Copy the whole Hunt Analyser and paste it here.": "No encontré nada. Copia el Hunt Analyser entero y pégalo aquí.", "Negative balance: the loot will be saved as 0.": "Balance negativo: el loot quedará en 0.", "Task added. Set the type (shield) and Elite in the table if needed.": "Task añadida. Si hace falta, ajusta el tipo (escudo) y el Elite en la tabla.", "Net loot": "Loot neto", "today": "hoy", "Date": "Fecha", "Kills": "Kills", "Time": "Tiempo"});
+Object.assign(TRS.pl,{"Or pick the exported file (.txt or .json):": "Albo wybierz wyeksportowany plik (.txt lub .json):", "Paste Hunt Analyser": "Wklej Hunt Analyser", "In Tibia, copy your Hunt Analyser (its copy to clipboard option) at the end of the task and paste it here. The site fills in the date, time, net loot (Balance), kills and secondary creatures.": "W Tibii skopiuj Hunt Analyser (opcja kopiowania do schowka) na koniec taska i wklej tutaj. Strona uzupełni datę, czas, czysty loot (Balance), kille i dodatkowe potwory.", "Paste the Hunt Analyser here": "Wklej tutaj Hunt Analyser", "Main creature": "Główny potwór", "Add task": "Dodaj task", "Nothing found. Copy the whole Hunt Analyser and paste it here.": "Nic nie znalazłem. Skopiuj cały Hunt Analyser i wklej tutaj.", "Negative balance: the loot will be saved as 0.": "Ujemny balance: loot zapisze się jako 0.", "Task added. Set the type (shield) and Elite in the table if needed.": "Task dodany. W razie potrzeby ustaw typ (tarczę) i Elite w tabeli.", "Net loot": "Czysty loot", "today": "dziś", "Date": "Data", "Kills": "Kille", "Time": "Czas"});
 const L=t=>(typeof LANG!=='undefined'&&TRS[LANG]&&TRS[LANG][t])||t;
 /* when the user last saved a backup (download or copy); only shown to people who are not signed in */
 const BK_K='bounty-lastbackup-v1';
@@ -814,6 +834,50 @@ window.addEventListener('scroll',()=>{if(!ac.hidden&&acIn&&document.contains(acI
 /* ---------- backup / restore ---------- */
 function backupText(){return JSON.stringify({app:'bounty-tasks',version:1,saved:new Date().toISOString(),rows,opts:OPT})}
 function bkMsg(t,ok){const m=$('bkMsg');m.textContent=t;m.className='msg '+(ok?'ok':'err')}
+
+/* Hunt Analyser: fills a new task from the text Tibia copies to the clipboard.
+   Archived for now: reading the exported .txt and .json files. Set to true to bring the file option back. */
+const HA_FILES_ON=false;
+$('haFiles').hidden=!HA_FILES_ON;
+function haJson(t){try{const j=JSON.parse(t),ks=j['Killed Monsters'];if(!Array.isArray(ks))return '';
+  return `From ${j['Session start']||''}\nSession: ${j['Session length']||''}\nBalance: ${j.Balance??''}\nKilled Monsters:\n`+ks.map(q=>`${q.Count}x ${q.Name}`).join('\n')}catch(e){return ''}}
+function parseHA(t){t=String(t||'').replace(/^\uFEFF/,'').trim();if(HA_FILES_ON&&t[0]==='{')t=haJson(t);const o={kills:[]};let m;
+  if((m=t.match(/From\s+(\d{4})-(\d{2})-(\d{2})/i)))o.d=`${m[1]}-${m[2]}-${m[3]}`;
+  if((m=t.match(/Session:\s*(\d+):(\d{2})\s*h/i)))o.m=(+m[1])*60+(+m[2]);
+  if((m=t.match(/Balance:\s*(-?)\s*([\d.,]+)/i)))o.b=(m[1]?-1:1)*(+m[2].replace(/[.,\s]/g,''));
+  const part=t.split(/Killed Monsters:/i)[1];
+  if(part)for(const line of part.split(/\r?\n/)){
+    if(/^\s*[A-Za-z][A-Za-z ]*:\s*\S*\s*$/.test(line)&&!/^\s*\d/.test(line)&&o.kills.length)break;
+    const x=line.match(/^\s*(\d[\d.,]*)\s*x\s+(.+?)\s*$/i);if(!x)continue;
+    const raw=x[2].trim(),c=LOWER[raw.toLowerCase()]||raw.replace(/\b\w/g,ch=>ch.toUpperCase());
+    const k=+x[1].replace(/[.,]/g,'');const ex=o.kills.find(q=>q.c===c);if(ex)ex.k+=k;else o.kills.push({c,k})}
+  return o}
+let HA=null;
+const tiersOf=c=>TIERS.filter(t=>CREA[t].includes(c));
+function haPaint(){const o=HA,prev=$('haPrev'),msg=$('haMsg');msg.className='msg';msg.textContent='';
+  if(!o||!o.kills.length){prev.hidden=true;$('haAdd').disabled=true;if($('haText').value.trim()){msg.textContent=L('Nothing found. Copy the whole Hunt Analyser and paste it here.');msg.classList.add('err')}return}
+  const known=o.kills.filter(q=>tiersOf(q.c).length).sort((a,b)=>b.k-a.k),list=(known.length?known:o.kills.slice().sort((a,b)=>b.k-a.k));
+  const cur=$('haMain').value&&o.kills.some(q=>q.c===$('haMain').value)?$('haMain').value:list[0].c;
+  $('haMain').innerHTML=o.kills.slice().sort((a,b)=>b.k-a.k).map(q=>`<option${q.c===cur?' selected':''} value="${esc(q.c)}">${esc(q.c)} (${fmt(q.k)})</option>`).join('');
+  const ts=tiersOf(cur),last=rows[0]&&rows[0].t,prevT=$('haTier').dataset.c===cur?$('haTier').value:'';
+  const def=prevT||(ts.includes(last)?last:(ts[ts.length-1]||last||'Beginner'));$('haTier').dataset.c=cur;
+  $('haTier').innerHTML=TIERS.map(t=>`<option${t===def?' selected':''}>${t}</option>`).join('');
+  const main=o.kills.find(q=>q.c===cur),sec=o.kills.filter(q=>q.c!==cur);
+  const item=(k,v)=>`<div><dt>${L(k)}</dt><dd>${v}</dd></div>`;
+  $('haInfo').innerHTML=item('Date',o.d?esc(o.d.split('-').reverse().join('/')):L('today'))+item('Kills',fmt(main.k))+item('Time',o.m?showTime(o.m):'—')+item('Net loot',o.b!=null?fmt(o.b):'—')+(sec.length?`<div style="grid-column:1/-1"><dt>${L('Secondary creatures')}</dt><dd>${sec.map(q=>esc(q.c)+' '+fmt(q.k)).join(' · ')}</dd></div>`:'');
+  if(o.b<0){msg.textContent=L('Negative balance: the loot will be saved as 0.');}
+  prev.hidden=false;$('haAdd').disabled=false}
+$('haBtn').onclick=()=>{const p=$('ha');p.hidden=!p.hidden;$('haBtn').setAttribute('aria-expanded',String(!p.hidden));if(!p.hidden)$('haText').focus()};
+const haRead=()=>{HA=parseHA($('haText').value);$('haMain').value='';haPaint()};
+$('haText').addEventListener('input',()=>{$('haFile').value='';haRead()});
+$('haFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('haText').value=await f.text();haRead()};
+$('haMain').onchange=haPaint;
+$('haCancel').onclick=()=>{$('haText').value=$('haFile').value='';HA=null;haPaint();$('ha').hidden=true;$('haBtn').setAttribute('aria-expanded','false')};
+$('haAdd').onclick=()=>{if(!HA||!HA.kills.length)return;clearExample();const c=$('haMain').value,t=$('haTier').value,main=HA.kills.find(q=>q.c===c);
+  const r={id:Date.now(),d:HA.d||today(),c,t,y:'Normal',k:main?main.k:'',e:0,l:Math.max(0,HA.b||0),p:0,m:HA.m||0,s:HA.kills.filter(q=>q.c!==c).map(q=>({c:q.c,k:q.k}))};
+  r.p=pts(r);autoExp(r);rows.unshift(r);sortK=null;document.querySelectorAll('th').forEach(x=>x.removeAttribute('data-dir'));save();$('q').value='';render();
+  $('haText').value=$('haFile').value='';HA=null;haPaint();const msg=$('haMsg');msg.textContent=L('Task added. Set the type (shield) and Elite in the table if needed.');msg.className='msg ok'};
+document.addEventListener('langchange',()=>{if(HA)haPaint()});
 $('bkBtn').onclick=()=>{const p=$('bk');p.hidden=!p.hidden;$('bkBtn').setAttribute('aria-expanded',String(!p.hidden));$('bkCount').textContent=isExample?L('Only example tasks right now.'):`${rows.length} ${L(rows.length===1?'task':'tasks')} ${L('to save.')}`};
 $('bkSave').onclick=()=>{try{const blob=new Blob([backupText()],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`bounty-tasks-backup-${today()}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);markBk();bkMsg(L('Backup file sent to your downloads. If nothing was saved, use “Copy backup text” and paste it into a note.'),true)}catch(e){bkMsg(L('Could not create the file here. Use “Copy backup text” instead.'))}};
 $('bkCopy').onclick=async()=>{const t=backupText();try{await navigator.clipboard.writeText(t);markBk();bkMsg(L('Backup copied. Paste it into a note or a .txt file and keep it.'),true)}catch(e){$('bkText').value=t;$('bkText').select();markBk();bkMsg(L('Select all the text in the box below and copy it (Ctrl+C).'),true)}};
