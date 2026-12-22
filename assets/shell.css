@@ -111,6 +111,9 @@ table.rank td:first-child{width:56px}
 .medal.m2{background:#c3cad6;color:#1b2129}
 .medal.m3{background:#c27a3d;color:#fff}
 
+/* on wide screens the table already has its own New task button */
+@media (min-width:761px){.dn-action,.dn-action+.dn-div{display:none}}
+
 /* phones: rail becomes a bottom tab bar */
 @media (max-width:760px){
   body.dn{padding-left:0;padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
