@@ -143,6 +143,7 @@ td.pr{text-align:right;font-family:var(--f-num);padding-right:10px;white-space:n
 .ha-ask .btn{display:inline-flex;align-items:center;gap:8px;min-height:44px}.ha-ask .btn img{width:32px;height:32px;object-fit:contain;image-rendering:pixelated}.ha-ask .btn small{color:var(--muted);font-weight:600}
 .ha-prev{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}.ha-prev label{display:grid;gap:4px;font-size:.8rem;font-weight:700;color:var(--muted)}.ha-prev select{font:inherit;font-size:.92rem;padding:7px 8px;border:1px solid var(--line);border-radius:7px;background:var(--soft);color:var(--ink);min-height:40px}.ha-prev dl{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:0}.ha-prev dl div{background:var(--soft);border:1px solid var(--line);border-radius:7px;padding:6px 10px}.ha-prev dt{font-size:.72rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}.ha-prev dd{margin:2px 0 0;font-weight:700;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .bk .msg{font-size:.88rem;margin:0}.bk .msg.ok{color:var(--good)}.bk .msg.err{color:var(--danger)}
+.ha-prev .ha-k{grid-column:1/-1}.ha-k span{color:var(--ink);font-size:.92rem}.ha-k input{font:inherit;font-family:var(--f-num);font-size:1.1rem;font-weight:700;width:100%;max-width:200px;padding:8px 10px;min-height:44px;border:2px solid var(--orange,#ea580c);border-radius:8px;background:var(--panel);color:var(--ink)}.ha-k input:focus{outline:3px solid color-mix(in srgb,var(--orange,#ea580c) 35%,transparent);outline-offset:1px}.ha-k small{font-weight:600;color:var(--muted);min-height:1em}
 .btn:disabled{opacity:.45;cursor:not-allowed;filter:grayscale(.6)}
 .btn.danger{background:var(--danger);border-color:var(--danger);color:var(--panel);font-weight:700}
 .hint{color:var(--muted);font-size:.85rem;margin:0}
@@ -457,6 +458,7 @@ footer:not(.site){font-size:.8rem}
     <div class="ha-prev" id="haPrev" hidden>
       <label><span data-t="Main creature">Main creature</span><select id="haMain"></select></label>
       <label><span data-t="Tier">Tier</span><select id="haTier"></select></label>
+      <label class="ha-k"><span data-t="How many kills did the task ask for?">How many kills did the task ask for?</span><input id="haKills" type="number" inputmode="numeric" min="1" step="1"><small id="haExtra" aria-live="polite"></small></label>
       <dl id="haInfo"></dl>
     </div>
     <div class="row"><button class="btn primary" id="haAdd" type="button" disabled data-t="Add task">Add task</button><button class="btn" id="haCancel" type="button" data-t="Cancel">Cancel</button></div>
@@ -524,6 +526,9 @@ Object.assign(TRS.pl,{"Why use it": "Dlaczego warto", "Paste your Hunt Analyser 
 Object.assign(TRS.pt,{"Which one was your task?": "Qual era a sua task?", "The kills are close, so the site can’t tell.": "Os kills estão parecidos, então o site não tem como saber."});
 Object.assign(TRS.es,{"Which one was your task?": "¿Cuál era tu task?", "The kills are close, so the site can’t tell.": "Los kills están parejos, así que el sitio no puede saberlo."});
 Object.assign(TRS.pl,{"Which one was your task?": "Który potwór był Twoim taskiem?", "The kills are close, so the site can’t tell.": "Liczba killi jest podobna, więc strona nie wie."});
+Object.assign(TRS.pt,{"How many kills did the task ask for?": "Quantos kills a task pedia?", "{n} extra kills don’t count for the task.": "{n} kills a mais não contam pra task."});
+Object.assign(TRS.es,{"How many kills did the task ask for?": "¿Cuántos kills pedía la task?", "{n} extra kills don’t count for the task.": "{n} kills de más no cuentan para la task."});
+Object.assign(TRS.pl,{"How many kills did the task ask for?": "Ile killi wymagał task?", "{n} extra kills don’t count for the task.": "{n} dodatkowych killi nie liczy się do taska."});
 const L=t=>(typeof LANG!=='undefined'&&TRS[LANG]&&TRS[LANG][t])||t;
 /* when the user last saved a backup (download or copy); only shown to people who are not signed in */
 const BK_K='bounty-lastbackup-v1';
@@ -900,20 +905,27 @@ function haPaint(){const o=HA,prev=$('haPrev'),msg=$('haMsg');msg.className='msg
   $('haTier').innerHTML=TIERS.map(t=>`<option${t===def?' selected':''}>${t}</option>`).join('');
   const main=o.kills.find(q=>q.c===cur),sec=o.kills.filter(q=>q.c!==cur);
   const item=(k,v)=>`<div><dt>${L(k)}</dt><dd>${v}</dd></div>`;
-  $('haInfo').innerHTML=item('Date',o.d?esc(o.d.split('-').reverse().join('/')):L('today'))+item('Kills',fmt(main.k))+item('Time',o.m?showTime(o.m):'—')+item('Net loot',o.b!=null?fmt(o.b):'—')+(sec.length?`<div style="grid-column:1/-1"><dt>${L('Secondary creatures')}</dt><dd>${sec.map(q=>esc(q.c)+' '+fmt(q.k)).join(' · ')}</dd></div>`:'');
+  $('haInfo').innerHTML=item('Date',o.d?esc(o.d.split('-').reverse().join('/')):L('today'))+item('Time',o.m?showTime(o.m):'—')+item('Net loot',o.b!=null?fmt(o.b):'—')+(sec.length?`<div style="grid-column:1/-1"><dt>${L('Secondary creatures')}</dt><dd>${sec.map(q=>esc(q.c)+' '+fmt(q.k)).join(' · ')}</dd></div>`:'');
+  const hk=$('haKills');if(hk.dataset.c!==cur){hk.value=main.k;hk.dataset.c=cur}hk.dataset.max=main.k;haExtra();
   if(o.b<0){msg.textContent=L('Negative balance: the loot will be saved as 0.');}
   prev.hidden=false;$('haAdd').disabled=false}
+/* kills the task asked for: starts at the analyser count; extra kills on the way out of the cave do not count */
+const haK=()=>{const v=Math.round(+$('haKills').value);return v>0?v:0};
+function haExtra(){const x=(+$('haKills').dataset.max||0)-haK();$('haExtra').textContent=haK()&&x>0?L('{n} extra kills don’t count for the task.').replace('{n}',fmt(x)):''}
+const haFocus=()=>{if(!$('haPrev').hidden){const k=$('haKills');k.focus();k.select()}};
 $('haBtn').onclick=()=>{const p=$('ha');p.hidden=!p.hidden;$('haBtn').setAttribute('aria-expanded',String(!p.hidden));if(!p.hidden)$('haText').focus()};
-const haRead=()=>{HA=parseHA($('haText').value);haPaint()};
+const haRead=()=>{HA=parseHA($('haText').value);$('haKills').dataset.c='';haPaint()};
 $('haText').addEventListener('input',()=>{$('haFile').value='';haRead()});
-$('haFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('haText').value=await f.text();haRead()};
+$('haFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('haText').value=await f.text();haRead();haFocus()};
 $('haMain').onchange=()=>{if(!HA)return;HA.pick=$('haMain').value;haPaint()};
-$('haAskB').onclick=e=>{const b=e.target.closest('[data-pick]');if(!b||!HA)return;HA.pick=b.dataset.pick;haPaint();$('haTier').focus()};
+$('haAskB').onclick=e=>{const b=e.target.closest('[data-pick]');if(!b||!HA)return;HA.pick=b.dataset.pick;haPaint();haFocus()};
+$('haKills').addEventListener('input',haExtra);$('haKills').addEventListener('keydown',e=>{if(e.key==='Enter'&&!$('haAdd').disabled){e.preventDefault();$('haAdd').click()}});
+$('haText').addEventListener('paste',()=>setTimeout(haFocus,0));
 $('haCancel').onclick=()=>{$('haText').value=$('haFile').value='';HA=null;haPaint();$('ha').hidden=true;$('haBtn').setAttribute('aria-expanded','false')};
 $('haAdd').onclick=()=>{if(!HA||!HA.kills.length)return;clearExample();const c=$('haMain').value,t=$('haTier').value,main=HA.kills.find(q=>q.c===c);
-  const r={id:Date.now(),d:HA.d||today(),c,t,y:'Normal',k:main?main.k:'',e:0,l:Math.max(0,HA.b||0),p:0,m:HA.m||0,s:HA.kills.filter(q=>q.c!==c).map(q=>({c:q.c,k:q.k}))};
+  const r={id:Date.now(),d:HA.d||today(),c,t,y:'Normal',k:haK()||(main?main.k:''),e:0,l:Math.max(0,HA.b||0),p:0,m:HA.m||0,s:HA.kills.filter(q=>q.c!==c).map(q=>({c:q.c,k:q.k}))};
   r.p=pts(r);autoExp(r);rows.unshift(r);sortK=null;document.querySelectorAll('th').forEach(x=>x.removeAttribute('data-dir'));save();$('q').value='';render();
-  $('haText').value=$('haFile').value='';HA=null;haPaint();const msg=$('haMsg');msg.textContent=L('Task added. Set the type (shield) and Elite in the table if needed.');msg.className='msg ok'};
+  $('haText').value=$('haFile').value='';$('haKills').dataset.c='';HA=null;haPaint();const msg=$('haMsg');msg.textContent=L('Task added. Set the type (shield) and Elite in the table if needed.');msg.className='msg ok'};
 document.addEventListener('langchange',()=>{if(HA)haPaint()});
 $('bkBtn').onclick=()=>{const p=$('bk');p.hidden=!p.hidden;$('bkBtn').setAttribute('aria-expanded',String(!p.hidden));$('bkCount').textContent=isExample?L('Only example tasks right now.'):`${rows.length} ${L(rows.length===1?'task':'tasks')} ${L('to save.')}`};
 $('bkSave').onclick=()=>{try{const blob=new Blob([backupText()],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`bounty-tasks-backup-${today()}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);markBk();bkMsg(L('Backup file sent to your downloads. If nothing was saved, use “Copy backup text” and paste it into a note.'),true)}catch(e){bkMsg(L('Could not create the file here. Use “Copy backup text” instead.'))}};
