@@ -51,6 +51,8 @@
     <p>As listas de criaturas de cada nível da Bounty Task e as imagens vêm do <a href="https://tibia.fandom.com" target="_blank" rel="noopener">TibiaWiki</a>, cujo texto é licenciado em <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA</a>. Obrigado a todos os editores do wiki.</p>
     <h2 data-donate hidden>Como o site se mantém</h2>
     <p data-donate hidden>O site é gratuito. Quem quiser pode apoiar doando Tibia Coins na página <a href="apoiar.html">Apoiar</a>. Não é obrigatório, mas ajuda a pagar o domínio e o servidor do login com conta. Quem doa não ganha nenhuma vantagem no jogo nem no site.</p>
+    <h2>Pensando em contribuir?</h2>
+    <p class="give">O site é grátis e vai continuar grátis. Se quiser ajudar a manter ele no ar, mande Tibia Coins pro personagem <b class="dchar">Bounty Donation</b>. Não é obrigatório e não dá nenhuma vantagem no jogo nem no site.</p>
     <h2>Contato</h2>
     <p class="contact" data-l="pt"></p>
     <h2>Sugestões</h2>
@@ -74,6 +76,8 @@
     <p>The creature lists for each Bounty Task tier and the images come from <a href="https://tibia.fandom.com" target="_blank" rel="noopener">TibiaWiki</a>, whose text is licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA</a>. Thanks to every wiki editor.</p>
     <h2 data-donate hidden>How the site is funded</h2>
     <p data-donate hidden>The site is free. Anyone who wants to can support it by donating Tibia Coins on the <a href="apoiar.html">Support</a> page. It is not required, but it helps pay for the domain and the server for account login. Donors get no advantage in the game or on the site.</p>
+    <h2>Thinking of contributing?</h2>
+    <p class="give">The site is free and will stay free. If you want to help keep it online, send Tibia Coins to the character <b class="dchar">Bounty Donation</b>. It is not required and gives no advantage in the game or on the site.</p>
     <h2>Contact</h2>
     <p class="contact" data-l="en"></p>
     <h2>Suggestions</h2>
@@ -96,6 +100,8 @@
     <p>Las listas de criaturas de cada nivel de Bounty Task y las imágenes vienen de <a href="https://tibia.fandom.com" target="_blank" rel="noopener">TibiaWiki</a>, cuyo texto tiene licencia <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA</a>. Gracias a todos los editores de la wiki.</p>
     <h2 data-donate hidden>Cómo se mantiene el sitio</h2>
     <p data-donate hidden>El sitio es gratis. Quien quiera puede apoyarlo donando Tibia Coins en la página <a href="apoiar.html">Apoyar</a>. No es obligatorio, pero ayuda a pagar el dominio y el servidor del inicio de sesión con cuenta. Quien dona no obtiene ninguna ventaja en el juego ni en el sitio.</p>
+    <h2>¿Pensando en contribuir?</h2>
+    <p class="give">El sitio es gratis y seguirá siendo gratis. Si quieres ayudar a mantenerlo en línea, envía Tibia Coins al personaje <b class="dchar">Bounty Donation</b>. No es obligatorio y no da ninguna ventaja en el juego ni en el sitio.</p>
     <h2>Contacto</h2>
     <p class="contact" data-l="es"></p>
     <h2>Sugerencias</h2>
@@ -119,6 +125,8 @@
     <p>Listy potworów dla każdego poziomu Bounty Tasków i grafiki pochodzą z <a href="https://tibia.fandom.com" target="_blank" rel="noopener">TibiaWiki</a>, której tekst jest na licencji <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA</a>. Dziękujemy wszystkim redaktorom wiki.</p>
     <h2 data-donate hidden>Jak utrzymuje się strona</h2>
     <p data-donate hidden>Strona jest darmowa. Kto chce, może ją wesprzeć, przekazując Tibia Coins na stronie <a href="apoiar.html">Wesprzyj</a>. Nie jest to obowiązkowe, ale pomaga opłacić domenę i serwer do logowania na konto. Wspierający nie dostają żadnej przewagi w grze ani na stronie.</p>
+    <h2>Chcesz wesprzeć stronę?</h2>
+    <p class="give">Strona jest darmowa i taka zostanie. Jeśli chcesz pomóc utrzymać ją online, wyślij Tibia Coins do postaci <b class="dchar">Bounty Donation</b>. Nie jest to obowiązkowe i nie daje żadnej przewagi w grze ani na stronie.</p>
     <h2>Kontakt</h2>
     <p class="contact" data-l="pl"></p>
     <h2>Sugestie</h2>
@@ -143,7 +151,7 @@ function contact(c){const W={pt:['Feito por ','Personagem no Tibia: ','E-mail: '
   if(DONATIONS_ON&&c.tibiaCharacter)parts.push(w[1]+'<b>'+escS(c.tibiaCharacter)+'</b>.');
   if(c.contactEmail)parts.push(w[2]+'<b>'+escS(c.contactEmail)+'</b>.');
   p.innerHTML=parts.length?parts.join(' '):w[3]})}
-loadConfig(contact);
+loadConfig(c=>{contact(c);if(c.tibiaCharacter)document.querySelectorAll('.dchar').forEach(b=>b.textContent=c.tibiaCharacter)});
 loadConfig(c=>{if(!c||!c.supabaseUrl||!c.supabaseKey)return;
   document.querySelectorAll('form.sug').forEach(f=>{f.hidden=false;const msg=f.querySelector('.sug-msg'),btn=f.querySelector('button');
     f.addEventListener('submit',e=>{e.preventDefault();const m=f.message.value.trim();msg.className='sug-msg';
