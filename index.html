@@ -143,6 +143,12 @@ td.pr{text-align:right;font-family:var(--f-num);padding-right:10px;white-space:n
 .ha-ask .btn{display:inline-flex;align-items:center;gap:8px;min-height:44px}.ha-ask .btn img{width:32px;height:32px;object-fit:contain;image-rendering:pixelated}.ha-ask .btn small{color:var(--muted);font-weight:600}
 .ha-prev{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}.ha-prev label{display:grid;gap:4px;font-size:.8rem;font-weight:700;color:var(--muted)}.ha-prev select{font:inherit;font-size:.92rem;padding:7px 8px;border:1px solid var(--line);border-radius:7px;background:var(--soft);color:var(--ink);min-height:40px}.ha-prev dl{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:0}.ha-prev dl div{background:var(--soft);border:1px solid var(--line);border-radius:7px;padding:6px 10px}.ha-prev dt{font-size:.72rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}.ha-prev dd{margin:2px 0 0;font-weight:700;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .bk .msg{font-size:.88rem;margin:0}.bk .msg.ok{color:var(--good)}.bk .msg.err{color:var(--danger)}
+.ha-crs{grid-column:1/-1;display:grid;gap:6px}.ha-crs>span{font-size:.8rem;font-weight:700;color:var(--muted)}
+.ha-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px}
+.ha-card{display:grid;justify-items:center;gap:4px;padding:10px 8px;border:2px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);font:inherit;cursor:pointer;text-align:center;min-height:44px}
+.ha-card img,.ha-card .ph{width:64px;height:64px;object-fit:contain;image-rendering:pixelated}.ha-card b{font-size:.9rem;line-height:1.2}.ha-card small{color:var(--muted);font-weight:600}
+.ha-card:hover{border-color:color-mix(in srgb,var(--orange,#ea580c) 55%,var(--line))}.ha-card[aria-pressed="true"]{border-color:var(--orange,#ea580c);background:color-mix(in srgb,var(--orange,#ea580c) 9%,var(--panel));box-shadow:0 0 0 3px color-mix(in srgb,var(--orange,#ea580c) 25%,transparent)}
+.ha-prev.asking>:not(.ha-crs){display:none}
 .ha-prev .ha-k{grid-column:1/-1}.ha-k span{color:var(--ink);font-size:.92rem}.ha-k input{font:inherit;font-family:var(--f-num);font-size:1.1rem;font-weight:700;width:100%;max-width:200px;padding:8px 10px;min-height:44px;border:2px solid var(--orange,#ea580c);border-radius:8px;background:var(--panel);color:var(--ink)}.ha-k input:focus{outline:3px solid color-mix(in srgb,var(--orange,#ea580c) 35%,transparent);outline-offset:1px}.ha-k small{font-weight:600;color:var(--muted);min-height:1em}
 .btn:disabled{opacity:.45;cursor:not-allowed;filter:grayscale(.6)}
 .btn.danger{background:var(--danger);border-color:var(--danger);color:var(--panel);font-weight:700}
@@ -456,7 +462,7 @@ footer:not(.site){font-size:.8rem}
     <div class="row" id="haFiles" hidden><span class="hint" data-t="Or pick the exported file (.txt or .json):">Or pick the exported file (.txt or .json):</span><input type="file" id="haFile" accept=".txt,.json,application/json,text/plain" aria-label="Hunt Analyser (.txt, .json)"></div>
     <div class="ha-ask" id="haAsk" role="group" aria-labelledby="haAskT" hidden><p id="haAskT"><b data-t="Which one was your task?">Which one was your task?</b> <span data-t="The kills are close, so the site can’t tell.">The kills are close, so the site can’t tell.</span></p><div class="row" id="haAskB"></div></div>
     <div class="ha-prev" id="haPrev" hidden>
-      <label><span data-t="Main creature">Main creature</span><select id="haMain"></select></label>
+      <div class="ha-crs" role="group" aria-labelledby="haCrT"><span id="haCrT" data-t="Main creature">Main creature</span><div class="ha-cards" id="haCards"></div><select id="haMain" hidden aria-hidden="true" tabindex="-1"></select></div>
       <label><span data-t="Tier">Tier</span><select id="haTier"></select></label>
       <label class="ha-k"><span data-t="How many kills did the task ask for?">How many kills did the task ask for?</span><input id="haKills" type="number" inputmode="numeric" min="1" step="1"><small id="haExtra" aria-live="polite"></small></label>
       <dl id="haInfo"></dl>
@@ -895,17 +901,20 @@ const HA_CLOSE=.5;
 const haCands=o=>{const k=o.kills.filter(q=>tiersOf(q.c).length).sort((a,b)=>b.k-a.k);return k.length>1&&k[1].k>=k[0].k*HA_CLOSE?k:[]};
 function haPaint(){const o=HA,prev=$('haPrev'),msg=$('haMsg');msg.className='msg';msg.textContent='';
   const cands=o&&!o.pick?haCands(o):[],ask=cands.length>0;$('haAsk').hidden=!ask;
-  if(ask){$('haAskB').innerHTML=cands.map(q=>`<button type="button" class="btn" data-pick="${esc(q.c)}">${ico(q.c)}<span>${esc(q.c)}</span><small>${fmt(q.k)} kills</small></button>`).join('');prev.hidden=true;$('haAdd').disabled=true;return}
+  $('haAskB').hidden=true;
   if(!o||!o.kills.length){prev.hidden=true;$('haAdd').disabled=true;if($('haText').value.trim()){msg.textContent=L('Nothing found. Copy the whole Hunt Analyser and paste it here.');msg.classList.add('err')}return}
   const known=o.kills.filter(q=>tiersOf(q.c).length).sort((a,b)=>b.k-a.k),list=(known.length?known:o.kills.slice().sort((a,b)=>b.k-a.k));
-  const cur=o.pick||list[0].c;
+  const cur=ask?'':(o.pick||list[0].c);
+  const top=list.filter(q=>q.k>=list[0].k*HA_CLOSE||q.c===o.pick);
+  $('haCards').innerHTML=top.map(q=>`<button type="button" class="ha-card" data-pick="${esc(q.c)}" aria-pressed="${q.c===cur}">${ico(q.c)}<b>${esc(q.c)}</b><small>${fmt(q.k)} kills</small></button>`).join('');
+  prev.classList.toggle('asking',ask);if(ask){prev.hidden=false;$('haAdd').disabled=true;return}
   $('haMain').innerHTML=o.kills.slice().sort((a,b)=>b.k-a.k).map(q=>`<option${q.c===cur?' selected':''} value="${esc(q.c)}">${esc(q.c)} (${fmt(q.k)})</option>`).join('');
   const ts=tiersOf(cur),last=rows[0]&&rows[0].t,prevT=$('haTier').dataset.c===cur?$('haTier').value:'';
   const def=prevT||(ts.includes(last)?last:(ts[ts.length-1]||last||'Beginner'));$('haTier').dataset.c=cur;
   $('haTier').innerHTML=TIERS.map(t=>`<option${t===def?' selected':''}>${t}</option>`).join('');
-  const main=o.kills.find(q=>q.c===cur),sec=o.kills.filter(q=>q.c!==cur);
+  const main=o.kills.find(q=>q.c===cur);
   const item=(k,v)=>`<div><dt>${L(k)}</dt><dd>${v}</dd></div>`;
-  $('haInfo').innerHTML=item('Date',o.d?esc(o.d.split('-').reverse().join('/')):L('today'))+item('Time',o.m?showTime(o.m):'—')+item('Net loot',o.b!=null?fmt(o.b):'—')+(sec.length?`<div style="grid-column:1/-1"><dt>${L('Secondary creatures')}</dt><dd>${sec.map(q=>esc(q.c)+' '+fmt(q.k)).join(' · ')}</dd></div>`:'');
+  $('haInfo').innerHTML=item('Date',o.d?esc(o.d.split('-').reverse().join('/')):L('today'))+item('Time',o.m?showTime(o.m):'—')+item('Net loot',o.b!=null?fmt(o.b):'—');
   const hk=$('haKills');if(hk.dataset.c!==cur){hk.value=main.k;hk.dataset.c=cur}hk.dataset.max=main.k;haExtra();
   if(o.b<0){msg.textContent=L('Negative balance: the loot will be saved as 0.');}
   prev.hidden=false;$('haAdd').disabled=false}
@@ -918,7 +927,7 @@ const haRead=()=>{HA=parseHA($('haText').value);$('haKills').dataset.c='';haPain
 $('haText').addEventListener('input',()=>{$('haFile').value='';haRead()});
 $('haFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('haText').value=await f.text();haRead();haFocus()};
 $('haMain').onchange=()=>{if(!HA)return;HA.pick=$('haMain').value;haPaint()};
-$('haAskB').onclick=e=>{const b=e.target.closest('[data-pick]');if(!b||!HA)return;HA.pick=b.dataset.pick;haPaint();haFocus()};
+$('haCards').onclick=$('haAskB').onclick=e=>{const b=e.target.closest('[data-pick]');if(!b||!HA)return;HA.pick=b.dataset.pick;haPaint();haFocus()};
 $('haKills').addEventListener('input',haExtra);$('haKills').addEventListener('keydown',e=>{if(e.key==='Enter'&&!$('haAdd').disabled){e.preventDefault();$('haAdd').click()}});
 $('haText').addEventListener('paste',()=>setTimeout(haFocus,0));
 $('haCancel').onclick=()=>{$('haText').value=$('haFile').value='';HA=null;haPaint();$('ha').hidden=true;$('haBtn').setAttribute('aria-expanded','false')};
