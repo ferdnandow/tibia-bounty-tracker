@@ -139,6 +139,28 @@ table.h-d .c-d,table.h-t .c-t,table.h-y .c-y,table.h-k .c-k,table.h-e .c-e,table
 td.pr{text-align:right;font-family:var(--f-num);padding-right:10px;white-space:nowrap}td.pr.neg{color:var(--danger)}
 .bk{display:grid;gap:10px}.bk textarea{width:100%;min-height:90px;background:var(--soft);border:1px solid var(--line);border-radius:7px;padding:8px;font-family:var(--f-num);font-size:.8rem;color:inherit}
 .bk{grid-template-columns:minmax(0,1fr)}.bk input[type=file]{max-width:100%;min-width:0}
+.fp{display:grid;gap:12px}.fp h2{font-size:1.1rem;font-weight:800;margin:0}.fp .hint{margin:0}
+.fp-in{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.fp-in label{display:grid;gap:4px;font-size:.8rem;font-weight:700;color:var(--muted)}
+.fp-in select,.fp-in input{font:inherit;font-size:.95rem;padding:8px 10px;min-height:42px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink);min-width:0}
+.fp-el{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.85rem;font-weight:700;color:var(--muted)}
+.fp-el button{font:inherit;font-size:.82rem;font-weight:700;padding:5px 11px;min-height:34px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.fp-el button[aria-pressed="true"]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.fp-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.fp-card{border:1px solid var(--line);border-top:5px solid var(--muted);border-radius:12px;background:var(--panel);padding:14px;display:grid;gap:10px;align-content:start;position:relative}
+.fp-card.go{border-top-color:var(--good)}.fp-card.maybe{border-top-color:var(--gold)}.fp-card.skip{border-top-color:var(--danger)}
+.fp-card.best{box-shadow:0 0 0 2px var(--good)}
+.fp-hd{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;align-items:center}
+.fp-hd img,.fp-hd .ph{width:52px;height:52px;object-fit:contain;image-rendering:pixelated}
+.fp-hd b{font-size:1.02rem;display:block}.fp-hd small{color:var(--muted);font-size:.8rem}
+.fp-v{display:inline-block;font-weight:800;font-size:.95rem;padding:4px 12px;border-radius:999px;justify-self:start}
+.go .fp-v{background:var(--good-soft);color:var(--good)}.maybe .fp-v{background:var(--gold-soft);color:var(--gold)}.skip .fp-v{background:var(--bad-soft);color:var(--danger)}
+.fp-best{position:absolute;top:-12px;right:12px;background:var(--good);color:var(--panel);font-size:.75rem;font-weight:800;padding:3px 10px;border-radius:999px}
+.fp-r{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:.88rem}
+.fp-r li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px}
+.fp-r li::before{content:"•";font-weight:800;color:var(--muted);text-align:center}
+.fp-r li.g::before{content:"▲";color:var(--good);font-size:.75rem;padding-top:2px}.fp-r li.b::before{content:"▼";color:var(--danger);font-size:.75rem;padding-top:2px}
+.fp-empty{color:var(--muted);font-size:.9rem;margin:0}
 .ha-ask{background:var(--soft);border:1px solid var(--line);border-left:4px solid var(--orange,#ea580c);border-radius:10px;padding:12px 14px;display:grid;gap:10px}.ha-ask p{margin:0}.ha-ask p span{color:var(--muted);font-size:.9rem}
 .ha-ask .btn{display:inline-flex;align-items:center;gap:8px;min-height:44px}.ha-ask .btn img{width:32px;height:32px;object-fit:contain;image-rendering:pixelated}.ha-ask .btn small{color:var(--muted);font-weight:600}
 .ha-prev{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}.ha-prev label{display:grid;gap:4px;font-size:.8rem;font-weight:700;color:var(--muted)}.ha-prev select{font:inherit;font-size:.92rem;padding:7px 8px;border:1px solid var(--line);border-radius:7px;background:var(--soft);color:var(--ink);min-height:40px}.ha-prev dl{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:0}.ha-prev dl div{background:var(--soft);border:1px solid var(--line);border-radius:7px;padding:6px 10px}.ha-prev dt{font-size:.72rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}.ha-prev dd{margin:2px 0 0;font-weight:700;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
@@ -430,6 +452,7 @@ footer:not(.site){font-size:.8rem}
       <button class="btn" id="optBtn" type="button" aria-expanded="false" aria-controls="opts" data-t="Display options">Display options</button>
       <button class="btn" id="copy" type="button" data-t="Copy table">Copy table</button>
       <button class="btn" id="bkBtn" type="button" aria-expanded="false" aria-controls="bk" data-t="Backup / Restore">Backup / Restore</button>
+      <button class="btn" id="fpBtn" type="button" aria-expanded="false" aria-controls="fp" data-t="Do it or skip it?">Do it or skip it?</button>
       <button class="btn" id="haBtn" type="button" aria-expanded="false" aria-controls="ha" data-t="Paste Hunt Analyser">Paste Hunt Analyser</button>
       <button class="btn primary" id="add" type="button" data-t="+ New task">+ New task</button>
     </div>
@@ -453,6 +476,20 @@ footer:not(.site){font-size:.8rem}
     <textarea id="bkText" placeholder="…or paste here" data-tp="…or paste here" aria-label="Backup text"></textarea>
     <div class="row"><button class="btn" id="bkCheck" type="button" data-t="Restore">Restore</button><button class="btn danger" id="bkConfirm" type="button" hidden data-t="Yes, replace my tasks">Yes, replace my tasks</button><button class="btn" id="bkCancel" type="button" hidden data-t="Cancel">Cancel</button></div>
     <p class="msg" id="bkMsg" role="status"></p>
+  </section>
+
+  <section class="panel fp" id="fp" hidden aria-labelledby="fpT">
+    <h2 id="fpT" data-t="Do it or skip it?">Do it or skip it?</h2>
+    <p class="hint" data-t="Type the creatures the Task Board offered you. The site checks the task experience, your own history, the spawn on your world and your elements.">Type the creatures the Task Board offered you. The site checks the task experience, your own history, the spawn on your world and your elements.</p>
+    <div class="fp-in">
+      <label><span data-t="Tier">Tier</span><select id="fpTier"></select></label>
+      <label><span data-t="Creature 1">Creature 1</span><input id="fpC0" list="fpList" autocomplete="off"></label>
+      <label><span data-t="Creature 2">Creature 2</span><input id="fpC1" list="fpList" autocomplete="off"></label>
+      <label><span data-t="Creature 3">Creature 3</span><input id="fpC2" list="fpList" autocomplete="off"></label>
+      <datalist id="fpList"></datalist>
+    </div>
+    <div class="fp-el" role="group" aria-labelledby="fpElT"><span id="fpElT" data-t="Your elements:">Your elements:</span><span id="fpEl"></span></div>
+    <div class="fp-cards" id="fpCards"></div>
   </section>
 
   <section class="panel bk ha" id="ha" hidden aria-label="Hunt Analyser">
@@ -535,6 +572,9 @@ Object.assign(TRS.pl,{"Which one was your task?": "Który potwór był Twoim tas
 Object.assign(TRS.pt,{"How many kills did the task ask for?": "Quantos kills a task pedia?", "{n} extra kills don’t count for the task.": "{n} kills a mais não contam pra task."});
 Object.assign(TRS.es,{"How many kills did the task ask for?": "¿Cuántos kills pedía la task?", "{n} extra kills don’t count for the task.": "{n} kills de más no cuentan para la task."});
 Object.assign(TRS.pl,{"How many kills did the task ask for?": "Ile killi wymagał task?", "{n} extra kills don’t count for the task.": "{n} dodatkowych killi nie liczy się do taska."});
+Object.assign(TRS.pt,{"Do it or skip it?": "Faço ou pulo?", "Type the creatures the Task Board offered you. The site checks the task experience, your own history, the spawn on your world and your elements.": "Digite as criaturas que o Task Board te ofereceu. O site olha a exp da task, o seu histórico, o spawn no seu mundo e os seus elementos.", "Creature 1": "Criatura 1", "Creature 2": "Criatura 2", "Creature 3": "Criatura 3", "Your elements:": "Seus elementos:", "physical": "físico", "fire": "fire", "ice": "ice", "energy": "energy", "earth": "earth", "holy": "holy", "death": "death", "Do it": "Faz", "Maybe": "Talvez", "Skip": "Pula", "Best pick": "Melhor opção", "Type a creature from this tier to see the verdict.": "Digite uma criatura deste tier pra ver o veredito.", "{x} exp per kill, well above this tier’s average ({a}).": "{x} de exp por kill, bem acima da média do tier ({a}).", "{x} exp per kill, below this tier’s average ({a}).": "{x} de exp por kill, abaixo da média do tier ({a}).", "{x} exp per kill, close to this tier’s average ({a}).": "{x} de exp por kill, perto da média do tier ({a}).", "In your tasks: score {s} ({k} kills/h, {l} kk/h). One of your best.": "Nas suas tasks: nota {s} ({k} kills/h, {l} kk/h). Uma das suas melhores.", "In your tasks: score {s} ({k} kills/h, {l} kk/h). One of your weakest.": "Nas suas tasks: nota {s} ({k} kills/h, {l} kk/h). Uma das suas piores.", "In your tasks: score {s} ({k} kills/h, {l} kk/h).": "Nas suas tasks: nota {s} ({k} kills/h, {l} kk/h).", "You have not logged this creature with time yet.": "Você ainda não anotou essa criatura com tempo.", "Weak to your {e} ({p}%).": "Fraca ao seu {e} ({p}%).", "Resists your elements (best: {e} {p}%).": "Resiste aos seus elementos (melhor: {e} {p}%).", "Neutral to your elements (best: {e} {p}%).": "Neutra aos seus elementos (melhor: {e} {p}%).", "Pick your elements above to see weaknesses.": "Marque seus elementos acima pra ver as fraquezas.", "Heavily hunted yesterday on {w} ({n} kills): the spawn may be busy.": "Muito caçada ontem em {w} ({n} kills): o spawn pode estar cheio.", "Little hunted yesterday on {w} ({n} kills): the spawn should be free.": "Pouco caçada ontem em {w} ({n} kills): o spawn deve estar livre.", "Hunted yesterday on {w}: {n} kills, about average.": "Caçada ontem em {w}: {n} kills, na média.", "Pick your world in the table to see if the spawn is busy.": "Escolha seu mundo na tabela pra ver se o spawn está cheio.", "Bestiary: {d}": "Bestiary: {d}", "Not in this tier’s list.": "Não está na lista deste tier."});
+Object.assign(TRS.es,{"Do it or skip it?": "¿La hago o la salto?", "Type the creatures the Task Board offered you. The site checks the task experience, your own history, the spawn on your world and your elements.": "Escribe las criaturas que te ofreció el Task Board. El sitio mira la experiencia de la task, tu historial, el spawn en tu mundo y tus elementos.", "Creature 1": "Criatura 1", "Creature 2": "Criatura 2", "Creature 3": "Criatura 3", "Your elements:": "Tus elementos:", "physical": "físico", "fire": "fire", "ice": "ice", "energy": "energy", "earth": "earth", "holy": "holy", "death": "death", "Do it": "Hazla", "Maybe": "Quizás", "Skip": "Sáltala", "Best pick": "Mejor opción", "Type a creature from this tier to see the verdict.": "Escribe una criatura de este nivel para ver el veredicto.", "{x} exp per kill, well above this tier’s average ({a}).": "{x} de exp por kill, muy por encima de la media del nivel ({a}).", "{x} exp per kill, below this tier’s average ({a}).": "{x} de exp por kill, por debajo de la media del nivel ({a}).", "{x} exp per kill, close to this tier’s average ({a}).": "{x} de exp por kill, cerca de la media del nivel ({a}).", "In your tasks: score {s} ({k} kills/h, {l} kk/h). One of your best.": "En tus tasks: nota {s} ({k} kills/h, {l} kk/h). De tus mejores.", "In your tasks: score {s} ({k} kills/h, {l} kk/h). One of your weakest.": "En tus tasks: nota {s} ({k} kills/h, {l} kk/h). De tus peores.", "In your tasks: score {s} ({k} kills/h, {l} kk/h).": "En tus tasks: nota {s} ({k} kills/h, {l} kk/h).", "You have not logged this creature with time yet.": "Todavía no anotaste esta criatura con tiempo.", "Weak to your {e} ({p}%).": "Débil a tu {e} ({p}%).", "Resists your elements (best: {e} {p}%).": "Resiste a tus elementos (mejor: {e} {p}%).", "Neutral to your elements (best: {e} {p}%).": "Neutral a tus elementos (mejor: {e} {p}%).", "Pick your elements above to see weaknesses.": "Marca tus elementos arriba para ver las debilidades.", "Heavily hunted yesterday on {w} ({n} kills): the spawn may be busy.": "Muy cazada ayer en {w} ({n} kills): el spawn puede estar lleno.", "Little hunted yesterday on {w} ({n} kills): the spawn should be free.": "Poco cazada ayer en {w} ({n} kills): el spawn debería estar libre.", "Hunted yesterday on {w}: {n} kills, about average.": "Cazada ayer en {w}: {n} kills, en la media.", "Pick your world in the table to see if the spawn is busy.": "Elige tu mundo en la tabla para ver si el spawn está lleno.", "Bestiary: {d}": "Bestiary: {d}", "Not in this tier’s list.": "No está en la lista de este nivel."});
+Object.assign(TRS.pl,{"Do it or skip it?": "Robić czy pominąć?", "Type the creatures the Task Board offered you. The site checks the task experience, your own history, the spawn on your world and your elements.": "Wpisz potwory, które zaproponował Task Board. Strona sprawdzi doświadczenie z taska, Twoją historię, spawn na Twoim świecie i Twoje żywioły.", "Creature 1": "Potwór 1", "Creature 2": "Potwór 2", "Creature 3": "Potwór 3", "Your elements:": "Twoje żywioły:", "physical": "fizyczne", "fire": "fire", "ice": "ice", "energy": "energy", "earth": "earth", "holy": "holy", "death": "death", "Do it": "Rób", "Maybe": "Może", "Skip": "Pomiń", "Best pick": "Najlepszy wybór", "Type a creature from this tier to see the verdict.": "Wpisz potwora z tego poziomu, żeby zobaczyć werdykt.", "{x} exp per kill, well above this tier’s average ({a}).": "{x} exp za kill, sporo powyżej średniej poziomu ({a}).", "{x} exp per kill, below this tier’s average ({a}).": "{x} exp za kill, poniżej średniej poziomu ({a}).", "{x} exp per kill, close to this tier’s average ({a}).": "{x} exp za kill, blisko średniej poziomu ({a}).", "In your tasks: score {s} ({k} kills/h, {l} kk/h). One of your best.": "W Twoich taskach: ocena {s} ({k} kille/h, {l} kk/h). Jeden z najlepszych.", "In your tasks: score {s} ({k} kills/h, {l} kk/h). One of your weakest.": "W Twoich taskach: ocena {s} ({k} kille/h, {l} kk/h). Jeden z najsłabszych.", "In your tasks: score {s} ({k} kills/h, {l} kk/h).": "W Twoich taskach: ocena {s} ({k} kille/h, {l} kk/h).", "You have not logged this creature with time yet.": "Nie zapisałeś jeszcze tego potwora z czasem.", "Weak to your {e} ({p}%).": "Słaby na Twój {e} ({p}%).", "Resists your elements (best: {e} {p}%).": "Odporny na Twoje żywioły (najlepszy: {e} {p}%).", "Neutral to your elements (best: {e} {p}%).": "Neutralny na Twoje żywioły (najlepszy: {e} {p}%).", "Pick your elements above to see weaknesses.": "Zaznacz swoje żywioły powyżej, żeby zobaczyć słabości.", "Heavily hunted yesterday on {w} ({n} kills): the spawn may be busy.": "Mocno polowany wczoraj na {w} ({n} killi): spawn może być zajęty.", "Little hunted yesterday on {w} ({n} kills): the spawn should be free.": "Mało polowany wczoraj na {w} ({n} killi): spawn powinien być wolny.", "Hunted yesterday on {w}: {n} kills, about average.": "Polowany wczoraj na {w}: {n} killi, przeciętnie.", "Pick your world in the table to see if the spawn is busy.": "Wybierz swój świat w tabeli, żeby zobaczyć, czy spawn jest zajęty.", "Bestiary: {d}": "Bestiary: {d}", "Not in this tier’s list.": "Nie ma go na liście tego poziomu."});
 /* every loot and profit label shows Balance, the word the Hunt Analyser uses */
 if(!TRS.en)TRS.en={};
 Object.assign(TRS.en,{"Loot": "Balance", "Loot (gp)": "Balance (gp)", "Net loot": "Balance", "Net loot (gp)": "Balance (gp)", "Total loot": "Total Balance", "Total net loot": "Total Balance", "Profit": "Balance", "Total profit": "Total Balance", "profit": "Balance", "Loot/hour": "kk/hr", "Profit/hour": "kk/hr", "no loot logged": "no Balance logged", "Negative balance: the loot will be saved as 0.": "Negative Balance: it will be saved as 0.", "A 0–100 score from kills and loot per hour, compared with your best creature.": "A 0–100 score from kills and Balance per hour, compared with your best creature.", "Score from 0 to 100: kills and loot per hour, compared with your best creature.": "Score from 0 to 100: kills and Balance per hour, compared with your best creature.", "From your tasks with time logged. Overall = speed and loot per hour, half each, compared to your best. Hover a bar for the numbers.": "From your tasks with time logged. Overall = speed and Balance per hour, half each, compared to your best. Hover a bar for the numbers.", "Log every task and see which creatures pay off most per hour in kills and loot. Free, no sign-up: everything stays in your browser.": "Log every task and see which creatures pay off most per hour in kills and Balance. Free, no sign-up: everything stays in your browser.", "The site reads what is marked in the picture: time, net loot and kills.": "The site reads what is marked in the picture: time, Balance and kills."});
@@ -942,6 +982,53 @@ $('haAdd').onclick=()=>{if(!HA||!HA.kills.length)return;clearExample();const c=$
   r.p=pts(r);autoExp(r);rows.unshift(r);sortK=null;document.querySelectorAll('th').forEach(x=>x.removeAttribute('data-dir'));save();$('q').value='';render();
   $('haText').value=$('haFile').value='';$('haKills').dataset.c='';HA=null;haPaint();const msg=$('haMsg');msg.textContent=L('Task added. Set the type (shield) and Elite in the table if needed.');msg.className='msg ok'};
 document.addEventListener('langchange',()=>{if(HA)haPaint()});
+/* Do it or skip it: verdict for the creatures the Task Board offered, from data the site already has */
+let FP_EL=null;const FP_ELS=['physical','fire','ice','energy','earth','holy','death'];
+const fpMine=()=>{try{return JSON.parse(localStorage.getItem('fpElem')||'[]')}catch(e){return []}};
+const fpT=(k,o)=>Object.entries(o||{}).reduce((s,[a,b])=>s.split('{'+a+'}').join(b),L(k));
+function fpLoad(){if(FP_EL)return Promise.resolve();return fetch('data/elements.json').then(r=>r.json()).then(j=>{FP_EL=j.c}).catch(()=>{FP_EL={}})}
+function fpSetup(){const t=$('fpTier');if(!t.options.length){const last=rows[0]&&rows[0].t;t.innerHTML=TIERS.map(x=>`<option${x===(last||'Master')?' selected':''}>${x}</option>`).join('')}
+  $('fpList').innerHTML=CREA[t.value].map(c=>`<option value="${esc(c)}">`).join('');
+  const mine=fpMine();$('fpEl').innerHTML=FP_ELS.map(e=>`<button type="button" data-el="${e}" aria-pressed="${mine.includes(e)}">${L(e)}</button>`).join(' ')}
+function fpCard(c,tier){
+  const R=[];let sc=0;const xk=xpk({c,t:tier});
+  const tierX=CREA[tier].map(n=>xpk({c:n,t:tier})).sort((a,b)=>a-b),avg=tierX[Math.floor(tierX.length/2)]||1;
+  const xo={x:fmt(xk),a:fmt(avg)};
+  if(xk>=avg*1.3){sc+=1;R.push(['g',fpT('{x} exp per kill, well above this tier’s average ({a}).',xo)])}
+  else if(xk<avg*.85){sc-=1;R.push(['b',fpT('{x} exp per kill, below this tier’s average ({a}).',xo)])}
+  else R.push(['',fpT('{x} exp per kill, close to this tier’s average ({a}).',xo)]);
+  const wl=worthList(),h=wl.find(x=>x.c===c);
+  if(h){const o={s:h.score!=null?h.score:'—',k:fmt(h.kph),l:h.lph?(h.lph/1e6).toFixed(1).replace('.',LANG==='en'?'.':','):'—'};
+    if(h.score!=null&&h.score>=70&&!h.odd){sc+=2;R.push(['g',fpT('In your tasks: score {s} ({k} kills/h, {l} kk/h). One of your best.',o)])}
+    else if(h.score!=null&&h.score<=45){sc-=2;R.push(['b',fpT('In your tasks: score {s} ({k} kills/h, {l} kk/h). One of your weakest.',o)])}
+    else R.push(['',fpT('In your tasks: score {s} ({k} kills/h, {l} kk/h).',o)])}
+  else R.push(['',L('You have not logged this creature with time yet.')]);
+  const ed=FP_EL&&FP_EL[c],mine=fpMine();
+  if(ed&&mine.length){const best=mine.map(e=>[e,ed[1+FP_ELS.indexOf(e)]]).sort((a,b)=>b[1]-a[1])[0],o={e:L(best[0]),p:best[1]};
+    if(best[1]>=110){sc+=1;R.push(['g',fpT('Weak to your {e} ({p}%).',o)])}
+    else if(best[1]<=85){sc-=1;R.push(['b',fpT('Resists your elements (best: {e} {p}%).',o)])}
+    else R.push(['',fpT('Neutral to your elements (best: {e} {p}%).',o)])}
+  else if(!mine.length)R.push(['',L('Pick your elements above to see weaknesses.')]);
+  const kv=killsOf(c);
+  if(WORLD&&KS&&kv){const vals=CREA[tier].map(killsOf).filter(Boolean).map(v=>v[0]).sort((a,b)=>a-b);const rk=vals.filter(v=>v<kv[0]).length/Math.max(1,vals.length-1),o={w:WORLD,n:fmt(kv[0])};
+    if(rk>=.75){sc-=1;R.push(['b',fpT('Heavily hunted yesterday on {w} ({n} kills): the spawn may be busy.',o)])}
+    else if(rk<=.25){sc+=1;R.push(['g',fpT('Little hunted yesterday on {w} ({n} kills): the spawn should be free.',o)])}
+    else R.push(['',fpT('Hunted yesterday on {w}: {n} kills, about average.',o)])}
+  else if(!WORLD)R.push(['',L('Pick your world in the table to see if the spawn is busy.')]);
+  const v=sc>=2?'go':sc<=-2?'skip':'maybe';
+  return {c,sc,hs:h&&h.score!=null?h.score:0,v,html:`<div class="fp-hd">${ico(c)}<div><b>${esc(c)}</b><small>${ed&&ed[0]?fpT('Bestiary: {d}',{d:esc(ed[0])}):''}</small></div></div><span class="fp-v">${L({go:'Do it',maybe:'Maybe',skip:'Skip'}[v])}</span><ul class="fp-r">${R.map(([k,t])=>`<li class="${k}">${esc(t)}</li>`).join('')}</ul>`}}
+function fpPaint(){const tier=$('fpTier').value,low=Object.fromEntries(CREA[tier].map(c=>[c.toLowerCase(),c]));
+  const names=[0,1,2].map(i=>$('fpC'+i).value.trim()).filter(Boolean);
+  const cards=names.map(n=>low[n.toLowerCase()]?fpCard(low[n.toLowerCase()],tier):{bad:n});
+  const ok=cards.filter(x=>!x.bad),rk=x=>x.sc*1000+x.hs,top=ok.length>1?Math.max(...ok.map(rk)):null,tops=ok.filter(x=>rk(x)===top);
+  $('fpCards').innerHTML=cards.length?cards.map(x=>x.bad?`<div class="fp-card"><div class="fp-hd"><span class="ph"></span><div><b>${esc(x.bad)}</b><small>${L('Not in this tier’s list.')}</small></div></div></div>`
+    :`<article class="fp-card ${x.v}${tops.length===1&&tops[0]===x?' best':''}">${tops.length===1&&tops[0]===x?`<span class="fp-best">${L('Best pick')}</span>`:''}${x.html}</article>`).join(''):`<p class="fp-empty">${L('Type a creature from this tier to see the verdict.')}</p>`}
+$('fpBtn').onclick=()=>{const p=$('fp');p.hidden=!p.hidden;$('fpBtn').setAttribute('aria-expanded',String(!p.hidden));if(!p.hidden){fpSetup();fpLoad().then(fpPaint);$('fpC0').focus()}};
+$('fpTier').onchange=()=>{fpSetup();fpPaint()};
+['fpC0','fpC1','fpC2'].forEach(id=>$(id).addEventListener('input',fpPaint));
+$('fpEl').onclick=e=>{const b=e.target.closest('[data-el]');if(!b)return;let m=fpMine();const el=b.dataset.el;m=m.includes(el)?m.filter(x=>x!==el):[...m,el];try{localStorage.setItem('fpElem',JSON.stringify(m))}catch(_){}fpSetup();fpPaint()};
+document.addEventListener('langchange',()=>{if(!$('fp').hidden){fpSetup();fpPaint()}});
+
 $('bkBtn').onclick=()=>{const p=$('bk');p.hidden=!p.hidden;$('bkBtn').setAttribute('aria-expanded',String(!p.hidden));$('bkCount').textContent=isExample?L('Only example tasks right now.'):`${rows.length} ${L(rows.length===1?'task':'tasks')} ${L('to save.')}`};
 $('bkSave').onclick=()=>{try{const blob=new Blob([backupText()],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`bounty-tasks-backup-${today()}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);markBk();bkMsg(L('Backup file sent to your downloads. If nothing was saved, use “Copy backup text” and paste it into a note.'),true)}catch(e){bkMsg(L('Could not create the file here. Use “Copy backup text” instead.'))}};
 $('bkCopy').onclick=async()=>{const t=backupText();try{await navigator.clipboard.writeText(t);markBk();bkMsg(L('Backup copied. Paste it into a note or a .txt file and keep it.'),true)}catch(e){$('bkText').value=t;$('bkText').select();markBk();bkMsg(L('Select all the text in the box below and copy it (Ctrl+C).'),true)}};
