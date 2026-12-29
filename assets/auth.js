@@ -2,9 +2,18 @@
    The key there is the public "publishable/anon" key; Row Level Security on the table keeps each account's data private. */
 const SB_LIB = 'assets/vendor/supabase-2.119.2.js'; // copy of @supabase/supabase-js 2.119.2 (MIT), served from this site
 const AUTH = { client: null, user: null, on: false };
+function authNeeded() {
+  if (/entrar(\.html)?$/.test(location.pathname)) return true;
+  if (/[?&#](code|access_token|error|error_description)=/.test(location.search + location.hash)) return true;
+  try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i) || ''; if (k.indexOf('sb-') === 0 && k.indexOf('-auth-token') > 0) return true; } } catch (e) {}
+  return false;
+}
 AUTH.ready = new Promise(resolve => {
   loadConfig(c => {
     if (!c.supabaseUrl || !c.supabaseKey) { resolve(null); return; }
+    // The login library (220 KB) is loaded only when it can be needed: on the sign-in page,
+    // when coming back from a sign-in link, or when this browser already has a session saved.
+    if (!authNeeded()) { resolve(null); return; }
     const s = document.createElement('script');
     s.src = SB_LIB;
     s.onload = async () => {

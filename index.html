@@ -161,6 +161,7 @@ td.pr{text-align:right;font-family:var(--f-num);padding-right:10px;white-space:n
 .ha-ask{background:var(--soft);border:1px solid var(--line);border-left:4px solid var(--orange,#ea580c);border-radius:10px;padding:12px 14px;display:grid;gap:10px}.ha-ask p{margin:0}.ha-ask p span{color:var(--muted);font-size:.9rem}
 .ha-ask .btn{display:inline-flex;align-items:center;gap:8px;min-height:44px}.ha-ask .btn img{width:32px;height:32px;object-fit:contain;image-rendering:pixelated}.ha-ask .btn small{color:var(--muted);font-weight:600}
 .ha-prev{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}.ha-prev label{display:grid;gap:4px;font-size:.8rem;font-weight:700;color:var(--muted)}.ha-prev select{font:inherit;font-size:.92rem;padding:7px 8px;border:1px solid var(--line);border-radius:7px;background:var(--soft);color:var(--ink);min-height:40px}.ha-prev dl{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:0}.ha-prev dl div{background:var(--soft);border:1px solid var(--line);border-radius:7px;padding:6px 10px}.ha-prev dt{font-size:.72rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}.ha-prev dd{margin:2px 0 0;font-weight:700;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.undo{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:14px;background:var(--ink);color:var(--panel);border-radius:12px;padding:10px 12px 10px 16px;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:calc(100% - 24px);font-size:.92rem}.undo[hidden]{display:none}@media(max-width:760px){.undo{bottom:calc(96px + env(safe-area-inset-bottom));width:calc(100% - 24px);justify-content:space-between}}.undo .btn{padding:6px 14px}
 .bk .msg{font-size:.88rem;margin:0}.bk .msg.ok{color:var(--good)}.bk .msg.err{color:var(--danger)}
 .ha-crs{grid-column:1/-1;display:grid;gap:6px}.ha-crs>span{font-size:.8rem;font-weight:700;color:var(--muted)}
 .ha-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px}
@@ -580,6 +581,10 @@ Object.assign(TRS.en,{"Loot": "Balance", "Loot (gp)": "Balance (gp)", "Net loot"
 Object.assign(TRS.pt,{"Loot": "Balance", "Loot (gp)": "Balance (gp)", "Net loot": "Balance", "Net loot (gp)": "Balance (gp)", "Total loot": "Balance total", "Total net loot": "Balance total", "Profit": "Balance", "Total profit": "Balance total", "profit": "Balance", "Loot/hour": "kk/hr", "Profit/hour": "kk/hr", "no loot logged": "sem Balance anotado", "Negative balance: the loot will be saved as 0.": "Balance negativo: vai ficar 0.", "A 0–100 score from kills and loot per hour, compared with your best creature.": "Nota de 0 a 100 com kills e Balance por hora, comparados com a sua melhor criatura.", "Score from 0 to 100: kills and loot per hour, compared with your best creature.": "Nota de 0 a 100: kills e Balance por hora, comparados com a sua melhor criatura.", "From your tasks with time logged. Overall = speed and loot per hour, half each, compared to your best. Hover a bar for the numbers.": "Com base nas suas tasks com tempo anotado. Overall = velocidade e Balance por hora, meio a meio, comparados com a sua melhor. Passe o mouse numa barra pra ver os números.", "Log every task and see which creatures pay off most per hour in kills and loot. Free, no sign-up: everything stays in your browser.": "Anote cada task e veja quais criaturas rendem mais por hora em kills e Balance. Grátis e sem cadastro: tudo fica salvo no seu navegador.", "The site reads what is marked in the picture: time, net loot and kills.": "O site lê o que está marcado na imagem: tempo, Balance e kills."});
 Object.assign(TRS.es,{"Loot": "Balance", "Loot (gp)": "Balance (gp)", "Net loot": "Balance", "Net loot (gp)": "Balance (gp)", "Total loot": "Balance total", "Total net loot": "Balance total", "Profit": "Balance", "Total profit": "Balance total", "profit": "Balance", "Loot/hour": "kk/hr", "Profit/hour": "kk/hr", "no loot logged": "sin Balance anotado", "Negative balance: the loot will be saved as 0.": "Balance negativo: quedará en 0.", "A 0–100 score from kills and loot per hour, compared with your best creature.": "Nota de 0 a 100 con kills y Balance por hora, comparados con tu mejor criatura.", "Score from 0 to 100: kills and loot per hour, compared with your best creature.": "Nota de 0 a 100: kills y Balance por hora, comparados con tu mejor criatura.", "From your tasks with time logged. Overall = speed and loot per hour, half each, compared to your best. Hover a bar for the numbers.": "Según tus tasks con tiempo anotado. Overall = velocidad y Balance por hora, mitad y mitad, comparados con tu mejor. Pasa el ratón por una barra para ver los números.", "Log every task and see which creatures pay off most per hour in kills and loot. Free, no sign-up: everything stays in your browser.": "Anota cada task y mira qué criaturas rinden más por hora en kills y Balance. Gratis y sin registro: todo se guarda en tu navegador.", "The site reads what is marked in the picture: time, net loot and kills.": "El sitio lee lo que está marcado en la imagen: tiempo, Balance y kills."});
 Object.assign(TRS.pl,{"Loot": "Balance", "Loot (gp)": "Balance (gp)", "Net loot": "Balance", "Net loot (gp)": "Balance (gp)", "Total loot": "Łączny Balance", "Total net loot": "Łączny Balance", "Profit": "Balance", "Total profit": "Łączny Balance", "profit": "Balance", "Loot/hour": "kk/hr", "Profit/hour": "kk/hr", "no loot logged": "brak zapisanego Balance", "Negative balance: the loot will be saved as 0.": "Ujemny Balance: zapisze się jako 0.", "A 0–100 score from kills and loot per hour, compared with your best creature.": "Ocena od 0 do 100 z killi i Balance na godzinę w porównaniu z Twoim najlepszym potworem.", "Score from 0 to 100: kills and loot per hour, compared with your best creature.": "Ocena od 0 do 100: kille i Balance na godzinę w porównaniu z Twoim najlepszym potworem.", "From your tasks with time logged. Overall = speed and loot per hour, half each, compared to your best. Hover a bar for the numbers.": "Na podstawie Twoich tasków z zapisanym czasem. Overall = szybkość i Balance na godzinę, po połowie, w porównaniu z Twoim najlepszym. Najedź na pasek, żeby zobaczyć liczby.", "Log every task and see which creatures pay off most per hour in kills and loot. Free, no sign-up: everything stays in your browser.": "Zapisuj każdy task i sprawdzaj, które potwory dają najwięcej killi i Balance na godzinę. Za darmo, bez rejestracji: wszystko zostaje w Twojej przeglądarce.", "The site reads what is marked in the picture: time, net loot and kills.": "Strona odczytuje to, co zaznaczono na obrazku: czas, Balance i kille."});
+/* undo for deleted tasks and restored backups */
+Object.assign(TRS.pt,{'Task deleted.':'Task apagada.','Undo':'Desfazer','Restore undone. Your previous tasks are back.':'Restauração desfeita. Suas tasks de antes voltaram.'});
+Object.assign(TRS.es,{'Task deleted.':'Task borrada.','Undo':'Deshacer','Restore undone. Your previous tasks are back.':'Restauración deshecha. Tus tasks anteriores volvieron.'});
+Object.assign(TRS.pl,{'Task deleted.':'Task usunięty.','Undo':'Cofnij','Restore undone. Your previous tasks are back.':'Przywracanie cofnięte. Twoje poprzednie taski wróciły.'});
 const L=t=>(typeof LANG!=='undefined'&&TRS[LANG]&&TRS[LANG][t])||t;
 /* when the user last saved a backup (download or copy); only shown to people who are not signed in */
 const BK_K='bounty-lastbackup-v1';
@@ -628,7 +633,7 @@ document.getElementById('dls').innerHTML=TIERS.map(t=>`<datalist id="dl-${t}">${
 
 function load(){try{const s=JSON.parse(localStorage.getItem('bounty-v1')||'null');if(Array.isArray(s)&&s.length){rows=s.map(r=>({...r,y:OLDY[r.y]||r.y}));return}}catch(e){}
   isExample=true;const d=today();
-  rows=[{id:1,d,c:'Dragon',t:'Adept',y:'Normal',k:150,e:85000,l:42000,p:7,m:42},{id:2,d,c:'Hydra',t:'Expert',y:'Silver',k:300,e:420000,l:118000,p:32,m:95,s:[{c:'Serpent Spawn',k:45}]},{id:3,d,c:'Cyclops',t:'Beginner',y:'Normal',k:80,e:22000,l:9500,p:3,m:18}];}
+  rows=[{id:1,d,c:'Dragon',t:'Adept',y:'Normal',k:150,e:85000,l:42000,p:7,m:42},{id:2,d,c:'Hydra',t:'Expert',y:'Silver',k:300,e:420000,l:118000,p:32,m:95,s:[{c:'Serpent Spawn',k:45}]},{id:3,d,c:'Cyclops',t:'Beginner',y:'Normal',k:80,e:22000,l:9500,p:3,m:18}];rows.forEach(autoExp);}
 function save(){if(isExample)return;try{localStorage.setItem('bounty-v1',JSON.stringify(rows))}catch(e){}cloudQueue()}
 function clearExample(){if(isExample){isExample=false;rows=[];}}
 
@@ -780,6 +785,12 @@ function stats(){
   chart();
   paintWorld();paintBk();
 }
+/* redraw the table after an edit but keep the cursor where the user went (Tab, Shift+Tab or click) */
+function focusKey(el){const tr=el&&el.closest&&el.closest('#list tr[data-id]');if(!tr)return null;
+  for(const a of ['data-f','data-sk','data-delsec'])if(el.hasAttribute(a))return{id:tr.dataset.id,sel:`[${a}="${el.getAttribute(a)}"]`};
+  for(const a of ['data-secin','data-el','data-y','data-info','data-del'])if(el.hasAttribute(a))return{id:tr.dataset.id,sel:`[${a}]`};return null}
+function renderKeep(){setTimeout(()=>{const k=focusKey(document.activeElement);render();if(!k)return;
+  const n=$('list').querySelector(`tr[data-id="${k.id}"] ${k.sel}`);if(!n)return;n.focus();if(n.tagName==='INPUT'&&n.type!=='date')try{n.select()}catch(e){}},0)}
 function find(el){const tr=el.closest('tr[data-id]');return tr&&rows.find(r=>r.id==tr.dataset.id)}
 
 $('list').addEventListener('change',e=>{
@@ -800,8 +811,7 @@ $('list').addEventListener('change',e=>{
   else if(f==='du'){r.du=r.ep=el.value===''?'':Math.max(0,+el.value)}
   else if(f==='k'||f==='p'){r[f]=el.value===''?'':Math.max(0,+el.value);if(f==='k')autoExp(r)}
   else r[f]=el.value;
-  save();const tr=el.closest('tr');const pos=[...tr.parentNode.children].indexOf(tr);render();
-  const next=$('list').children[pos];if(next){const same=next.querySelector(`[data-f="${f}"]`);}
+  save();renderKeep();
 });
 $('list').addEventListener('click',e=>{
   const eb=e.target.closest('[data-el]');if(eb){const r=find(eb);if(isExample)isExample=false;r.el=!r.el;autoDust(r);autoExp(r);save();render();return}
@@ -809,7 +819,13 @@ $('list').addEventListener('click',e=>{
   const a=e.target.closest('[data-addsec]');if(a){const r=find(a);if(isExample)isExample=false;r.s=(r.s||[]).concat({c:'',k:''});save();render();
     const ins=$('list').querySelectorAll(`tr.sec[data-id="${r.id}"] [data-sf="c"]`);if(ins.length)ins[ins.length-1].focus();return}
   const ds=e.target.closest('[data-delsec]');if(ds){const r=find(ds);r.s.splice(+ds.dataset.delsec,1);if(!r.s.length)delete r.s;if(isExample)isExample=false;save();render();const n=$('list').querySelector(`tr[data-id="${r.id}"] [data-secin]`);if(n)n.focus();return}
-  const b=e.target.closest('[data-del]');if(!b)return;const r=find(b);rows=rows.filter(x=>x!==r);if(isExample)isExample=false;save();render()});
+  const b=e.target.closest('[data-del]');if(!b)return;const r=find(b);if(!r)return;const at=rows.indexOf(r);rows=rows.filter(x=>x!==r);if(isExample)isExample=false;save();render();undoToast(r,at)});
+/* a deleted task can be brought back for 8 seconds */
+let undoT=null;
+function undoToast(r,at){let t=$('undo');if(!t){t=document.createElement('div');t.id='undo';t.className='undo';t.setAttribute('role','status');document.body.appendChild(t)}
+  t.innerHTML=`<span>${L('Task deleted.')} <b>${esc(r.c||'')}</b></span><button type="button" class="btn">${L('Undo')}</button>`;t.hidden=false;
+  t.querySelector('button').onclick=()=>{if(!rows.some(x=>String(x.id)===String(r.id))){rows.splice(Math.min(at,rows.length),0,r);save();render()}t.hidden=true;clearTimeout(undoT)};
+  clearTimeout(undoT);undoT=setTimeout(()=>{t.hidden=true},8000)}
 $('add').onclick=()=>{clearExample();const last=rows[0];const r={id:Date.now(),d:today(),c:'',t:last?last.t:'Beginner',y:'Normal',k:'',e:0,l:0,p:0,m:0};r.p=pts(r);rows.unshift(r);sortK=null;document.querySelectorAll('th').forEach(t=>t.removeAttribute('data-dir'));save();$('q').value='';render();const i=$('list').querySelector('[data-f="c"]');if(i)i.focus()};
 $('q').oninput=render;
 document.querySelector('thead').onclick=e=>{const th=e.target.closest('th[data-k]');if(!th)return;const k=th.dataset.k;if(sortK===k)sortDir=-sortDir;else{sortK=k;sortDir=k==='d'?-1:1}
@@ -1047,7 +1063,9 @@ $('bkCancel').onclick=()=>{pending=null;$('bkConfirm').hidden=$('bkCancel').hidd
 $('bkConfirm').onclick=()=>{if(!pending)return;try{if(!isExample)localStorage.setItem('bounty-v1-before-restore',JSON.stringify(rows))}catch(e){}
   rows=pending.rows.map(r=>({...r,y:OLDY[r.y]||r.y||'Normal'}));isExample=false;
   if(pending.opts){Object.assign(OPT.stats,pending.opts.stats||{});Object.assign(OPT.cols,pending.opts.cols||{});try{localStorage.setItem('bounty-opts-v1',JSON.stringify(OPT))}catch(e){}opts();applyCols()}
-  save();render();$('bkConfirm').hidden=$('bkCancel').hidden=true;bkMsg(`${L('Restored')}: ${rows.length} ${L(rows.length===1?'task':'tasks')}.`,true);pending=null;$('bkText').value=''};
+  save();render();$('bkConfirm').hidden=$('bkCancel').hidden=true;bkMsg(`${L('Restored')}: ${rows.length} ${L(rows.length===1?'task':'tasks')}.`,true);pending=null;$('bkText').value='';
+  if(localStorage.getItem('bounty-v1-before-restore')){const u=document.createElement('button');u.type='button';u.className='btn';u.textContent=L('Undo');u.style.marginLeft='10px';$('bkMsg').appendChild(u);
+    u.onclick=()=>{try{const old=JSON.parse(localStorage.getItem('bounty-v1-before-restore')||'null');if(!Array.isArray(old))return;rows=old;isExample=false;save();render();bkMsg(L('Restore undone. Your previous tasks are back.'),true)}catch(e){}}}};
 
 const STAT_L={tasks:'Tasks',exp:'Total experience',loot:'Total loot',pts:'Points earned',dust:'Elite pts / Dust',chart:'Worth-it chart',kills:'Kills'};
 const COL_L={d:'Date',t:'Tier',y:'Type',el:'Elite',k:'Kills',e:'Experience',l:'Loot',p:'Points',du:'Elite pts / Dust',m:'Time',sec:'Secondary creatures'};
